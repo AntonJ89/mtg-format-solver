@@ -1,0 +1,105 @@
+package mtgsim;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+
+import forge.GuiDesktop;
+import forge.deck.Deck;
+import forge.deck.io.DeckSerializer;
+import forge.game.*;
+import forge.game.player.Player;
+import forge.game.player.RegisteredPlayer;
+import forge.gui.GuiBase;
+import forge.model.FModel;
+import forge.player.GamePlayerUtil;
+import forge.util.MyRandom;
+import forge.view.TimeLimitedCodeBlock;
+
+/**
+ * Plays N independent Bo1 games of deck A vs deck B with Forge's AI on both sides and writes one
+ * JSON line per game. Play/draw alternates by global game index: even index = A on the play.
+ *
+ * Args: deckA.dck deckB.dck games firstIndex seed timeoutSec out.jsonl [mc:on|off]
+ */
+public class MatchupRunner {
+    public static void main(String[] args) throws Exception {
+        if (args.length < 7) {
+            System.err.println("usage: deckA deckB games firstIndex seed timeoutSec out.jsonl [on|off]");
+            System.exit(2);
+        }
+        File fa = new File(args[0]), fb = new File(args[1]);
+        int games = Integer.parseInt(args[2]);
+        int firstIndex = Integer.parseInt(args[3]);
+        long seed = Long.parseLong(args[4]);
+        int timeout = Integer.parseInt(args[5]);
+        String out = args[6];
+        Boolean mc = args.length > 7 ? "on".equals(args[7]) : null;
+
+        GuiBase.setInterface(new GuiDesktop());
+        FModel.initialize(null, null);
+        MyRandom.setRandom(new Random(seed));
+
+        Deck da = DeckSerializer.fromFile(fa), db = DeckSerializer.fromFile(fb);
+        if (da == null || db == null) throw new IllegalStateException("could not load decks");
+
+        try (PrintWriter pw = new PrintWriter(new FileWriter(out, true))) {
+            for (int i = 0; i < games; i++) {
+                int gi = firstIndex + i;
+                boolean aOnPlay = gi % 2 == 0;
+                pw.println(playOne(da, db, aOnPlay, timeout, mc, gi));
+                pw.flush();
+            }
+        }
+        System.exit(0);
+    }
+
+    static String playOne(Deck da, Deck db, boolean aOnPlay, int timeout, Boolean mc, int gi) {
+        GameRules rules = new GameRules(GameType.Constructed);
+        rules.setAppliedVariants(EnumSet.of(GameType.Constructed));
+        rules.setGamesPerMatch(1);
+        rules.setSimTimeout(timeout);
+        rules.setForcedStartingPlayer(aOnPlay ? 0 : 1);
+
+        RegisteredPlayer ra = new RegisteredPlayer(da);
+        ra.setPlayer(GamePlayerUtil.createAiPlayer("A", 0));
+        RegisteredPlayer rb = new RegisteredPlayer(db);
+        rb.setPlayer(GamePlayerUtil.createAiPlayer("B", 1));
+        Match match = new Match(rules, List.of(ra, rb), "sim");
+        final Game g = match.createGame();
+        g.setNoGUIUser();
+        if (mc != null) g.AI_FLAT_MONTE_CARLO = mc;
+
+        long t0 = System.nanoTime();
+        String status = "ok";
+        String err = "";
+        try {
+            TimeLimitedCodeBlock.runWithTimeout(() -> match.startGame(g), timeout, TimeUnit.SECONDS);
+        } catch (TimeoutException e) {
+            status = "timeout";
+        } catch (Throwable e) {
+            status = "error";
+            err = String.valueOf(e).replace("\\", "/").replace("\"", "'");
+        } finally {
+            if (!g.isGameOver()) g.setGameOver(GameEndReason.Draw);
+        }
+        long ms = (System.nanoTime() - t0) / 1_000_000;
+
+        GameOutcome o = g.getOutcome();
+        String winner = "draw";
+        if (o != null && !o.isDraw()) winner = o.isWinner(ra) ? "A" : "B";
+        int turns = o != null ? o.getLastTurnNumber() : -1;
+        String reason = o != null && o.getWinCondition() != null ? o.getWinCondition().name() : "";
+        int lifeA = -1, lifeB = -1;
+        for (Player p : g.getRegisteredPlayers()) {
+            if (p.getRegisteredPlayer() == ra) lifeA = p.getLife(); else lifeB = p.getLife();
+        }
+        String started = g.getStartingPlayer() == null ? "?" : (g.getStartingPlayer().getRegisteredPlayer() == ra ? "A" : "B");
+        return String.format(Locale.ROOT,
+                "{\"game\":%d,\"a_on_play\":%b,\"started\":\"%s\",\"winner\":\"%s\",\"turns\":%d,\"ms\":%d,\"status\":\"%s\",\"reason\":\"%s\",\"life_a\":%d,\"life_b\":%d,\"error\":\"%s\"}",
+                gi, aOnPlay, started, winner, turns, ms, status, reason, lifeA, lifeB, err);
+    }
+}

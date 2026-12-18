@@ -1,0 +1,4 @@
+forge.jar
+run/
+runner/classes/
+results/*.part*

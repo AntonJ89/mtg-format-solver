@@ -1,0 +1,45 @@
+diff --git a/forge-game/src/main/java/forge/game/GameAction.java b/forge-game/src/main/java/forge/game/GameAction.java
+index a889ed88..6426e9ae 100644
+--- a/forge-game/src/main/java/forge/game/GameAction.java
++++ b/forge-game/src/main/java/forge/game/GameAction.java
+@@ -2513,6 +2513,12 @@ public class GameAction {
+             return players.get(0);
+         }
+ 
++        // Simulation harness: force who plays first (used to alternate play/draw in AI-vs-AI runs)
++        final int forced = game.getRules().getForcedStartingPlayer();
++        if (forced >= 0 && forced < game.getPlayers().size()) {
++            return game.getPlayers().get(forced);
++        }
++
+         boolean isFirstGame = lastGameOutcome == null;
+         if (isFirstGame) {
+             goesFirst = Aggregates.random(game.getPlayers());
+diff --git a/forge-game/src/main/java/forge/game/GameRules.java b/forge-game/src/main/java/forge/game/GameRules.java
+index adcf8def..97c33bb1 100644
+--- a/forge-game/src/main/java/forge/game/GameRules.java
++++ b/forge-game/src/main/java/forge/game/GameRules.java
+@@ -18,6 +18,8 @@ public class GameRules {
+     private boolean allowCheatShuffle = false;
+     private final Set<GameType> appliedVariants = EnumSet.noneOf(GameType.class);
+     private int simTimeout = 120;
++    /** Index into the game's player list of who takes the first turn; -1 = normal coin flip / loser-chooses. */
++    private int forcedStartingPlayer = -1;
+ 
+     // it's a preference, not rule... but I could hardly find a better place for it
+     private boolean useGrayText;
+@@ -152,6 +154,14 @@ public class GameRules {
+         return this.simTimeout;
+     }
+ 
++    public int getForcedStartingPlayer() {
++        return forcedStartingPlayer;
++    }
++
++    public void setForcedStartingPlayer(final int index) {
++        this.forcedStartingPlayer = index;
++    }
++
+     public void setSimTimeout(final int duration) {
+         this.simTimeout = duration;
+     }
