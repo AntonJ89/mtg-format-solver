@@ -9,6 +9,12 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 - `simulate.py` : driver. Splits N games across parallel JVM workers, aggregates JSONL, prints Wilson CIs.
 - `runner/src/mtgsim/MatchupRunner.java` : plays games via Forge's Java API, one JSON line per game
   (winner, who was on the play, turns, ms, status, life totals).
+- `patches/forge-ai-meta-cards.patch`, `patches/forge-cardscripts.patch` : AI and card-script fixes for the test decks' cards
+  (mulligan deck classification, Springleaf Drum, Practiced Offense, Mightform Harmonizer, Ba Sing Se, fetchland timing).
+  See `ENGINE_RELIABILITY.md` for what each fixes, the before/after numbers, and the cards that are still unreliable.
+- `tools/audit_logs.py` : counts per-card AI behaviour (casts, earthbends, fetch cracks, Harmonizer targets, mulligans)
+  from game logs written with `MTGSIM_TRACE=<dir>`.
+- `runner/src/mtgsim/MulliganProbe.java` : asks the AI to keep or mulligan random opening hands and prints the keep rate by land count.
 - `forge-forced-starting-player.patch` : 16-line patch to Forge (GameRules + GameAction) adding
   `setForcedStartingPlayer(i)`, needed because Forge's AI always chooses to play first after a random coin flip.
 - `decks/*.txt` (plain list) and `decks/*.dck` (Forge format).
@@ -16,14 +22,14 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 
 ## Setup (Linux, JDK 17+, Maven)
     git clone --depth 1 https://github.com/Card-Forge/forge.git && cd forge
-    git apply ../mtgsim/forge-forced-starting-player.patch
+    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch
     mvn -B -q -T 4 -pl forge-gui-desktop -am -DskipTests -Dcheckstyle.skip package     # ~3 min first time
     cp forge-gui-desktop/target/forge-gui-desktop-*-jar-with-dependencies.jar ../mtgsim/forge.jar
     cd ../mtgsim && mkdir -p run && ln -sfn ../forge/forge-gui/res run/res
     mkdir -p runner/classes && javac -cp forge.jar -d runner/classes runner/src/mtgsim/MatchupRunner.java
     python3 simulate.py decks/azorius_momo.dck decks/mono_green_landfall.dck -n 200 -w 4 [--mc on]
 
-Forge commit tested: 080a311d (2026-12-18).
+Forge commit tested: 080a311d (2026-12-18) for the first table below; 33d18006 (2026-12-19) for the reliability audit.
 
 ## Test matchup (lists from MTGGoldfish, 2026-12-17/18 MTGO Challenges)
 Azorius Momo (ejk, 4th, Challenge 32 Dec 18) vs Mono-Green Landfall (Davidowiz, 3rd, Challenge 16 Dec 17).
@@ -32,6 +38,10 @@ Azorius Momo (ejk, 4th, Challenge 32 Dec 18) vs Mono-Green Landfall (Davidowiz, 
 |---|---|---|---|---|---|---|
 | default heuristic AI | 200 | 53.0% | 46.1 to 59.8% | 59.0% | 47.0% | 180 s (0.9 s/game) |
 | Flat Monte Carlo AI (`--mc on`) | 100 | 39.0% | 30.0 to 48.8% | 42.0% | 36.0% | 261 s (2.6 s/game) |
+
+**Update 2026-12-20 (engine reliability audit, Forge 33d18006):** with the patches, Momo wins 50.0% (default AI, 400 games)
+and 51.0% (Monte Carlo, 200 games). Each deck had been handicapped by roughly 16 points and the two cancelled out:
+Azorius-side fixes alone give Momo 67%, Mono-Green-side fixes alone give 35%. Details in `ENGINE_RELIABILITY.md`.
 
 ## Findings
 **Speed.** About 8 s JVM start-up per worker, then 1 to 5 s per game (median 2.5 s, worst 15 s) with the default AI.
@@ -53,4 +63,5 @@ built on this needs to report which AI it used and should be calibrated against 
 1. **Bo3:** Forge already has `GameRules.setAISideboardingEnabled`; its AI sideboarding is generic. Better: supply per-matchup sideboard plans (in/out lists) and apply them between games; loser chooses play/draw.
 2. **Meta scraping:** MTGGoldfish and mtgdecks block automated fetching (robots.txt). Options: MTGO official decklists on mtgo.com, Melee.gg, or a paid/partner API. Need archetype clustering to turn lists into a meta share table.
 3. **Deck generation:** start with local search: swap N cards from the sideboard/card pool, re-sim vs a meta-weighted gauntlet, keep improvements (needs ~1–2k games per candidate for ±2–3% CIs, so parallel cloud workers).
-4. **Engine reliability:** audit each meta card for AI support (`AI:RemoveDeck` flags in card scripts, SVar warnings) and flag matchups that rely on poorly-played cards.
+4. **Engine reliability:** first pass done for the two test decks (`ENGINE_RELIABILITY.md`). Repeat the traced-game audit
+   (`MTGSIM_TRACE` + `tools/audit_logs.py`) for every new meta deck and flag any main-deck card that is never cast or activated.
