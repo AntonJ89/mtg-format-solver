@@ -1,0 +1,8 @@
+
+05_mono_green_landfall.dck  vs  06_selesnya_ouroboroid_new.dck
+games played: 24 (requested 24); status: {'ok': 24}; draws/timeouts counted out: 0
+wall time 53s with 4 workers = 2.20s/game effective; mean in-game time 5.65s; mean turns 12.1
+05_mono_green_landfall.dck overall   12/24     50.0%  95% CI [31.4%, 68.6%]
+  A on the play           6/12     50.0%  95% CI [25.4%, 74.6%]
+  A on the draw           6/12     50.0%  95% CI [25.4%, 74.6%]
+player on the play       12/24     50.0%  95% CI [31.4%, 68.6%]

@@ -1,0 +1,8 @@
+
+04_dimir_uldaros_theorix_new.dck  vs  05_mono_green_landfall.dck
+games played: 24 (requested 24); status: {'ok': 24}; draws/timeouts counted out: 0
+wall time 58s with 4 workers = 2.42s/game effective; mean in-game time 7.17s; mean turns 15.9
+04_dimir_uldaros_theorix_new.dck overall    3/24     12.5%  95% CI [ 4.3%, 31.0%]
+  A on the play           1/12      8.3%  95% CI [ 1.5%, 35.4%]
+  A on the draw           2/12     16.7%  95% CI [ 4.7%, 44.8%]
+player on the play       11/24     45.8%  95% CI [27.9%, 64.9%]

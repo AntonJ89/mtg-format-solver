@@ -1,0 +1,8 @@
+
+03_azorius_momo.dck  vs  07_azorius_countersculpt_new.dck
+games played: 24 (requested 24); status: {'ok': 24}; draws/timeouts counted out: 0
+wall time 67s with 4 workers = 2.80s/game effective; mean in-game time 7.70s; mean turns 24.2
+03_azorius_momo.dck overall   18/24     75.0%  95% CI [55.1%, 88.0%]
+  A on the play           9/12     75.0%  95% CI [46.8%, 91.1%]
+  A on the draw           9/12     75.0%  95% CI [46.8%, 91.1%]
+player on the play       12/24     50.0%  95% CI [31.4%, 68.6%]
