@@ -1,0 +1,333 @@
+diff --git a/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java b/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
+index 9ac2c9d9..68fdeab2 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
+@@ -298,6 +298,11 @@ public class ChangeZoneAi extends SpellAbilityAi {
+         }
+         final String destination = sa.getParam("Destination");
+ 
++        final AiPlayDecision fetchTiming = landfallFetchTiming(ai, sa, origin, destination);
++        if (fetchTiming != null) {
++            return new AiAbilityDecision(0, fetchTiming);
++        }
++
+         if (sa.isNinjutsu()) {
+             if (!source.ignoreLegendRule() && ai.isCardInPlay(source.getName())) {
+                 return new AiAbilityDecision(0, AiPlayDecision.WouldDestroyLegend);
+@@ -463,6 +468,88 @@ public class ChangeZoneAi extends SpellAbilityAi {
+      *            a {@link forge.game.spellability.SpellAbility} object.
+      * @return a boolean.
+      */
++    /**
++     * When a land that sacrifices itself to fetch a land (Fabled Passage, Escape Tunnel, Elven Passage) should wait, in a
++     * deck with landfall payoffs: on the AI's own turn it is cracked only while a landfall permanent is on the
++     * battlefield to profit from the second land entering (before combat, where pumps like Mightform Harmonizer's
++     * count), otherwise it is kept for the opponent's end step, where the land still thins the deck and untaps in time.
++     * Returns null when the normal logic decides.
++     */
++    private static AiPlayDecision landfallFetchTiming(final Player ai, final SpellAbility sa, final List<ZoneType> origin,
++                                                      final String destination) {
++        final Card host = sa.getHostCard();
++        if (host == null || !host.isLand() || !host.isInPlay() || !sa.isActivatedAbility() || origin == null
++                || !origin.contains(ZoneType.Library) || !"Battlefield".equals(destination)
++                || !ComputerUtilCost.isSacrificeSelfCost(sa.getPayCosts())) {
++            return null;
++        }
++        final String changeType = sa.getParamOrDefault("ChangeType", "");
++        if (!changeType.startsWith("Land")) {
++            return null;
++        }
++        int payoffsInDeck = 0;
++        for (final Card c : ai.getAllCards()) {
++            if (!c.isInZone(ZoneType.Sideboard) && isLandfallPayoff(c)) {
++                payoffsInDeck++;
++            }
++        }
++        if (payoffsInDeck < 4) {
++            return null; // not a landfall deck: crack as before
++        }
++        final Game game = ai.getGame();
++        final PhaseHandler ph = game.getPhaseHandler();
++        if (!game.getStack().isEmpty()) {
++            return null; // responding to something (the land is being destroyed, for example)
++        }
++        if (ph.isPlayerTurn(ai)) {
++            final boolean payoffOut = ai.getCardsIn(ZoneType.Battlefield).anyMatch(ChangeZoneAi::isLandfallPayoff);
++            if (payoffOut || fetchedLandEntersUntapped(ai, sa)) {
++                return null; // a landfall trigger to collect now, or mana for this turn
++            }
++            return AiPlayDecision.AnotherTime;
++        }
++        // the opponent's turn: wait for the end step
++        return ph.is(PhaseType.END_OF_TURN) ? null : AiPlayDecision.AnotherTime;
++    }
++
++    /**
++     * Whether the fetched land would be untapped: Fabled Passage with four or more lands, Elven Passage beholding an Elf.
++     * A fetch that only gives a tapped land on the AI's own turn has no mana to offer that turn.
++     */
++    private static boolean fetchedLandEntersUntapped(final Player ai, final SpellAbility sa) {
++        final SpellAbility sub = sa.getSubAbility();
++        if (sub == null || sub.getApi() != forge.game.ability.ApiType.Untap) {
++            return !sa.hasParam("Tapped");
++        }
++        if (sub.hasParam("ConditionCompare") && sub.getParam("ConditionCompare").startsWith("GE")) {
++            final int need = Integer.parseInt(sub.getParam("ConditionCompare").substring(2));
++            return ai.getLandsInPlay().size() >= need; // the fetch leaves and the new land arrives: the count is unchanged
++        }
++        final String unless = sub.getParamOrDefault("UnlessCost", "");
++        if (unless.startsWith("Behold")) {
++            final String type = unless.substring(unless.indexOf('/') + 1, unless.length() - 1);
++            return ai.getCardsIn(ZoneType.Battlefield).anyMatch(c -> c.getType().hasCreatureType(type))
++                    || ai.getCardsIn(ZoneType.Hand).anyMatch(c -> c.getType().hasCreatureType(type));
++        }
++        return true;
++    }
++
++    /** A permanent with a landfall trigger: whenever a land enters under its controller's control. */
++    static boolean isLandfallPayoff(final Card c) {
++        if (c.isLand() || !c.isPermanent()) {
++            return false;
++        }
++        for (final forge.game.trigger.Trigger t : c.getTriggers()) {
++            if (t.getMode() == forge.game.trigger.TriggerType.ChangesZone
++                    && "Battlefield".equals(t.getParam("Destination"))
++                    && t.getParam("ValidCard") != null && t.getParam("ValidCard").startsWith("Land")
++                    && t.getParam("ValidCard").contains("YouCtrl")) {
++                return true;
++            }
++        }
++        return false;
++    }
++
+     private static AiAbilityDecision hiddenOriginPlayDrawbackAI(final Player aiPlayer, final SpellAbility sa) {
+         // if putting cards from hand to library and parent is drawing cards
+         // make sure this will actually do something:
+diff --git a/forge-ai/src/main/java/forge/ai/ability/EarthbendAi.java b/forge-ai/src/main/java/forge/ai/ability/EarthbendAi.java
+index 073b942d..c4b2603b 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/EarthbendAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/EarthbendAi.java
+@@ -14,9 +14,18 @@ public class EarthbendAi extends SpellAbilityAi {
+     @Override
+     protected AiAbilityDecision canPlay(Player aiPlayer, SpellAbility sa) {
+         CardCollection lands = aiPlayer.getLandsInPlay();
++        final Card host = sa.getHostCard();
++        final boolean paidAbility = sa.isActivatedAbility() && sa.getPayCosts() != null && sa.getPayCosts().hasManaCost();
++        if (paidAbility && sa.getPayCosts().hasTapCost() && host != null && lands.size() > 1) {
++            // Ba Sing Se taps itself to earthbend: animating it leaves a tapped creature that cannot attack or block
++            lands.remove(host);
++        }
+         if (lands.isEmpty()) {
+             return new AiAbilityDecision(0, AiPlayDecision.AnotherTime);
+         }
++        if (paidAbility && developsInstead(aiPlayer, sa)) {
++            return new AiAbilityDecision(0, AiPlayDecision.AnotherTime);
++        }
+         CardCollection fetchLands = CardLists.filter(lands, c -> {
+                     for (final SpellAbility ability : c.getAllSpellAbilities()) {
+                         if (ability.isActivatedAbility()) {
+@@ -49,6 +58,32 @@ public class EarthbendAi extends SpellAbilityAi {
+         return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+     }
+ 
++    /**
++     * A paid earthbend (Ba Sing Se: {2}{G},{T}) is a mana sink: it waits while a spell in hand that could be cast now at
++     * sorcery speed would no longer be castable after paying for it, so the AI develops its board first and spends
++     * what is left on the land.
++     */
++    private static boolean developsInstead(final Player ai, final SpellAbility sa) {
++        final int available = ComputerUtilMana.getAvailableManaEstimate(ai, false);
++        final int cost = sa.getPayCosts().getTotalMana().getCMC();
++        for (final Card c : ai.getCardsIn(forge.game.zone.ZoneType.Hand)) {
++            if (c.isLand() || c.isInstant() || c.hasKeyword(forge.game.keyword.Keyword.FLASH)) {
++                continue;
++            }
++            for (final SpellAbility spell : c.getAllPossibleAbilities(ai, true)) {
++                if (!spell.isSpell()) {
++                    continue;
++                }
++                final int cmc = spell.getPayCosts() == null || spell.getPayCosts().getTotalMana() == null
++                        ? c.getCMC() : spell.getPayCosts().getTotalMana().getCMC();
++                if (cmc <= available && cmc > available - cost && ComputerUtilMana.canPayManaCost(spell, ai, 0, false)) {
++                    return true;
++                }
++            }
++        }
++        return false;
++    }
++
+     @Override
+     protected AiAbilityDecision doTriggerNoCost(Player aiPlayer, SpellAbility sa, boolean mandatory) {
+         AiAbilityDecision decision = canPlay(aiPlayer, sa);
+diff --git a/forge-ai/src/main/java/forge/ai/ability/PumpAi.java b/forge-ai/src/main/java/forge/ai/ability/PumpAi.java
+index d151c367..318c767e 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/PumpAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/PumpAi.java
+@@ -118,8 +118,7 @@ public class PumpAi extends PumpAiBase {
+         final Game game = ai.getGame();
+         final Card source = sa.getHostCard();
+         final SpellAbility root = sa.getRootAbility();
+-        final List<String> keywords = sa.hasParam("KW") ? Arrays.asList(sa.getParam("KW").split(" & "))
+-                : Lists.newArrayList();
++        final List<String> keywords = pumpKeywords(sa);
+         final String numDefense = sa.getParamOrDefault("NumDef", "");
+         final String numAttack = sa.getParamOrDefault("NumAtt", "");
+ 
+@@ -285,7 +284,7 @@ public class PumpAi extends PumpAiBase {
+             }
+         } else {
+             // TODO add Double
+-            attack = AbilityUtils.calculateAmount(sa.getHostCard(), numAttack, sa);
++            attack = isPowerMultiplier(sa) ? 0 : AbilityUtils.calculateAmount(sa.getHostCard(), numAttack, sa); // Double: per target, see pumpPowerFor
+             if (numAttack.contains("X") && sa.getSVar("X").equals("Count$CardsInYourHand") && source.isInZone(ZoneType.Hand)) {
+                 attack--; // the card will be spent casting the spell, so actual power is 1 less
+             }
+@@ -350,8 +349,7 @@ public class PumpAi extends PumpAiBase {
+ 
+     private boolean pumpTgtAI(final Player ai, final SpellAbility sa, final int defense, final int attack, final boolean mandatory,
+                               boolean immediately) {
+-        final List<String> keywords = sa.hasParam("KW") ? Arrays.asList(sa.getParam("KW").split(" & "))
+-                : Lists.newArrayList();
++        final List<String> keywords = pumpKeywords(sa);
+         final Game game = ai.getGame();
+         final Card source = sa.getHostCard();
+ 
+@@ -528,7 +526,7 @@ public class PumpAi extends PumpAiBase {
+                 }
+             }
+ 
+-            t = ComputerUtilCard.getBestAI(list);
++            t = !sa.isCurse() && isPowerMultiplier(sa) ? bestPowerMultiplierTarget(ai, list) : ComputerUtilCard.getBestAI(list);
+             //option to hold removal instead only applies for single targeted removal
+             if (!immediately && sa.getMaxTargets() == 1 && sa.isCurse() && defense < 0) {
+                 if (!ComputerUtilCard.useRemovalNow(sa, t, -defense, ZoneType.Graveyard)
+@@ -567,7 +565,8 @@ public class PumpAi extends PumpAiBase {
+                 break;
+             }
+ 
+-            Card c = ComputerUtilCard.getBestAI(pref);
++            Card c = !sa.isCurse() && isPowerMultiplier(sa) && CardLists.getNotType(pref, "Creature").isEmpty()
++                    ? bestPowerMultiplierTarget(ai, pref) : ComputerUtilCard.getBestAI(pref);
+             pref.remove(c);
+             sa.getTargets().add(c);
+         }
+@@ -627,7 +626,7 @@ public class PumpAi extends PumpAiBase {
+                 attack = root.getXManaCostPaid();
+             }
+         } else {
+-            attack = AbilityUtils.calculateAmount(sa.getHostCard(), numAttack, sa);
++            attack = isPowerMultiplier(sa) ? 0 : AbilityUtils.calculateAmount(sa.getHostCard(), numAttack, sa); // Double: per target, see pumpPowerFor
+         }
+ 
+         if (!sa.usesTargeting()) {
+@@ -683,7 +682,7 @@ public class PumpAi extends PumpAiBase {
+                 attack = root.getXManaCostPaid();
+             }
+         } else {
+-            attack = AbilityUtils.calculateAmount(sa.getHostCard(), numAttack, sa);
++            attack = isPowerMultiplier(sa) ? 0 : AbilityUtils.calculateAmount(sa.getHostCard(), numAttack, sa); // Double: per target, see pumpPowerFor
+         }
+ 
+         int defense;
+diff --git a/forge-ai/src/main/java/forge/ai/ability/PumpAiBase.java b/forge-ai/src/main/java/forge/ai/ability/PumpAiBase.java
+index d5f1dae8..c9314332 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/PumpAiBase.java
++++ b/forge-ai/src/main/java/forge/ai/ability/PumpAiBase.java
+@@ -375,10 +375,81 @@ public abstract class PumpAiBase extends SpellAbilityAi {
+     protected CardCollection getPumpCreatures(final Player ai, final SpellAbility sa, final int defense, final int attack,
+             final List<String> keywords, final boolean immediately) {
+         CardCollection list = CardLists.getTargetableCards(ai.getCreaturesInPlay(), sa);
+-        list = CardLists.filter(list, c -> ComputerUtilCard.shouldPumpCard(ai, sa, c, defense, attack, keywords, immediately));
++        list = CardLists.filter(list, c -> ComputerUtilCard.shouldPumpCard(ai, sa, c, defense,
++                pumpPowerFor(sa, c, attack), keywords, immediately));
+         return list;
+     }
+ 
++    /**
++     * The keywords a pump may grant: KW, or for a choice of keywords (KWChoice, Practiced Offense's "double strike or
++     * lifelink") every option, since the AI picks the best one for the target when the pump resolves.
++     */
++    public static List<String> pumpKeywords(final SpellAbility sa) {
++        if (sa.hasParam("KW")) {
++            return java.util.Arrays.asList(sa.getParam("KW").split(" & "));
++        }
++        if (sa.hasParam("KWChoice")) {
++            return java.util.Arrays.asList(sa.getParam("KWChoice").split(","));
++        }
++        return new java.util.ArrayList<>();
++    }
++
++    /** Whether the pump multiplies power (NumAtt$ Double or Triple) instead of adding a fixed amount. */
++    public static boolean isPowerMultiplier(final SpellAbility sa) {
++        final String a = sa.getParamOrDefault("NumAtt", "");
++        return "Double".equals(a) || "Triple".equals(a);
++    }
++
++    /**
++     * The power the pump adds to this creature: NumAtt$ Double adds the creature's power, Triple twice it (Mightform
++     * Harmonizer). AbilityUtils cannot compute these without a target and returns 0, so the AI saw no gain at all.
++     */
++    public static int pumpPowerFor(final SpellAbility sa, final Card c, final int attack) {
++        final String a = sa.getParamOrDefault("NumAtt", "");
++        if ("Double".equals(a)) {
++            return Math.max(0, c.getNetPower());
++        }
++        if ("Triple".equals(a)) {
++            return Math.max(0, 2 * c.getNetPower());
++        }
++        return attack;
++    }
++
++    /**
++     * The best creature for a power multiplier: on the AI's own turn before attacks, the strongest creature that can
++     * attack (an evasive or trampling one first among equals); otherwise simply the strongest.
++     */
++    public static Card bestPowerMultiplierTarget(final Player ai, final List<Card> list) {
++        final Game game = ai.getGame();
++        final PhaseHandler ph = game.getPhaseHandler();
++        List<Card> pool = list;
++        if (ph.isPlayerTurn(ai) && ph.getPhase().isBefore(PhaseType.COMBAT_DECLARE_ATTACKERS)) {
++            final List<Card> attackers = CardLists.filter(list, c -> c.isCreature() && CombatUtil.canAttack(c));
++            if (!attackers.isEmpty()) {
++                pool = attackers;
++            }
++        } else if (ph.isPlayerTurn(ai) && game.getCombat() != null) {
++            final List<Card> inCombat = CardLists.filter(list, c -> game.getCombat().isAttacking(c));
++            if (!inCombat.isEmpty()) {
++                pool = inCombat;
++            }
++        }
++        Card best = null;
++        int bestScore = Integer.MIN_VALUE;
++        for (final Card c : pool) {
++            int score = c.getNetPower() * 100;
++            if (c.hasKeyword(Keyword.FLYING) || c.hasKeyword(Keyword.TRAMPLE) || c.hasKeyword(Keyword.MENACE)) {
++                score += 50;
++            }
++            score += ComputerUtilCard.evaluateCreature(c) / 100;
++            if (score > bestScore) {
++                bestScore = score;
++                best = c;
++            }
++        }
++        return best;
++    }
++
+     /**
+      * <p>
+      * getCurseCreatures.
+diff --git a/forge-ai/src/main/java/forge/ai/simulation/DeckPlan.java b/forge-ai/src/main/java/forge/ai/simulation/DeckPlan.java
+index 195f3cf0..2e40278d 100644
+--- a/forge-ai/src/main/java/forge/ai/simulation/DeckPlan.java
++++ b/forge-ai/src/main/java/forge/ai/simulation/DeckPlan.java
+@@ -198,8 +198,8 @@ public final class DeckPlan {
+         int landMatters = 0;
+         int utilityLands = 0;
+         for (final Card c : player.getAllCards()) {
+-            if (c.isToken() || c.isImmutable()) {
+-                continue;
++            if (c.isToken() || c.isImmutable() || c.isInZone(forge.game.zone.ZoneType.Sideboard)) {
++                continue; // the sideboard is not the deck being played (3 counterspells there made Azorius tempo "control")
+             }
+             if (c.isLand()) {
+                 lands++;
