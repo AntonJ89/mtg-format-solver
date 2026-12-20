@@ -1,0 +1,8 @@
+
+01_4c_control.dck  vs  05_mono_green_landfall.dck
+games played: 24 (requested 24); status: {'ok': 24}; draws/timeouts counted out: 0
+wall time 58s with 4 workers = 2.41s/game effective; mean in-game time 6.89s; mean turns 16.0
+01_4c_control.dck overall    5/24     20.8%  95% CI [ 9.2%, 40.5%]
+  A on the play           4/12     33.3%  95% CI [13.8%, 60.9%]
+  A on the draw           1/12      8.3%  95% CI [ 1.5%, 35.4%]
+player on the play       15/24     62.5%  95% CI [42.7%, 78.8%]

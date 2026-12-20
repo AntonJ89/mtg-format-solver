@@ -1,0 +1,8 @@
+
+02_jund_sacrifice.dck  vs  05_mono_green_landfall.dck
+games played: 24 (requested 24); status: {'ok': 24}; draws/timeouts counted out: 0
+wall time 54s with 4 workers = 2.23s/game effective; mean in-game time 6.19s; mean turns 12.7
+02_jund_sacrifice.dck overall    4/24     16.7%  95% CI [ 6.7%, 35.9%]
+  A on the play           2/12     16.7%  95% CI [ 4.7%, 44.8%]
+  A on the draw           2/12     16.7%  95% CI [ 4.7%, 44.8%]
+player on the play       12/24     50.0%  95% CI [31.4%, 68.6%]

@@ -1,0 +1,8 @@
+
+04_dimir_uldaros_theorix_new.dck  vs  08_dimir_midrange.dck
+games played: 24 (requested 24); status: {'ok': 24}; draws/timeouts counted out: 0
+wall time 65s with 4 workers = 2.72s/game effective; mean in-game time 8.00s; mean turns 22.3
+04_dimir_uldaros_theorix_new.dck overall   10/24     41.7%  95% CI [24.5%, 61.2%]
+  A on the play           2/12     16.7%  95% CI [ 4.7%, 44.8%]
+  A on the draw           8/12     66.7%  95% CI [39.1%, 86.2%]
+player on the play        6/24     25.0%  95% CI [12.0%, 44.9%]
