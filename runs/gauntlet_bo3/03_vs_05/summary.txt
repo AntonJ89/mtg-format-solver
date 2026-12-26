@@ -1,0 +1,12 @@
+Jund Sacrifice  vs  Dimir Uldaros Theorix (new), best of 3
+A Jund Sacrifice: +4 Duress, 1 Ghost Vacuum, 1 Bitter Triumph  -4 Torch the Tower, 1 Witherbloom Charm, 1 Wolverine, Fierce Fighter
+B Dimir Uldaros Theorix (new): +1 M.O.D.O.K., 2 Spell Snare, 2 Flashfreeze  -2 The Theorist, Jace Beleren, 1 Sphinx of False Conclusions, 2 Three Steps Ahead
+matches played: 12 (requested 12), 30 games, status: {'ok': 30}; drawn matches counted out: 0
+wall time 96s with 1 workers
+Jund Sacrifice matches    7/12     58.3%  95% CI [32.0%, 80.7%]
+  game 1                  7/12     58.3%  95% CI [32.0%, 80.7%]
+  sideboarded games      10/18     55.6%  95% CI [33.7%, 75.4%]
+  A on the play           7/14     50.0%  95% CI [26.8%, 73.2%]
+  A on the draw          10/16     62.5%  95% CI [38.6%, 81.5%]
+player on the play       13/30     43.3%  95% CI [27.4%, 60.8%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

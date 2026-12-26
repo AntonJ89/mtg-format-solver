@@ -5,7 +5,8 @@ specific to the Momo vs Landfall test matchup).
 usage: card_audit.py <run_dir> --gauntlet meta/standard/gauntlet --forge-res run/res [--out AUDIT.md]
   run_dir: output of meta/run_gauntlet.py (pairs.json + one folder of game_*.log per pair).
 
-For every main-deck card it reports copies seen (left the library: drawn, milled or tutored; from the
+For every main-deck card (and any sideboard card brought in during a best-of-3 run, copies = 0) it reports
+copies seen (left the library: drawn, milled or tutored; from the
 SEEN lines MatchupRunner writes), casts, activations, land drops, and the cast rate per copy seen.
 Flags:
   NOT_IN_FORGE     the card has no Forge script; the deck cannot be loaded as listed
@@ -111,7 +112,9 @@ def main():
         main = read_dck(os.path.join(a.gauntlet, f))
         st = per_deck[f]
         rows, flags_deck = [], []
-        for c, n in main.items():
+        # sideboard cards show up in the logs of best-of-3 runs; list the ones that were seen (copies: 0 in the main deck)
+        brought_in = {c: 0 for c, k in st.items() if k["seen"] and c not in main}
+        for c, n in {**main, **brought_in}.items():
             card = carddb.lookup(db, c)
             s = st.get(c, collections.Counter())
             seen, cast, act, played = s["seen"], s["cast"], s["activated"], s["played"]

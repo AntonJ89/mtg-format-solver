@@ -1,0 +1,12 @@
+Jund Sacrifice  vs  Azorius Countersculpt (new), best of 3
+A Jund Sacrifice: +4 Duress, 1 Leatherhead, Swamp Stalker  -4 Torch the Tower, 1 Wolverine, Fierce Fighter
+B Azorius Countersculpt (new): +1 Spell Snare, 1 Erode  -2 Jace's Machinations
+matches played: 12 (requested 12), 29 games, status: {'ok': 29}; drawn matches counted out: 0
+wall time 140s with 1 workers
+Jund Sacrifice matches    5/12     41.7%  95% CI [19.3%, 68.0%]
+  game 1                  7/12     58.3%  95% CI [32.0%, 80.7%]
+  sideboarded games       6/17     35.3%  95% CI [17.3%, 58.7%]
+  A on the play           5/15     33.3%  95% CI [15.2%, 58.3%]
+  A on the draw           8/14     57.1%  95% CI [32.6%, 78.6%]
+player on the play       11/29     37.9%  95% CI [22.7%, 56.0%]
+game 1 winner wins match    8/12     66.7%  95% CI [39.1%, 86.2%]

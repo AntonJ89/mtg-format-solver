@@ -1,0 +1,12 @@
+4c Control  vs  Dimir Midrange, best of 3
+A 4c Control: +1 Day of Judgment, 1 Fire Magic, 1 Pinnacle Starcage, 1 Spell Snare  -2 Together as One, 1 Twinned Vision, 1 Stock Up
+B Dimir Midrange: +3 Duress, 2 Disdainful Stroke, 1 Tishana's Tidebinder  -3 Requiting Hex, 1 Shoot the Sheriff, 2 Bitter Triumph
+matches played: 12 (requested 12), 31 games, status: {'ok': 31}; drawn matches counted out: 0
+wall time 156s with 1 workers
+4c Control matches        3/12     25.0%  95% CI [ 8.9%, 53.2%]
+  game 1                  6/12     50.0%  95% CI [25.4%, 74.6%]
+  sideboarded games       4/19     21.1%  95% CI [ 8.5%, 43.3%]
+  A on the play           7/18     38.9%  95% CI [20.3%, 61.4%]
+  A on the draw           3/13     23.1%  95% CI [ 8.2%, 50.3%]
+player on the play       17/31     54.8%  95% CI [37.8%, 70.8%]
+game 1 winner wins match    7/12     58.3%  95% CI [32.0%, 80.7%]

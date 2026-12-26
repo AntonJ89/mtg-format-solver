@@ -1,0 +1,619 @@
+{
+ "format": "standard",
+ "never_cast": {
+  "Day of Black Sun": "0 casts of 81 copies seen",
+  "Q, Stacking the Deck": "0 of 34",
+  "Vicious Rivalry": "0 of 18",
+  "Maelstrom Pulse": "4 of 32",
+  "Meltstrider's Resolve": "0 of 130",
+  "Salt Vampire": "0 of 303",
+  "Settle the Wreckage": "0 of 22"
+ },
+ "decks": {
+  "4c Control": {
+   "on_choice": "play",
+   "vs": {
+    "Jund Sacrifice": {
+     "in": ["1 Spell Snare", "1 Fire Magic", "1 Day of Judgment", "1 Pinnacle Starcage", "2 Beza, the Bounding Spring"],
+     "out": ["1 Twinned Vision", "2 Flashback", "2 Together as One", "1 Stock Up"],
+     "why": "cheap creature deck full of two-drops"
+    },
+    "Azorius Momo": {
+     "in": ["1 Day of Judgment", "1 Fire Magic", "1 Pinnacle Starcage", "2 Strategic Betrayal"],
+     "out": ["2 Spell Snare", "2 Together as One", "1 Twinned Vision"],
+     "why": "more sweepers; Betrayal also exiles the flashback cards"
+    },
+    "Dimir Uldaros Theorix": {
+     "in": ["2 Negate", "1 Outrageous Robbery", "2 Strategic Betrayal", "2 Emeritus of Ideation"],
+     "out": ["2 Fire Magic", "2 Day of Judgment", "2 Sear", "1 Twinned Vision"],
+     "why": "few, large creatures; Betrayal takes the graveyard Spider-Man and Theorix need"
+    },
+    "Mono-Green Landfall": {
+     "in": ["1 Flashfreeze", "1 Day of Judgment", "1 Fire Magic", "1 Pinnacle Starcage", "2 Beza, the Bounding Spring"],
+     "out": ["2 Together as One", "1 Twinned Vision", "2 Spell Snare", "1 Flashback"],
+     "why": "sweep before the landfall payoffs"
+    },
+    "Selesnya Ouroboroid": {
+     "in": ["1 Day of Judgment", "1 Fire Magic", "1 Pinnacle Starcage", "1 Flashfreeze", "1 Spell Snare", "2 Beza, the Bounding Spring"],
+     "out": ["2 Together as One", "1 Twinned Vision", "2 Flashback", "1 Jeskai Revelation", "1 Stock Up"],
+     "why": "survive the first four turns"
+    },
+    "Azorius Countersculpt": {
+     "in": ["2 Negate", "1 Outrageous Robbery", "1 Spell Snare", "2 Emeritus of Ideation"],
+     "out": ["2 Day of Judgment", "2 Fire Magic", "2 Sear"],
+     "why": "almost no creatures to remove"
+    },
+    "Dimir Midrange": {
+     "in": ["1 Day of Judgment", "1 Fire Magic", "1 Pinnacle Starcage", "1 Spell Snare"],
+     "out": ["2 Together as One", "1 Twinned Vision", "1 Stock Up"],
+     "why": "x/1 flyers and two-mana interaction"
+    },
+    "Mono-Red Aggro": {
+     "in": ["1 Day of Judgment", "1 Fire Magic", "1 Pinnacle Starcage", "1 Flashfreeze", "1 Spell Snare", "2 Beza, the Bounding Spring"],
+     "out": ["2 Together as One", "1 Twinned Vision", "2 Flashback", "2 Stock Up"],
+     "why": "survive: sweepers and life"
+    },
+    "Izzet Spellementals": {
+     "in": ["2 Negate", "1 Flashfreeze", "1 Outrageous Robbery", "2 Strategic Betrayal"],
+     "out": ["2 Fire Magic", "1 Day of Judgment", "2 Sear", "1 Together as One"],
+     "why": "large creatures; Betrayal empties the graveyard that makes them cheap"
+    },
+    "Lifegain": {
+     "in": ["1 Day of Judgment", "1 Fire Magic", "1 Pinnacle Starcage", "1 Spell Snare"],
+     "out": ["2 Together as One", "1 Twinned Vision", "1 Stock Up"],
+     "why": "sweep the one- and two-drops"
+    }
+   }
+  },
+  "Jund Sacrifice": {
+   "on_choice": "play",
+   "vs": {
+    "4c Control": {
+     "in": ["4 Duress", "1 Q, Stacking the Deck", "1 Leatherhead, Swamp Stalker"],
+     "out": ["4 Torch the Tower", "1 Bitter Triumph", "1 Witherbloom Charm"],
+     "why": "no creatures to kill; take the sweepers"
+    },
+    "Azorius Momo": {
+     "in": ["2 Fire Magic", "1 Bitter Triumph", "1 Vicious Rivalry", "1 Maelstrom Pulse"],
+     "out": ["1 Tarrian's Journal", "1 The Ooze", "2 Lively Dirge", "1 Gene Pollinator"],
+     "why": "removal over slow value"
+    },
+    "Dimir Uldaros Theorix": {
+     "in": ["4 Duress", "1 Ghost Vacuum", "1 Q, Stacking the Deck", "1 Bitter Triumph"],
+     "out": ["4 Torch the Tower", "1 Witherbloom Charm", "1 Wolverine, Fierce Fighter", "1 Tarrian's Journal"],
+     "why": "creatures are out of burn range; they reuse the graveyard"
+    },
+    "Mono-Green Landfall": {
+     "in": ["2 Fire Magic", "1 Bitter Triumph", "1 Maelstrom Pulse", "1 Guerrilla Gorilla", "1 Vicious Rivalry"],
+     "out": ["1 Tarrian's Journal", "1 The Ooze", "2 Lively Dirge", "2 Obsessive Pursuit"],
+     "why": "kill the early creatures; Gorilla answers Ascension and Nursery"
+    },
+    "Selesnya Ouroboroid": {
+     "in": ["2 Fire Magic", "1 Bitter Triumph", "1 Vicious Rivalry", "1 Maelstrom Pulse"],
+     "out": ["1 Tarrian's Journal", "1 The Ooze", "2 Lively Dirge", "1 Obsessive Pursuit"],
+     "why": "removal for the counter engines"
+    },
+    "Azorius Countersculpt": {
+     "in": ["4 Duress", "1 Q, Stacking the Deck", "1 Leatherhead, Swamp Stalker", "1 Maelstrom Pulse"],
+     "out": ["4 Torch the Tower", "1 Wolverine, Fierce Fighter", "1 The Ooze", "1 Tarrian's Journal"],
+     "why": "discard and sticky threats; Pulse hits Jace and Starcage"
+    },
+    "Dimir Midrange": {
+     "in": ["2 Fire Magic", "1 Bitter Triumph", "1 Maelstrom Pulse"],
+     "out": ["1 Tarrian's Journal", "1 The Ooze", "2 Lively Dirge"],
+     "why": "x/1 flyers, Kaito"
+    },
+    "Mono-Red Aggro": {
+     "in": ["2 Fire Magic", "1 Bitter Triumph"],
+     "out": ["1 Tarrian's Journal", "1 The Ooze", "1 Obsessive Pursuit"],
+     "why": "cheap removal; Obsessive Pursuit costs life"
+    },
+    "Izzet Spellementals": {
+     "in": ["4 Duress", "1 Ghost Vacuum", "1 Bitter Triumph"],
+     "out": ["3 Torch the Tower", "1 Witherbloom Charm", "1 Wolverine, Fierce Fighter", "1 The Ooze"],
+     "why": "creatures out of burn range; Vacuum slows the graveyard"
+    },
+    "Lifegain": {
+     "in": ["2 Fire Magic", "1 Bitter Triumph", "1 Test of Courage", "1 Maelstrom Pulse"],
+     "out": ["1 Tarrian's Journal", "1 The Ooze", "2 Lively Dirge", "1 Obsessive Pursuit"],
+     "why": "kill the lifegain engine creatures; Courage hits Convocation"
+    }
+   }
+  },
+  "Azorius Momo": {
+   "on_choice": "play",
+   "vs": {
+    "4c Control": {
+     "in": ["2 No More Lies", "1 Spell Pierce", "1 The Theorist, Jace Beleren", "1 Sphinx of False Conclusions"],
+     "out": ["1 Seam Rip", "1 Erode", "1 Get Lost", "1 Nurturing Pixie", "1 Practiced Offense"],
+     "why": "removal has no targets; refill after sweepers"
+    },
+    "Jund Sacrifice": {
+     "in": ["2 Clarion Conqueror", "3 Seam Rip"],
+     "out": ["2 Springleaf Drum", "1 Nurturing Pixie", "2 Daydream"],
+     "why": "Conqueror stops their sacrifice artifacts, and our own Drum"
+    },
+    "Dimir Uldaros Theorix": {
+     "in": ["2 No More Lies", "1 The Theorist, Jace Beleren", "1 Sphinx of False Conclusions"],
+     "out": ["1 Seam Rip", "1 Nurturing Pixie", "2 Practiced Offense"],
+     "why": "cards that do not lose to one-for-one removal"
+    },
+    "Mono-Green Landfall": {
+     "in": ["3 Seam Rip", "1 Pyrrhic Strike"],
+     "out": ["1 Nurturing Pixie", "1 Guiding Hydra", "1 Springleaf Drum", "1 Daydream"],
+     "why": "remove the early landfall creatures; Strike hits Ascension or Hydra"
+    },
+    "Selesnya Ouroboroid": {
+     "in": ["3 Seam Rip", "1 Pyrrhic Strike"],
+     "out": ["1 Nurturing Pixie", "1 Guiding Hydra", "1 Daydream", "1 Springleaf Drum"],
+     "why": "remove the two-drops; Strike kills Ouroboroid"
+    },
+    "Azorius Countersculpt": {
+     "in": ["2 No More Lies", "1 Spell Pierce", "2 Clarion Conqueror"],
+     "out": ["1 Seam Rip", "1 Erode", "1 Nurturing Pixie", "2 Springleaf Drum"],
+     "why": "Conqueror shuts off Jace, and our own Drum"
+    },
+    "Dimir Midrange": {
+     "in": ["3 Seam Rip"],
+     "out": ["1 Nurturing Pixie", "1 Guiding Hydra", "1 Springleaf Drum"],
+     "why": "cheap creatures to exile"
+    },
+    "Mono-Red Aggro": {
+     "in": ["3 Seam Rip"],
+     "out": ["1 Nurturing Pixie", "1 Guiding Hydra", "1 Springleaf Drum"],
+     "why": "every creature but the four- and five-drops is a target"
+    },
+    "Izzet Spellementals": {
+     "in": ["2 No More Lies", "1 Spell Pierce"],
+     "out": ["1 Seam Rip", "1 Nurturing Pixie", "1 Guiding Hydra"],
+     "why": "nothing cheap to exile; counter the bounce and the large Elementals"
+    },
+    "Lifegain": {
+     "in": ["3 Seam Rip", "1 Pyrrhic Strike", "2 Clarion Conqueror"],
+     "out": ["1 Nurturing Pixie", "1 Guiding Hydra", "2 Springleaf Drum", "2 Daydream"],
+     "why": "exile the engine pieces; Conqueror is a 3/3 flyer they cannot race"
+    }
+   }
+  },
+  "Dimir Uldaros Theorix": {
+   "on_choice": "play",
+   "vs": {
+    "4c Control": {
+     "in": ["2 Duress", "1 Negate", "1 Disdainful Stroke", "2 Spell Snare"],
+     "out": ["4 Requiting Hex", "2 Deadly Cover-Up"],
+     "why": "no creatures to kill"
+    },
+    "Jund Sacrifice": {
+     "in": ["2 Day of Black Sun", "1 M.O.D.O.K.", "2 Spell Snare", "2 Flashfreeze"],
+     "out": ["2 The Theorist, Jace Beleren", "1 Sphinx of False Conclusions", "2 Three Steps Ahead", "2 Deceit"],
+     "why": "cheap answers for small creatures"
+    },
+    "Azorius Momo": {
+     "in": ["1 M.O.D.O.K.", "2 Day of Black Sun"],
+     "out": ["2 Three Steps Ahead", "1 The Theorist, Jace Beleren"],
+     "why": "sweepers and a -1/-1 effect"
+    },
+    "Mono-Green Landfall": {
+     "in": ["2 Flashfreeze", "2 Day of Black Sun"],
+     "out": ["2 The Theorist, Jace Beleren", "2 Three Steps Ahead"],
+     "why": "Jace is too slow; answers for green spells"
+    },
+    "Selesnya Ouroboroid": {
+     "in": ["1 M.O.D.O.K.", "2 Flashfreeze", "2 Spell Snare", "2 Day of Black Sun"],
+     "out": ["3 The Theorist, Jace Beleren", "2 Three Steps Ahead", "1 Sphinx of False Conclusions", "1 Deceit"],
+     "why": "sweepers; Jace is too slow"
+    },
+    "Azorius Countersculpt": {
+     "in": ["2 Duress", "1 Negate", "1 Disdainful Stroke", "2 Spell Snare"],
+     "out": ["4 Requiting Hex", "2 Deadly Cover-Up"],
+     "why": "no creatures to kill"
+    },
+    "Dimir Midrange": {
+     "in": ["1 M.O.D.O.K.", "2 Spell Snare", "2 Day of Black Sun"],
+     "out": ["2 The Theorist, Jace Beleren", "1 Emeritus of Ideation", "2 Deceit"],
+     "why": "x/1 flyers"
+    },
+    "Mono-Red Aggro": {
+     "in": ["2 Flashfreeze", "2 Spell Snare", "1 M.O.D.O.K.", "2 Day of Black Sun"],
+     "out": ["3 The Theorist, Jace Beleren", "2 Three Steps Ahead", "1 Emeritus of Ideation", "1 Deceit"],
+     "why": "cheap answers; Jace is too slow"
+    },
+    "Izzet Spellementals": {
+     "in": ["2 Duress", "1 Disdainful Stroke", "1 Ghost Vacuum", "1 Negate", "2 Flashfreeze"],
+     "out": ["4 Requiting Hex", "1 Deadly Cover-Up", "2 The Theorist, Jace Beleren"],
+     "why": "Hex has no targets; Vacuum slows the graveyard"
+    },
+    "Lifegain": {
+     "in": ["2 Spell Snare", "1 M.O.D.O.K.", "2 Day of Black Sun"],
+     "out": ["2 The Theorist, Jace Beleren", "2 Three Steps Ahead", "1 Sphinx of False Conclusions"],
+     "why": "sweep the small creatures"
+    }
+   }
+  },
+  "Mono-Green Landfall": {
+   "on_choice": "play",
+   "vs": {
+    "4c Control": {
+     "in": ["2 Surrak, Elusive Hunter", "2 Sandman, Shifting Scoundrel", "1 Sapling Nursery"],
+     "out": ["2 Carnivorous Cultivator", "2 Llanowar Elves", "1 Esper Origins"],
+     "why": "uncounterable and recurring threats against sweepers"
+    },
+    "Jund Sacrifice": {
+     "in": ["4 Meltstrider's Resolve", "2 Keen-Eyed Curator"],
+     "out": ["2 Esper Origins", "1 Sapling Nursery", "1 Earthbender Ascension", "2 Mossborn Hydra"],
+     "why": "fight their small creatures; Curator exiles what Dirge wants"
+    },
+    "Azorius Momo": {
+     "in": ["2 Warg Tactics", "4 Meltstrider's Resolve"],
+     "out": ["2 Esper Origins", "2 Mossborn Hydra", "2 Icetill Explorer"],
+     "why": "answers for flyers"
+    },
+    "Dimir Uldaros Theorix": {
+     "in": ["2 Surrak, Elusive Hunter", "2 Keen-Eyed Curator", "1 Sapling Nursery"],
+     "out": ["2 Llanowar Elves", "2 Esper Origins", "1 Mossborn Hydra"],
+     "why": "threats that punish removal; Curator takes the graveyard Spider-Man and Theorix need"
+    },
+    "Selesnya Ouroboroid": {
+     "in": ["2 Sandman, Shifting Scoundrel", "4 Meltstrider's Resolve"],
+     "out": ["2 Esper Origins", "1 Sapling Nursery", "1 Mossborn Hydra", "2 Earthbender Ascension"],
+     "why": "fight the engines early; Sandman outgrows them"
+    },
+    "Azorius Countersculpt": {
+     "in": ["2 Surrak, Elusive Hunter", "2 Sandman, Shifting Scoundrel", "1 Sapling Nursery"],
+     "out": ["2 Llanowar Elves", "2 Carnivorous Cultivator", "1 Esper Origins"],
+     "why": "uncounterable and recurring threats against sweepers"
+    },
+    "Dimir Midrange": {
+     "in": ["2 Surrak, Elusive Hunter", "4 Meltstrider's Resolve"],
+     "out": ["2 Esper Origins", "2 Earthbender Ascension", "1 Mossborn Hydra", "1 Sapling Nursery"],
+     "why": "fight the small flyers; Surrak ignores counterspells"
+    },
+    "Mono-Red Aggro": {
+     "in": ["2 Sandman, Shifting Scoundrel", "4 Meltstrider's Resolve"],
+     "out": ["2 Mossborn Hydra", "1 Sapling Nursery", "2 Earthbender Ascension", "1 Icetill Explorer"],
+     "why": "large blockers; Esper Origins stays for the life"
+    },
+    "Izzet Spellementals": {
+     "in": ["2 Surrak, Elusive Hunter", "2 Keen-Eyed Curator"],
+     "out": ["2 Esper Origins", "2 Mossborn Hydra"],
+     "why": "Surrak ignores counters; Curator empties the graveyard that makes the Elementals cheap"
+    },
+    "Lifegain": {
+     "in": ["2 Sandman, Shifting Scoundrel", "4 Meltstrider's Resolve"],
+     "out": ["2 Esper Origins", "2 Mossborn Hydra", "2 Icetill Explorer"],
+     "why": "fight the engine creatures"
+    }
+   }
+  },
+  "Selesnya Ouroboroid": {
+   "on_choice": "play",
+   "vs": {
+    "4c Control": {
+     "in": ["3 Storm, Windrider", "1 Jennifer Walters"],
+     "out": ["1 Meltstrider's Resolve", "1 Seam Rip", "1 Guiding Hydra", "1 Lavaspur Boots"],
+     "why": "dead removal for threats; Walters stops instants on our turn"
+    },
+    "Jund Sacrifice": {
+     "in": ["1 Seam Rip", "1 Erode", "1 Get Lost", "2 Sheltered by Ghosts"],
+     "out": ["1 Guiding Hydra", "1 Lavaspur Boots", "1 Gene Pollinator", "2 Surrak, Elusive Hunter"],
+     "why": "removal and lifelink"
+    },
+    "Azorius Momo": {
+     "in": ["3 Storm, Windrider", "1 Erode", "1 Get Lost", "2 Sheltered by Ghosts"],
+     "out": ["1 Guiding Hydra", "1 Lavaspur Boots", "2 Surrak, Elusive Hunter", "1 Gene Pollinator", "2 Leatherhead, Swamp Stalker"],
+     "why": "Storm stops flyers from attacking us"
+    },
+    "Dimir Uldaros Theorix": {
+     "in": ["3 Storm, Windrider", "1 Erode", "1 Get Lost"],
+     "out": ["1 Meltstrider's Resolve", "1 Seam Rip", "1 Guiding Hydra", "1 Lavaspur Boots", "1 Gene Pollinator"],
+     "why": "Storm holds off Theorix; removal for Spider-Man"
+    },
+    "Mono-Green Landfall": {
+     "in": ["1 Erode", "1 Get Lost", "1 Seam Rip", "2 Sheltered by Ghosts"],
+     "out": ["1 Guiding Hydra", "1 Lavaspur Boots", "1 Gene Pollinator", "2 Surrak, Elusive Hunter"],
+     "why": "removal for the landfall creatures"
+    },
+    "Azorius Countersculpt": {
+     "in": ["3 Storm, Windrider", "1 Jennifer Walters", "1 Get Lost"],
+     "out": ["1 Meltstrider's Resolve", "1 Seam Rip", "1 Guiding Hydra", "1 Lavaspur Boots", "1 Gene Pollinator"],
+     "why": "dead removal for threats; Get Lost hits Jace"
+    },
+    "Dimir Midrange": {
+     "in": ["3 Storm, Windrider", "1 Erode", "1 Seam Rip", "2 Sheltered by Ghosts"],
+     "out": ["1 Guiding Hydra", "1 Lavaspur Boots", "2 Gene Pollinator", "2 Leatherhead, Swamp Stalker", "1 Practiced Offense"],
+     "why": "Storm stops the small flyers"
+    },
+    "Mono-Red Aggro": {
+     "in": ["1 Erode", "1 Seam Rip", "1 Get Lost", "2 Sheltered by Ghosts"],
+     "out": ["1 Guiding Hydra", "1 Lavaspur Boots", "2 Leatherhead, Swamp Stalker", "1 Brightglass Gearhulk"],
+     "why": "cheap removal and lifelink"
+    },
+    "Izzet Spellementals": {
+     "in": ["3 Storm, Windrider", "1 Erode", "1 Get Lost"],
+     "out": ["1 Meltstrider's Resolve", "1 Seam Rip", "1 Guiding Hydra", "1 Lavaspur Boots", "1 Gene Pollinator"],
+     "why": "Storm stops Sunderflock; removal for the large Elementals"
+    },
+    "Lifegain": {
+     "in": ["1 Seam Rip", "1 Erode", "1 Get Lost", "2 Sheltered by Ghosts"],
+     "out": ["1 Guiding Hydra", "1 Lavaspur Boots", "1 Gene Pollinator", "2 Surrak, Elusive Hunter"],
+     "why": "remove the engine creatures"
+    }
+   }
+  },
+  "Azorius Countersculpt": {
+   "on_choice": "play",
+   "vs": {
+    "4c Control": {
+     "in": ["1 Negate", "1 Captain Marvel, Earth's Protector", "1 Emeritus of Ideation", "3 Sphinx of False Conclusions", "1 Wan Shi Tong, Librarian", "1 Three Steps Ahead"],
+     "out": ["4 Day of Judgment", "4 Seam Rip"],
+     "why": "nothing to sweep: become the deck with threats"
+    },
+    "Jund Sacrifice": {
+     "in": ["1 Spell Snare", "1 Erode"],
+     "out": ["2 Jace's Machinations"],
+     "why": "cheap answers over card advantage"
+    },
+    "Azorius Momo": {
+     "in": ["1 Erode", "1 Settle the Wreckage", "1 Captain Marvel, Earth's Protector"],
+     "out": ["2 Spell Snare", "1 Jace's Machinations"],
+     "why": "few two-drops to Snare; Marvel blocks flyers"
+    },
+    "Dimir Uldaros Theorix": {
+     "in": ["1 Negate", "1 Emeritus of Ideation", "3 Sphinx of False Conclusions", "1 Wan Shi Tong, Librarian", "1 Three Steps Ahead"],
+     "out": ["4 Seam Rip", "3 Day of Judgment"],
+     "why": "threats that survive removal"
+    },
+    "Mono-Green Landfall": {
+     "in": ["1 Erode", "1 Settle the Wreckage", "1 Captain Marvel, Earth's Protector"],
+     "out": ["2 Spell Snare", "1 Jace's Machinations"],
+     "why": "more ways to stop one large attack"
+    },
+    "Selesnya Ouroboroid": {
+     "in": ["1 Erode", "1 Spell Snare", "1 Settle the Wreckage", "1 Captain Marvel, Earth's Protector"],
+     "out": ["3 Jace's Machinations", "1 Consult the Star Charts"],
+     "why": "cheap answers"
+    },
+    "Dimir Midrange": {
+     "in": ["1 Erode", "1 Spell Snare", "1 Captain Marvel, Earth's Protector"],
+     "out": ["3 Jace's Machinations"],
+     "why": "cheap answers"
+    },
+    "Mono-Red Aggro": {
+     "in": ["1 Erode", "1 Spell Snare", "1 Captain Marvel, Earth's Protector", "1 Settle the Wreckage"],
+     "out": ["3 Jace's Machinations", "1 Consult the Star Charts"],
+     "why": "cheap answers, and Marvel gains life"
+    },
+    "Izzet Spellementals": {
+     "in": ["1 Negate", "1 Erode", "1 Three Steps Ahead", "1 Emeritus of Ideation", "1 Wan Shi Tong, Librarian"],
+     "out": ["4 Seam Rip", "1 Pinnacle Starcage"],
+     "why": "nothing cheap to exile; counter the Elementals"
+    },
+    "Lifegain": {
+     "in": ["1 Spell Snare", "1 Erode"],
+     "out": ["2 Jace's Machinations"],
+     "why": "remove the engine creatures"
+    }
+   }
+  },
+  "Dimir Midrange": {
+   "on_choice": "play",
+   "vs": {
+    "4c Control": {
+     "in": ["3 Duress", "2 Disdainful Stroke", "1 Tishana's Tidebinder"],
+     "out": ["3 Requiting Hex", "1 Shoot the Sheriff", "2 Bitter Triumph"],
+     "why": "no creatures to kill"
+    },
+    "Jund Sacrifice": {
+     "in": ["2 Day of Black Sun", "1 Requiting Hex", "1 Spell Snare", "1 Flashfreeze"],
+     "out": ["1 Wan Shi Tong, Librarian", "2 Kaito, Bane of Nightmares", "2 Enduring Curiosity"],
+     "why": "cheap removal over four-drops"
+    },
+    "Azorius Momo": {
+     "in": ["2 Day of Black Sun", "1 Shoot the Sheriff", "1 Requiting Hex", "1 Strategic Betrayal"],
+     "out": ["2 Spell Snare", "1 Wan Shi Tong, Librarian", "2 We Say Thee Nay!"],
+     "why": "removal; few two-drops to Snare"
+    },
+    "Dimir Uldaros Theorix": {
+     "in": ["3 Duress", "2 Disdainful Stroke"],
+     "out": ["3 Requiting Hex", "1 Floodpits Drowner", "1 Wan Shi Tong, Librarian"],
+     "why": "their creatures cost four and more"
+    },
+    "Mono-Green Landfall": {
+     "in": ["1 Flashfreeze", "1 Requiting Hex", "1 Shoot the Sheriff", "2 Day of Black Sun", "1 Strategic Betrayal"],
+     "out": ["2 Salt Vampire", "2 Spell Snare", "2 Kaito, Bane of Nightmares"],
+     "why": "removal for the landfall creatures"
+    },
+    "Selesnya Ouroboroid": {
+     "in": ["2 Day of Black Sun", "1 Requiting Hex", "1 Shoot the Sheriff", "1 Flashfreeze", "1 Spell Snare"],
+     "out": ["2 Salt Vampire", "1 Wan Shi Tong, Librarian", "2 We Say Thee Nay!", "1 Kaito, Bane of Nightmares"],
+     "why": "cheap removal and sweepers"
+    },
+    "Azorius Countersculpt": {
+     "in": ["3 Duress", "2 Disdainful Stroke"],
+     "out": ["3 Requiting Hex", "1 Shoot the Sheriff", "1 Strategic Betrayal"],
+     "why": "almost no creatures to kill"
+    },
+    "Mono-Red Aggro": {
+     "in": ["1 Flashfreeze", "1 Requiting Hex", "1 Shoot the Sheriff", "1 Spell Snare", "1 Strategic Betrayal", "2 Day of Black Sun"],
+     "out": ["1 Wan Shi Tong, Librarian", "1 The Wondrous Wasp", "2 Kaito, Bane of Nightmares", "1 Enduring Curiosity", "2 We Say Thee Nay!"],
+     "why": "cheap removal over four-drops"
+    },
+    "Izzet Spellementals": {
+     "in": ["2 Disdainful Stroke", "1 Flashfreeze", "1 Strategic Betrayal", "2 Duress"],
+     "out": ["3 Requiting Hex", "1 Tishana's Tidebinder", "1 Shoot the Sheriff", "1 The Wondrous Wasp"],
+     "why": "counter the large Elementals; Betrayal takes the graveyard"
+    },
+    "Lifegain": {
+     "in": ["1 Requiting Hex", "1 Shoot the Sheriff", "1 Spell Snare", "2 Day of Black Sun"],
+     "out": ["1 Wan Shi Tong, Librarian", "2 We Say Thee Nay!", "2 Enduring Curiosity"],
+     "why": "kill the engine creatures"
+    }
+   }
+  },
+  "Mono-Red Aggro": {
+   "on_choice": "play",
+   "vs": {
+    "4c Control": {
+     "in": ["2 The Legend of Roku", "2 Hexing Squelcher", "3 Vengeful Tracker"],
+     "out": ["4 Burst Lightning", "2 Manifold Mouse", "1 Nova Hellkite"],
+     "why": "no creatures to burn; Squelcher stops counterspells"
+    },
+    "Azorius Momo": {
+     "in": ["2 Torch the Tower", "1 Sear", "1 Impractical Joke", "2 Giant Cindermaw"],
+     "out": ["3 Emberheart Challenger", "2 Manifold Mouse", "1 Captain James T. Kirk"],
+     "why": "burn for the flyers; Cindermaw stops Sage of the Skies gaining life"
+    },
+    "Jund Sacrifice": {
+     "in": ["3 Vengeful Tracker", "2 Torch the Tower"],
+     "out": ["2 Manifold Mouse", "2 Emberheart Challenger", "1 Captain James T. Kirk"],
+     "why": "Tracker punishes every artifact they sacrifice"
+    },
+    "Mono-Green Landfall": {
+     "in": ["2 Torch the Tower", "1 Sear", "1 Impractical Joke"],
+     "out": ["4 Sunspine Lynx"],
+     "why": "burn the early landfall creatures; Lynx does little against basics"
+    },
+    "Dimir Uldaros Theorix": {
+     "in": ["2 The Legend of Roku", "2 Giant Cindermaw", "2 Hexing Squelcher"],
+     "out": ["2 Manifold Mouse", "3 Emberheart Challenger", "1 Stadium Headliner"],
+     "why": "sturdier threats against cheap removal"
+    },
+    "Izzet Spellementals": {
+     "in": ["2 Hexing Squelcher", "2 Ghost Vacuum", "2 The Legend of Roku"],
+     "out": ["4 Burst Lightning", "2 Manifold Mouse"],
+     "why": "burn does not kill the Elementals; Vacuum keeps them expensive"
+    },
+    "Lifegain": {
+     "in": ["2 Giant Cindermaw", "2 Torch the Tower", "1 Sear", "1 Impractical Joke"],
+     "out": ["2 Manifold Mouse", "3 Emberheart Challenger", "1 Captain James T. Kirk"],
+     "why": "Cindermaw and Lynx turn off lifegain; burn the engine creatures"
+    },
+    "Dimir Midrange": {
+     "in": ["2 Torch the Tower", "1 Sear", "1 Impractical Joke"],
+     "out": ["2 Manifold Mouse", "2 Emberheart Challenger"],
+     "why": "burn for x/1 creatures and Kaito"
+    },
+    "Selesnya Ouroboroid": {
+     "in": ["2 Torch the Tower", "1 Sear", "1 Impractical Joke"],
+     "out": ["2 Manifold Mouse", "2 Emberheart Challenger"],
+     "why": "burn the engines before they grow"
+    },
+    "Azorius Countersculpt": {
+     "in": ["2 The Legend of Roku", "2 Hexing Squelcher"],
+     "out": ["4 Burst Lightning"],
+     "why": "no creatures to burn; Squelcher stops counterspells"
+    }
+   }
+  },
+  "Izzet Spellementals": {
+   "on_choice": "play",
+   "vs": {
+    "4c Control": {
+     "in": ["1 Negate", "1 Spell Pierce", "1 Disdainful Stroke", "3 Colorstorm Stallion", "1 The Legend of Kuruk"],
+     "out": ["2 Impractical Joke", "3 Burst Lightning", "2 Get Out"],
+     "why": "no creatures to burn; more threats and counters"
+    },
+    "Azorius Momo": {
+     "in": ["2 Avengers Disassembled", "1 Get Out"],
+     "out": ["1 Spell Pierce", "2 Spell Snare"],
+     "why": "sweeper for the flyers; few two-drops to Snare"
+    },
+    "Jund Sacrifice": {
+     "in": ["2 Avengers Disassembled", "1 Spell Snare", "1 Flashfreeze"],
+     "out": ["1 Spell Pierce", "1 Stock Up", "1 Anthropological Mission", "1 Traumatic Critique"],
+     "why": "sweeper for small creatures"
+    },
+    "Mono-Green Landfall": {
+     "in": ["2 Avengers Disassembled", "1 Flashfreeze", "1 Get Out"],
+     "out": ["2 Spell Snare", "1 Spell Pierce", "1 Anthropological Mission"],
+     "why": "sweep early; counter green spells"
+    },
+    "Dimir Uldaros Theorix": {
+     "in": ["1 Disdainful Stroke", "1 Ghost Vacuum", "1 Negate", "3 Colorstorm Stallion"],
+     "out": ["2 Impractical Joke", "3 Burst Lightning", "1 Anthropological Mission"],
+     "why": "burn is weak against 4/4s; Vacuum takes Spider-Man targets"
+    },
+    "Mono-Red Aggro": {
+     "in": ["2 Avengers Disassembled", "1 Flashfreeze", "1 Spell Snare", "1 Get Out"],
+     "out": ["1 Anthropological Mission", "1 Stock Up", "1 Spell Pierce", "2 Flow State"],
+     "why": "cheap answers over card selection"
+    },
+    "Lifegain": {
+     "in": ["2 Avengers Disassembled", "1 Spell Snare", "2 Sunspine Lynx"],
+     "out": ["1 Spell Pierce", "1 Anthropological Mission", "1 Stock Up", "2 Get Out"],
+     "why": "sweeper, and Lynx turns off lifegain"
+    },
+    "Dimir Midrange": {
+     "in": ["2 Avengers Disassembled", "1 Spell Snare"],
+     "out": ["1 Anthropological Mission", "1 Spell Pierce", "1 Stock Up"],
+     "why": "sweeper for x/1 flyers"
+    },
+    "Selesnya Ouroboroid": {
+     "in": ["2 Avengers Disassembled", "1 Flashfreeze", "1 Spell Snare", "1 Get Out"],
+     "out": ["1 Anthropological Mission", "1 Spell Pierce", "1 Stock Up", "2 Flow State"],
+     "why": "sweep before the counters pile up"
+    },
+    "Azorius Countersculpt": {
+     "in": ["1 Negate", "1 Spell Pierce", "1 Disdainful Stroke", "3 Colorstorm Stallion"],
+     "out": ["2 Impractical Joke", "3 Burst Lightning", "1 Get Out"],
+     "why": "no creatures to burn; more threats and counters"
+    }
+   }
+  },
+  "Lifegain": {
+   "on_choice": "play",
+   "vs": {
+    "4c Control": {
+     "in": ["2 Duress", "1 Lunar Convocation", "1 Clarion Conqueror", "2 Salt Vampire"],
+     "out": ["3 Erode", "1 Aunt May", "2 Hinterland Sanctifier"],
+     "why": "Erode has no targets; discard the sweepers"
+    },
+    "Azorius Momo": {
+     "in": ["3 Seam Rip", "2 Pyrrhic Strike", "1 Clarion Conqueror"],
+     "out": ["2 Starscape Cleric", "1 Aunt May", "2 Liliana the Faultless", "1 Professor Dellian Fel"],
+     "why": "cheap removal; Cleric cannot block"
+    },
+    "Jund Sacrifice": {
+     "in": ["1 Clarion Conqueror", "2 Shattered Acolyte", "3 Seam Rip"],
+     "out": ["1 Professor Dellian Fel", "2 Liliana the Faultless", "1 Aunt May", "2 Starscape Cleric"],
+     "why": "Conqueror stops the sacrifice artifacts"
+    },
+    "Mono-Green Landfall": {
+     "in": ["3 Seam Rip", "2 Pyrrhic Strike", "2 Shattered Acolyte"],
+     "out": ["1 Aunt May", "2 Liliana the Faultless", "2 Starscape Cleric", "1 Professor Dellian Fel", "1 Moseo, Vein's New Dean"],
+     "why": "remove the early creatures and Ascension"
+    },
+    "Dimir Uldaros Theorix": {
+     "in": ["2 Duress", "2 Pyrrhic Strike", "1 Lunar Convocation"],
+     "out": ["1 Aunt May", "2 Liliana the Faultless", "2 Hinterland Sanctifier"],
+     "why": "discard sweepers; Strike kills the large creatures"
+    },
+    "Mono-Red Aggro": {
+     "in": ["1 Crystal Barricade", "3 Seam Rip"],
+     "out": ["2 Liliana the Faultless", "1 Professor Dellian Fel", "1 Starscape Cleric"],
+     "why": "Barricade stops burn; exile the cheap attackers"
+    },
+    "Izzet Spellementals": {
+     "in": ["2 Duress", "2 Pyrrhic Strike", "1 Lunar Convocation", "1 Crystal Barricade"],
+     "out": ["1 Aunt May", "2 Liliana the Faultless", "2 Hinterland Sanctifier", "1 Starscape Cleric"],
+     "why": "Strike kills the large Elementals"
+    },
+    "Dimir Midrange": {
+     "in": ["3 Seam Rip", "1 Lunar Convocation"],
+     "out": ["1 Aunt May", "2 Liliana the Faultless", "1 Professor Dellian Fel"],
+     "why": "exile the small flyers"
+    },
+    "Selesnya Ouroboroid": {
+     "in": ["3 Seam Rip", "2 Pyrrhic Strike"],
+     "out": ["1 Aunt May", "2 Liliana the Faultless", "2 Starscape Cleric"],
+     "why": "remove the engines early"
+    },
+    "Azorius Countersculpt": {
+     "in": ["2 Duress", "1 Lunar Convocation", "1 Clarion Conqueror"],
+     "out": ["3 Erode", "1 Aunt May"],
+     "why": "Erode has almost no targets; Conqueror shuts off Jace"
+    }
+   }
+  }
+ }
+}
