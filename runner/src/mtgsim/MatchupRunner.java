@@ -77,12 +77,18 @@ public class MatchupRunner {
         final Game g = match.createGame();
         g.setNoGUIUser();
         if (mc != null) g.AI_FLAT_MONTE_CARLO = mc;
-        if (players != null) {
-            g.AI_TIMEOUT = 60; // a search may use half of what is left of this: its own time limit should decide
-            for (Player p : g.getRegisteredPlayers()) {
-                PlayerSpec.apply(p, players[p.getRegisteredPlayer() == ra ? 0 : 1]);
-            }
+        // Each side's strength (see PlayerSpec) comes from the caller, or from MTGSIM_AI_A and MTGSIM_AI_B
+        for (Player p : g.getRegisteredPlayers()) {
+            boolean isA = p.getRegisteredPlayer() == ra;
+            String spec = players != null ? players[isA ? 0 : 1] : System.getenv(isA ? "MTGSIM_AI_A" : "MTGSIM_AI_B");
+            if (spec == null || spec.isEmpty()) continue;
+            PlayerSpec.apply(p, spec);
+            // a search may use half of what is left of this: its own time limit should decide
+            if (spec.startsWith("deep")) g.AI_TIMEOUT = 60;
         }
+
+        // MTGSIM_STATE=1 adds a STATE line per player (life, hand, board, open mana) to the traced log
+        if (System.getenv("MTGSIM_STATE") != null) g.subscribeToEvents(new StateTracer(g));
 
         long t0 = System.nanoTime();
         String status = "ok";

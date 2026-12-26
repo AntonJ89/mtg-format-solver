@@ -494,3 +494,119 @@ index 8691a5c0c3..bf5d78ef12 100644
      /**
       * For AI simulation on a copy of the game: plays on from the current phase through the end of this turn into the
       * given phase of the next turn (upkeep, draw step and so on all really happen, so the next player draws their
+diff --git a/forge-gui-desktop/src/test/java/forge/ai/simulation/FlatMonteCarloDeepPlayoutTest.java b/forge-gui-desktop/src/test/java/forge/ai/simulation/FlatMonteCarloDeepPlayoutTest.java
+new file mode 100644
+index 0000000000..d805e8d558
+--- /dev/null
++++ b/forge-gui-desktop/src/test/java/forge/ai/simulation/FlatMonteCarloDeepPlayoutTest.java
+@@ -0,0 +1,110 @@
++package forge.ai.simulation;
++
++import java.util.Collections;
++import java.util.List;
++
++import org.testng.AssertJUnit;
++import org.testng.annotations.Test;
++
++import forge.ai.AITest;
++import forge.game.Game;
++import forge.game.card.Card;
++import forge.game.combat.Combat;
++import forge.game.phase.PhaseType;
++import forge.game.player.Player;
++import forge.game.spellability.SpellAbility;
++import forge.game.zone.ZoneType;
++
++/** Deep playouts: samples that are played on for several turns by both players. */
++public class FlatMonteCarloDeepPlayoutTest extends AITest {
++    private static final int LONG_TIMEOUT_MS = 180_000;
++
++    @Test
++    public void aLineMustBeatTheHeuristicLineByMoreThanChance() {
++        final long[] base = {0, 0, 0, 0};
++        AssertJUnit.assertTrue(FlatMonteCarloPicker.clearlyBetter(new long[] {100, 100, 100, 100}, base, 4, 0.5));
++        AssertJUnit.assertFalse("behind", FlatMonteCarloPicker.clearlyBetter(new long[] {-100, -100, -100, -100}, base, 4, 0.5));
++        AssertJUnit.assertFalse("one lucky win", FlatMonteCarloPicker.clearlyBetter(new long[] {3000, -900, -900, -900}, base, 4, 0.5));
++        AssertJUnit.assertFalse("one sample says nothing", FlatMonteCarloPicker.clearlyBetter(new long[] {3000}, base, 1, 0.5));
++    }
++
++    @Test(timeOut = LONG_TIMEOUT_MS)
++    public void deepSamplesPlayOnWithoutFailingAndLeaveTheRealGameAlone() {
++        final Game game = initAndCreateGame();
++        game.AI_TIMEOUT = 60;
++        final Player opp = game.getPlayers().get(0);
++        final Player ai = game.getPlayers().get(1);
++        ai.setTeam(0);
++        opp.setTeam(1);
++        addCards("Forest", 3, ai);
++        addCards("Mountain", 3, opp);
++        addCard("Grizzly Bears", opp).setSickness(false);
++        final Card centaur = addCardToZone("Centaur Courser", ai, ZoneType.Hand);
++        final Card bears = addCardToZone("Grizzly Bears", ai, ZoneType.Hand);
++        for (int i = 0; i < 20; i++) {
++            addCardToZone("Forest", ai, ZoneType.Library);
++            addCardToZone("Mountain", opp, ZoneType.Library);
++        }
++        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
++        game.getAction().checkStateEffects(true);
++        final SpellAbility first = centaur.getFirstSpellAbility();
++        final SpellAbility second = bears.getFirstSpellAbility();
++        first.setActivatingPlayer(ai);
++        second.setActivatingPlayer(ai);
++
++        final FlatMonteCarloPicker.Config cfg = new FlatMonteCarloPicker.Config();
++        cfg.deepTurns = 4;
++        cfg.budgetNanos = 20_000_000_000L;
++        final int failures = FlatMonteCarloPicker.getTotalFailures();
++        final int turn = game.getPhaseHandler().getTurn();
++        final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(ai, List.of(first, second),
++                Collections.emptyList(), cfg, null, FlatMonteCarloPicker.Mode.MAIN);
++
++        AssertJUnit.assertEquals("no sample may fail", failures, FlatMonteCarloPicker.getTotalFailures());
++        AssertJUnit.assertTrue("both lines sampled: " + result, result.decidedByRollouts && result.rollouts >= 4);
++        AssertJUnit.assertEquals("the real game did not move", turn, game.getPhaseHandler().getTurn());
++        AssertJUnit.assertEquals(2, ai.getCardsIn(ZoneType.Hand).size());
++        AssertJUnit.assertEquals(20, opp.getLife());
++    }
++
++    /** A 6/6 attacks into a lone 1/1 at {@code life}: the block costs the creature, not blocking costs 6 life. */
++    private FlatMonteCarloPicker.Result blockAt(final int life) {
++        final Game game = initAndCreateGame();
++        game.AI_TIMEOUT = 60;
++        final Player opp = game.getPlayers().get(0);
++        final Player ai = game.getPlayers().get(1);
++        ai.setTeam(0);
++        opp.setTeam(1);
++        ai.setLife(life, null);
++        addCards("Forest", 3, ai);
++        final Card elf = addCard("Llanowar Elves", ai);
++        elf.setSickness(false);
++        final Card wurm = addCard("Craw Wurm", opp);
++        wurm.setSickness(false);
++        for (int i = 0; i < 20; i++) {
++            addCardToZone("Forest", ai, ZoneType.Library);
++            addCardToZone("Mountain", opp, ZoneType.Library);
++        }
++        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, opp, false);
++        final Combat combat = new Combat(opp);
++        combat.addAttacker(wurm, ai);
++        game.getPhaseHandler().setCombat(combat);
++
++        final FlatMonteCarloPicker.Config cfg = new FlatMonteCarloPicker.Config();
++        cfg.deepTurns = 2;
++        cfg.opponentLookaheadPercent = 50;
++        cfg.budgetNanos = 20_000_000_000L;
++        final int failures = FlatMonteCarloPicker.getTotalFailures();
++        final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.chooseBlocks(ai, combat, cfg);
++        AssertJUnit.assertEquals("no sample may fail", failures, FlatMonteCarloPicker.getTotalFailures());
++        AssertJUnit.assertTrue("the combat must be left as the heuristics had it", combat.getAllBlockers().isEmpty());
++        AssertJUnit.assertTrue(String.valueOf(result), result.decidedByRollouts);
++        return result;
++    }
++
++    @Test(timeOut = LONG_TIMEOUT_MS)
++    public void chumpBlocksOnlyWhenTheAttackWouldKill() {
++        AssertJUnit.assertEquals("the block that saves the game", 1, blockAt(5).blocks.size());
++        AssertJUnit.assertTrue("no reason to lose the creature", blockAt(20).blocks.isEmpty());
++    }
++}

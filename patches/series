@@ -5,4 +5,5 @@ forge-cardscripts.patch
 forge-landfall-ai.patch
 forge-ai-control-cards.patch
 forge-sideboard-cards-ai.patch
+forge-ai-wasted-cards.patch
 forge-ai-deep-playout.patch
