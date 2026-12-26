@@ -12,7 +12,6 @@ import java.util.concurrent.TimeoutException;
 
 import com.google.common.eventbus.Subscribe;
 
-import forge.GuiDesktop;
 import forge.ai.LobbyPlayerAi;
 import forge.ai.PlayerControllerAi;
 import forge.deck.Deck;
@@ -25,9 +24,8 @@ import forge.game.event.GameEventCardChangeZone;
 import forge.game.player.Player;
 import forge.game.player.RegisteredPlayer;
 import forge.game.zone.ZoneType;
-import forge.gui.GuiBase;
-import forge.model.FModel;
 import forge.player.GamePlayerUtil;
+import forge.util.GameScope;
 import forge.util.MyRandom;
 import forge.view.TimeLimitedCodeBlock;
 
@@ -107,8 +105,7 @@ public class TuneRunner {
     public static void main(String[] args) throws Exception {
         PrintStream out = new PrintStream(System.out, true, StandardCharsets.UTF_8);
         System.setOut(System.err); // engine chatter goes to the log, stdout carries results only
-        GuiBase.setInterface(new GuiDesktop());
-        FModel.initialize(null, null);
+        MatchupRunner.init();
         out.println("READY");
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
         for (String line; (line = in.readLine()) != null; ) {
@@ -144,6 +141,7 @@ public class TuneRunner {
         SlotPlayer sp = null;
         try {
             MyRandom.setRandom(new Random(seed));
+            GameScope.isolate();
             GameRules rules = new GameRules(GameType.Constructed);
             rules.setAppliedVariants(EnumSet.of(GameType.Constructed));
             rules.setGamesPerMatch(1);

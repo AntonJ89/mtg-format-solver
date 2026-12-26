@@ -6,9 +6,8 @@ of forge.jar and of the card scripts, so an interrupted run resumes where it sto
 import hashlib, json, os, queue, subprocess, sys, threading, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-JAR = os.path.join(ROOT, "forge.jar")
-CLASSES = os.path.join(ROOT, "runner", "classes")
-RUNDIR = os.path.join(ROOT, "run")
+sys.path.insert(0, ROOT)
+from forge_server import JAR, RUNDIR, java_command  # noqa: E402
 
 
 def sha(data):
@@ -76,8 +75,7 @@ class Engine:
 
     def _start(self, i):
         log = open(os.path.join(self.workdir, f"worker{i}.log"), "a")
-        p = subprocess.Popen(["java", f"-Xmx{self.heap}", "-XX:+DisableExplicitGC", "-Djava.awt.headless=true",
-                              "-cp", f"{CLASSES}:{JAR}", "mtgsim.TuneRunner"],
+        p = subprocess.Popen(java_command(1) + [f"-Xmx{self.heap}", "mtgsim.TuneRunner"],
                              cwd=RUNDIR, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log, text=True, bufsize=1)
         for line in p.stdout:
             if line.startswith("READY"):

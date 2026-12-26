@@ -3,13 +3,10 @@
 
 usage: simulate.py deckA.dck deckB.dck -n 200 [-w 4] [--seed 1] [--timeout 120] [--out results.jsonl]
 """
-import argparse, json, math, os, subprocess, sys, time
+import argparse, json, math, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-JAR = os.path.join(HERE, "forge.jar")
-CLASSES = os.path.join(HERE, "runner", "classes")
-RUNDIR = os.path.join(HERE, "run")  # must contain the res/ symlink to forge-gui/res
+import forge_server
 
 
 def wilson(k, n, z=1.959964):
@@ -22,19 +19,13 @@ def wilson(k, n, z=1.959964):
     return p, max(0.0, c - h), min(1.0, c + h)
 
 
-def run_worker(args, idx, first, count, out):
-    cmd = ["java", "-Xmx3g", "-Djava.awt.headless=true", "-cp", f"{CLASSES}:{JAR}",
-           "mtgsim.MatchupRunner", os.path.abspath(args.deckA), os.path.abspath(args.deckB),
-           str(count), str(first), str(args.seed * 1000 + idx), str(args.timeout), out]
+def run_worker(server, args, idx, first, count, out):
+    """-> None or an error message"""
+    job = [os.path.abspath(args.deckA), os.path.abspath(args.deckB),
+           count, first, args.seed * 1000 + idx, args.timeout, out]
     if args.mc:
-        cmd.append(args.mc)
-    for _ in range(2):  # on a fresh machine parallel workers can collide creating ~/.forge; one retry fixes it
-        if os.path.exists(out):
-            os.remove(out)
-        with open(out + ".log", "w") as log:
-            subprocess.run(cmd, cwd=RUNDIR, stdout=log, stderr=subprocess.STDOUT)
-        if os.path.exists(out) and sum(1 for _ in open(out)) >= count:
-            break
+        job.append(args.mc)
+    return server.run("MatchupRunner", job, os.environ.get("MTGSIM_TRACE"))
 
 
 def fmt(label, k, n):
@@ -59,8 +50,8 @@ def main():
     # Each worker gets an even-sized contiguous block so play/draw stays balanced overall.
     per = [args.n // args.workers + (1 if i < args.n % args.workers else 0) for i in range(args.workers)]
     t0 = time.time()
-    parts, first = [], 0
-    with ThreadPoolExecutor(args.workers) as ex:
+    parts, jobs, first = [], [], 0
+    with forge_server.start(args.workers, out + ".log", separate=forge_server.monte_carlo(args.mc)) as server, ThreadPoolExecutor(args.workers) as ex:
         for i, c in enumerate(per):
             if c == 0:
                 continue
@@ -68,9 +59,12 @@ def main():
             if os.path.exists(part):
                 os.remove(part)
             parts.append(part)
-            ex.submit(run_worker, args, i, first, c, part)
+            jobs.append(ex.submit(run_worker, server, args, i, first, c, part))
             first += c
     wall = time.time() - t0
+    for job in jobs:
+        if job.result():
+            print(f"WARNING: a worker failed: {job.result()}", file=sys.stderr)
 
     games = []
     with open(out, "w") as f:
@@ -102,7 +96,8 @@ def main():
     print(fmt("  A on the draw", sum(g['winner'] == 'A' for g in draw), len(draw)))
     onplay_wins = sum((g["winner"] == "A") == g["a_on_play"] for g in decided)
     print(fmt("player on the play", onplay_wins, len(decided)))
+    return 0 if n == args.n else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

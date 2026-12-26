@@ -1,8 +1,6 @@
 {
  "format": "standard",
- "never_cast": {
-  "Settle the Wreckage": "0 of 22"
- },
+ "never_cast": {},
  "decks": {
   "4c Control": {
    "on_choice": "play",
