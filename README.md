@@ -32,6 +32,9 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 - `results/` : raw JSONL and summaries from the runs below.
 
 ## Setup (Linux, JDK 17+, Maven)
+`tools/setup_engine.sh` does all of the build below in one go. It uses the Forge commit in `patches/FORGE_COMMIT` and the patch
+order in `patches/series`; add new patches there. By hand:
+
     git clone --depth 1 https://github.com/Card-Forge/forge.git && cd forge
     git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch ../mtgsim/patches/forge-ai-control-cards.patch ../mtgsim/patches/forge-sideboard-cards-ai.patch
     mvn -B -q -T 4 -pl forge-gui-desktop -am -DskipTests -Dcheckstyle.skip package     # ~3 min first time
@@ -104,7 +107,7 @@ built on this needs to report which AI it used and should be calibrated against 
 
 ## Next steps
 1. **Bo3:** done, see "Best of 3" above.
-2. **Meta data:** done, see `meta/README.md`: fetcher (mtgo.com or its GitHub mirror), archetype labelling + clustering, meta share table, 8-deck gauntlet, round robin and per-card audit. The five never-cast cards it flagged are fixed, see `CONTROL_CARDS.md`.
+2. **Meta data:** done and refreshed weekly (`meta/refresh.py`), see `meta/README.md`: fetcher (mtgo.com or its GitHub mirror), archetype labelling + clustering, meta share table, 8-deck gauntlet, round robin and per-card audit. The five never-cast cards it flagged are fixed, see `CONTROL_CARDS.md`.
 3. **Deck tuning:** done for one-for-one swaps, see `tuning/README.md`: tries card swaps that real lists support, replays the
    meta-weighted gauntlet with shared shuffles, and keeps a swap only if fresh games prove it better. Next: re-run after each AI fix, and tune the other decks.
 4. **Engine reliability:** first pass done for the two test decks (`ENGINE_RELIABILITY.md`). Repeat the traced-game audit

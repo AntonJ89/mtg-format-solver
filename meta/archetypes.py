@@ -163,6 +163,76 @@ def medoid(idx, vecs, decks, ok=None):
     return best, key(best)[0]
 
 
+def vanished_cards(decks, days=7, expect=10):
+    """Cards that were common and then disappear from the newest `days` days of lists: most likely a ban.
+    A card counts when its earlier play rate predicts at least `expect` recent lists and there are none."""
+    newest = dt.date.fromisoformat(max(d["date"] for d in decks))
+    cut = (newest - dt.timedelta(days=days - 1)).isoformat()
+    old, new = [d for d in decks if d["date"] < cut], [d for d in decks if d["date"] >= cut]
+    if not old:
+        return []
+    count = collections.Counter(c for d in old for c in set(d["main"]) | set(d["side"]))
+    recent = {c for d in new for c in list(d["main"]) + list(d["side"])}
+    return sorted(c for c, k in count.items() if c not in recent and k / len(old) * len(new) >= expect)
+
+
+# ---------------------------------------------------------------- stable gauntlet
+def read_main(path):
+    """Main deck of a .dck written by write_dck."""
+    text = open(path, encoding="utf-8").read().split("[Main]\n")[1].split("[Sideboard]")[0]
+    return {name: int(n) for n, name in (line.split(" ", 1) for line in text.split("\n") if line.strip())}
+
+
+def load_gauntlet(gdir):
+    """Decks of the previous run by archetype: their gauntlet.json entry plus the .dck text and main deck."""
+    path = os.path.join(gdir, "gauntlet.json")
+    if not os.path.exists(path):
+        return {}
+    return {g["archetype"]: dict(g, text=open(os.path.join(gdir, g["file"]), encoding="utf-8").read(),
+                                 main=read_main(os.path.join(gdir, g["file"])))
+            for g in json.load(open(path, encoding="utf-8"))["gauntlet"]}
+
+
+def forge_names(text, db):
+    """A .dck text with every card under the name Forge uses now."""
+    def fix(m):
+        card = carddb.lookup(db, m.group(2))
+        return f"{m.group(1)} {card.name if card else m.group(2)}"
+    return re.sub(r"^(\d+) (.+)$", fix, text, flags=re.M)
+
+
+def pick_gauntlet(rows, prev, top, enter=None, leave=None):
+    """The `top` most played archetypes. With enter/leave shares, a deck joins at `enter` and stays until it drops
+    below `leave`, so one hovering around a single cut-off doesn't come and go every week."""
+    if enter is not None:
+        rows = [r for r in rows if r["share"] >= (leave if r["archetype"] in prev else enter)]
+    return rows[:top]
+
+
+def file_names(archetypes, prev):
+    """File name per archetype. Decks that were in the gauntlet keep theirs, so a change of rank doesn't rename files that
+    earlier results refer to; new decks get the next free numbers."""
+    out = {a: prev[a]["file"] for a in archetypes if a in prev}
+    n = max((int(f.split("_")[0]) for f in out.values()), default=0)
+    for a in archetypes:
+        if a not in out:
+            n += 1
+            out[a] = f"{n:02d}_{slug(a)}.dck"
+    return out
+
+
+def still_typical(old_main, members, best, db, keep):
+    """True when the previous list is at least `keep` times as close to today's lists as their medoid (`best`) is."""
+    def front(cards):
+        out = collections.Counter()
+        for c, n in cards.items():
+            card = carddb.lookup(db, c)
+            out[card.name if card else c] += n
+        return out
+    old = front(old_main)
+    return sum(cos(old, front(m)) for m in members) / len(members) >= keep * best
+
+
 # ---------------------------------------------------------------- output
 def wilson(k, n, z=1.96):
     if n == 0:
@@ -200,10 +270,17 @@ def main():
     ap.add_argument("--min-share", type=float, default=0.03, help="smallest cluster share to report as a new archetype")
     ap.add_argument("--share-since", metavar="YYYY-MM-DD",
                     help="count shares and pick gauntlet lists only from this date on; older lists still help the clustering")
+    ap.add_argument("--enter-share", type=float, help="gauntlet by share instead of rank: an archetype joins at this share "
+                    "(--top is then only an upper limit)")
+    ap.add_argument("--leave-share", type=float, help="with --enter-share: a deck already in the gauntlet stays down to this share")
+    ap.add_argument("--keep-lists", type=float, metavar="R", help="keep the previous run's list of an archetype while it is at least "
+                    "R times as close to the current lists as their medoid is (e.g. 0.95); default: always take the new medoid")
     ap.add_argument("--cluster-threshold", type=float, default=0.55)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
+    if (a.enter_share is None) != (a.leave_share is None):
+        ap.error("--enter-share and --leave-share go together")
     if not a.rules:
         a.rules = sync_rules(a.format)
     decks = [json.loads(l) for l in open(a.decks, encoding="utf-8")]
@@ -277,6 +354,9 @@ def main():
             sys.exit(f"no decks on or after {a.share_since}")
         decks, labels, how, vecs_nl = ([x[i] for i in keep] for x in (decks, labels, how, vecs_nl))
 
+    vanished = vanished_cards(decks)
+    unusable = missing_set | set(vanished)
+
     # Meta table
     by = collections.defaultdict(list)
     for i, l in enumerate(labels):
@@ -289,7 +369,7 @@ def main():
         lo = sum(decks[i]["losses"] or 0 for i in idx)
         top8 = sum(1 for i in idx if decks[i].get("rank") and decks[i]["rank"] <= 8)
         wins_ev = sum(1 for i in idx if decks[i].get("rank") == 1)
-        m, coh = medoid(idx, vecs_all, decks, ok=lambda i: not any(c in missing_set for c in decks[i]["main"]))
+        m, coh = medoid(idx, vecs_all, decks, ok=lambda i: not any(c in unusable for c in decks[i]["main"]))
         rows.append(dict(archetype=l, decks=len(idx), share=len(idx) / n, top8=top8, wins=wins_ev,
                          match_w=w, match_l=lo, medoid=m, cohesion=coh,
                          labelled_by=collections.Counter(how[i] for i in idx).most_common(1)[0][0]))
@@ -299,17 +379,28 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     gdir = os.path.join(a.out, "gauntlet")
     os.makedirs(gdir, exist_ok=True)
+    prev_gauntlet = load_gauntlet(gdir)
     for old in glob.glob(os.path.join(gdir, "*.dck")):
         os.remove(old)
     gauntlet = []
-    top = named[:a.top]
+    top = pick_gauntlet(named, prev_gauntlet, a.top, a.enter_share, a.leave_share)
     top_total = sum(r["decks"] for r in top)
-    for rank, r in enumerate(top, 1):
+    names = file_names([r["archetype"] for r in top], prev_gauntlet if a.keep_lists else {})
+    for r in top:
         d = decks[r["medoid"]]
-        fn = f"{rank:02d}_{slug(r['archetype'])}.dck"
+        fn = names[r["archetype"]]
+        entry = dict(file=fn, archetype=r["archetype"], meta_share=round(r["share"], 4),
+                     gauntlet_weight=round(r["decks"] / top_total, 4))
+        old = prev_gauntlet.get(r["archetype"])
+        if (a.keep_lists and old and not any(f" {c}\n" in old["text"] for c in vanished) and
+                still_typical(old["main"], [decks[i]["main"] for i in by[r["archetype"]]], r["cohesion"], db, a.keep_lists)):
+            with open(os.path.join(gdir, fn), "w", encoding="utf-8") as f:
+                f.write(forge_names(old["text"], db))
+            gauntlet.append(dict(entry, missing_in_forge=[c for c in old["missing_in_forge"] if c in missing_set],
+                                 source_list=old["source_list"]))
+            continue
         write_dck(os.path.join(gdir, fn), r["archetype"], d, db)
-        gauntlet.append(dict(file=fn, archetype=r["archetype"], meta_share=round(r["share"], 4),
-                             gauntlet_weight=round(r["decks"] / top_total, 4),
+        gauntlet.append(dict(entry,
                              missing_in_forge=sorted(c for c in list(d["main"]) + list(d["side"]) if c in missing_set),
                              source_list=dict(player=d["player"], event=d["event"], date=d["date"],
                                               rank=d.get("rank"), url=d["url"])))
@@ -338,7 +429,9 @@ def main():
         md.append(f"| {k} | {r['archetype']} | {r['decks']} | {r['share']:.1%} | {lo:.1%} to {hi:.1%} | {r['top8']} | "
                   f"{r['wins']} | {mwl} | {r['labelled_by']} |")
     md += ["", f"## Gauntlet ({len(gauntlet)} decks, `gauntlet/`)", "",
-           "Each deck is the medoid list of its archetype. `gauntlet_weight` renormalises meta share over the gauntlet "
+           "Each deck is the medoid list of its archetype" +
+           (", or the previous run's list while that is still typical" if a.keep_lists else "") + ". "
+           "`gauntlet_weight` renormalises meta share over the gauntlet "
            "so a meta-weighted win rate is sum(weight x matchup win rate).", "",
            "| File | Archetype | Meta share | Weight | Source list |", "|---|---|---|---|---|"]
     for g in gauntlet:
@@ -353,6 +446,10 @@ def main():
     if conflicts:
         md += ["", "## Rule conflicts (deck matched several archetypes; first match used)", ""]
         md += [f"- {k}: {v}" for k, v in conflicts.most_common()]
+    if vanished:
+        md += ["", "## Cards that disappeared in the last week (banned?)", "",
+               "Common earlier in the window, in no list since. Lists with them are not used for the gauntlet.", ""]
+        md += [f"- {c}" for c in vanished]
     if missing:
         md += ["", "## Cards not found in Forge (lists containing them cannot be simulated)", ""]
         md += [f"- {c}" for c in missing]

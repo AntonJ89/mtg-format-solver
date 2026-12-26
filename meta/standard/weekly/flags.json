@@ -1,0 +1,26 @@
+{
+ "Jeskai Revelation": {
+  "kind": "rarely cast",
+  "decks": [
+   "4c Control"
+  ],
+  "detail": "drawn 181 times, cast 41",
+  "since": "2026-12-26"
+ },
+ "Nurturing Pixie": {
+  "kind": "never cast",
+  "decks": [
+   "Azorius Momo"
+  ],
+  "detail": "drawn 21 times, cast 0",
+  "since": "2026-12-26"
+ },
+ "Together as One": {
+  "kind": "rarely cast",
+  "decks": [
+   "4c Control"
+  ],
+  "detail": "drawn 63 times, cast 9",
+  "since": "2026-12-26"
+ }
+}
