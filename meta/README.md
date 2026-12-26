@@ -10,6 +10,8 @@ archetype, to simulate candidate decks against.
     # 3. round robin the gauntlet with traced games, then audit every card
     python3 meta/run_gauntlet.py meta/standard/gauntlet -n 24 -w 4 --out runs/gauntlet_rr
     python3 tools/card_audit.py runs/gauntlet_rr --gauntlet meta/standard/gauntlet --forge-res run/res --out meta/standard/AUDIT.md
+    # 4. score the round robin against the decks' real match records (see calibration/README.md)
+    python3 calibration/score.py runs/gauntlet_rr --label "what changed"
 
 Everything is standard-library Python 3.9+ plus git. `run/res` is the Forge resource folder (see top-level README).
 
@@ -43,6 +45,7 @@ averaged ones, so card counts stay legal and coherent.
 ## Caveats
 - Share = share of *published* lists. Challenges publish only the top 16/32, so this measures what does well, not
   what is played. Match records come from those players' standings and are biased upward for every archetype.
+  `calibration/real_records.py` corrects for this.
 - Archetype rules are community-maintained and lag new sets; check the "Clusters the rule set does not name" section.
 - Forge may not have scripts for the newest cards (see "Cards not found in Forge" in META.md). Lists with them
   cannot be simulated as registered; the medoid step avoids them where it can.
