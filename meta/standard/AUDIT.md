@@ -1,235 +1,307 @@
 # Card audit of the gauntlet decks
 
-Traced games from `gauntlet_rr`; each deck played every other gauntlet deck.
+Traced games from the round robin in MATRIX.md; each deck played every other gauntlet deck.
 Seen = copies that left the library (drawn, milled, tutored). Cast/seen is casts per copy seen; cards with flashback, warp or other recasts can exceed 1.
 
 ## Flagged cards
 
 | Deck | Card | Flags | Seen | Cast | Activated |
 |---|---|---|---|---|---|
-| Jund Sacrifice | Wolverine, Fierce Fighter | RARELY_CAST | 83 | 17 | 0 |
-| Azorius Momo | Nurturing Pixie | RARELY_CAST | 58 | 2 | 0 |
-| Dimir Uldaros Theorix (new) | Salt Vampire | NEVER_USED | 188 | 0 | 0 |
-| Dimir Uldaros Theorix (new) | Seasoned Cryomancer | RARELY_CAST | 182 | 0 | 12 |
-| Mono-Green Landfall | Meltstrider's Resolve | NEVER_USED | 55 | 0 | 0 |
-| Mono-Green Landfall | Demolition Field | AI_REMOVEDECK:Random | 48 | 0 | 5 |
-| Selesnya Ouroboroid (new) | Meltstrider's Resolve | NEVER_USED | 75 | 0 | 0 |
-| Azorius Countersculpt (new) | Countersculpt | NEVER_USED | 259 | 0 | 0 |
-| Azorius Countersculpt (new) | Jace's Machinations | NEVER_USED | 231 | 0 | 0 |
-| Dimir Midrange | Salt Vampire | NEVER_USED | 115 | 0 | 0 |
+| Azorius Momo | Nurturing Pixie | NEVER_USED | 66 | 0 | 0 |
+| Mono-Green Landfall | Demolition Field | AI_REMOVEDECK:Random | 92 | 0 | 8 |
+| Dimir Uldaros Theorix (new) | Sphinx of False Conclusions | RARELY_CAST | 80 | 15 | 0 |
+| Dimir Uldaros Theorix (new) | Three Steps Ahead | ENGINE_WARN | 178 | 140 | 0 |
+| Lifegain | Lunar Convocation | AI_REMOVEDECK:Random | 217 | 168 | 253 |
 
-## 4c Control (`01_4c_control.dck`, 168 games)
+### Engine warnings naming gauntlet cards
 
-| Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
-|---|---|---|---|---|---|---|---|
-| Consult the Star Charts | 2 | 179 | 115 | 0 |  | 0.64 |  |
-| Day of Judgment | 2 | 194 | 108 | 0 |  | 0.56 |  |
-| Fire Magic | 2 | 159 | 87 | 0 |  | 0.55 |  |
-| Flashback | 2 | 160 | 121 | 0 |  | 0.76 |  |
-| Inevitable Defeat | 4 | 372 | 179 | 0 |  | 0.48 |  |
-| Jeskai Revelation | 4 | 406 | 155 | 0 |  | 0.38 |  |
-| No More Lies | 3 | 250 | 95 | 0 |  | 0.38 |  |
-| Sear | 2 | 169 | 134 | 0 |  | 0.79 |  |
-| Spell Snare | 1 | 82 | 23 | 0 |  | 0.28 |  |
-| Stock Up | 4 | 360 | 325 | 0 |  | 0.90 |  |
-| Tablet of Discovery | 4 | 389 | 313 | 0 |  | 0.80 |  |
-| Together as One | 2 | 197 | 55 | 0 |  | 0.28 |  |
-| Twinned Vision | 2 | 154 | 171 | 0 |  | 1.11 |  |
-| Cori Mountain Monastery | 1 | 77 | 0 | 149 | 61 |  |  |
-| Gloomlake Verge | 2 | 161 | 0 | 0 | 130 |  |  |
-| Godless Shrine | 1 | 66 | 0 | 0 | 46 |  |  |
-| Great Hall of the Biblioplex | 4 | 314 | 0 | 221 | 255 |  |  |
-| Hallowed Fountain | 2 | 162 | 0 | 0 | 122 |  |  |
-| Island | 1 | 68 | 0 | 0 | 51 |  |  |
-| Mistrise Village | 1 | 77 | 0 | 0 | 64 |  |  |
-| Multiversal Passage | 1 | 77 | 0 | 0 | 48 |  |  |
-| Plains | 1 | 83 | 0 | 0 | 64 |  |  |
-| Sacred Foundry | 2 | 142 | 0 | 0 | 102 |  |  |
-| Shattered Sanctum | 2 | 155 | 0 | 0 | 126 |  |  |
-| Steam Vents | 4 | 318 | 0 | 0 | 213 |  |  |
-| Stormcarved Coast | 1 | 67 | 0 | 0 | 50 |  |  |
-| Sunbillow Verge | 1 | 73 | 0 | 0 | 50 |  |  |
-| Sundown Pass | 2 | 150 | 0 | 0 | 104 |  |  |
+- **Three Steps Ahead** (5x): `Warning: default (ie. inherited from base class) implementation of chkAIDrawback is used by Three Steps Ahead for forge.ai.ability.CopyPermanentAi. Consider dec`
 
-## Jund Sacrifice (`02_jund_sacrifice.dck`, 168 games)
+## 4c Control (`01_4c_control.dck`, 240 games)
 
 | Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
 |---|---|---|---|---|---|---|---|
-| Biotech Specialist | 4 | 180 | 165 | 0 |  | 0.92 |  |
-| Bitter Triumph | 1 | 42 | 33 | 0 |  | 0.79 |  |
-| Gene Pollinator | 4 | 181 | 159 | 0 |  | 0.88 |  |
-| Greedy Freebooter | 4 | 186 | 163 | 0 |  | 0.88 |  |
-| Lively Dirge | 4 | 182 | 137 | 0 |  | 0.75 |  |
-| Obsessive Pursuit | 4 | 195 | 137 | 0 |  | 0.70 |  |
-| Smaug the Magnificent | 1 | 101 | 53 | 0 |  | 0.52 |  |
-| Tarrian's Journal | 1 | 34 | 35 | 32 |  | 1.03 |  |
-| The Ooze | 1 | 45 | 51 | 91 |  | 1.13 |  |
-| The Sackville-Bagginses | 4 | 167 | 142 | 0 |  | 0.85 |  |
-| Torch the Tower | 4 | 180 | 102 | 0 |  | 0.57 |  |
-| Umbral Collar Zealot | 3 | 130 | 123 | 186 |  | 0.95 |  |
-| Witherbloom Charm | 1 | 33 | 28 | 0 |  | 0.85 |  |
-| Wolverine, Fierce Fighter | 1 | 83 | 17 | 0 |  | 0.20 | RARELY_CAST |
-| Blazemire Verge | 2 | 106 | 0 | 0 | 96 |  |  |
-| Blood Crypt | 4 | 197 | 0 | 0 | 177 |  |  |
-| Blooming Marsh | 4 | 178 | 0 | 0 | 152 |  |  |
-| Forest | 1 | 70 | 0 | 0 | 37 |  |  |
-| Mountain | 1 | 76 | 0 | 0 | 34 |  |  |
-| Overgrown Tomb | 1 | 40 | 0 | 0 | 35 |  |  |
-| Starting Town | 4 | 176 | 0 | 0 | 163 |  |  |
-| Stomping Ground | 4 | 229 | 0 | 0 | 203 |  |  |
-| Swamp | 1 | 107 | 0 | 0 | 38 |  |  |
-| Thornspire Verge | 1 | 51 | 0 | 0 | 45 |  |  |
+| Consult the Star Charts | 2 | 204 | 136 | 0 |  | 0.67 |  |
+| Day of Judgment | 2 | 280 | 168 | 0 |  | 0.60 |  |
+| Fire Magic | 2 | 188 | 123 | 0 |  | 0.65 |  |
+| Flashback | 2 | 179 | 128 | 0 |  | 0.72 |  |
+| Inevitable Defeat | 4 | 482 | 254 | 0 |  | 0.53 |  |
+| Jeskai Revelation | 4 | 522 | 192 | 0 |  | 0.37 |  |
+| No More Lies | 3 | 326 | 130 | 0 |  | 0.40 |  |
+| Sear | 2 | 217 | 160 | 0 |  | 0.74 |  |
+| Spell Snare | 2 | 248 | 97 | 0 |  | 0.39 |  |
+| Stock Up | 4 | 430 | 392 | 0 |  | 0.91 |  |
+| Tablet of Discovery | 4 | 461 | 334 | 0 |  | 0.72 |  |
+| Together as One | 2 | 254 | 81 | 0 |  | 0.32 |  |
+| Twinned Vision | 1 | 103 | 136 | 0 |  | 1.32 |  |
+| Cori Mountain Monastery | 1 | 106 | 0 | 116 | 85 |  |  |
+| Gloomlake Verge | 2 | 216 | 0 | 0 | 179 |  |  |
+| Godless Shrine | 1 | 84 | 0 | 0 | 64 |  |  |
+| Great Hall of the Biblioplex | 4 | 417 | 0 | 287 | 361 |  |  |
+| Hallowed Fountain | 2 | 197 | 0 | 0 | 142 |  |  |
+| Island | 1 | 107 | 0 | 0 | 77 |  |  |
+| Mistrise Village | 1 | 101 | 0 | 0 | 77 |  |  |
+| Multiversal Passage | 1 | 77 | 0 | 0 | 60 |  |  |
+| Plains | 1 | 98 | 0 | 0 | 64 |  |  |
+| Sacred Foundry | 3 | 273 | 0 | 0 | 204 |  |  |
+| Shattered Sanctum | 2 | 182 | 0 | 0 | 160 |  |  |
+| Steam Vents | 4 | 359 | 0 | 0 | 267 |  |  |
+| Stormcarved Coast | 1 | 114 | 0 | 0 | 95 |  |  |
+| Sunbillow Verge | 1 | 102 | 0 | 0 | 84 |  |  |
+| Sundown Pass | 1 | 112 | 0 | 0 | 93 |  |  |
 
-## Azorius Momo (`03_azorius_momo.dck`, 168 games)
-
-| Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
-|---|---|---|---|---|---|---|---|
-| Daydream | 4 | 207 | 172 | 0 |  | 0.83 |  |
-| Erode | 1 | 57 | 44 | 0 |  | 0.77 |  |
-| Guiding Hydra | 1 | 54 | 32 | 0 |  | 0.59 |  |
-| Momo, Friendly Flier | 4 | 199 | 151 | 0 |  | 0.76 |  |
-| Nurturing Pixie | 1 | 58 | 2 | 0 |  | 0.03 | RARELY_CAST |
-| Practiced Offense | 4 | 245 | 390 | 0 |  | 1.59 |  |
-| Quantum Riddler | 4 | 241 | 306 | 0 |  | 1.27 |  |
-| Sage of the Skies | 4 | 231 | 201 | 0 |  | 0.87 |  |
-| Seam Rip | 2 | 101 | 75 | 0 |  | 0.74 |  |
-| Springleaf Drum | 4 | 221 | 195 | 0 |  | 0.88 |  |
-| Starfield Shepherd | 4 | 199 | 203 | 0 |  | 1.02 |  |
-| Steamcore Scholar | 4 | 235 | 132 | 0 |  | 0.56 |  |
-| The Wondrous Wasp | 2 | 98 | 71 | 0 |  | 0.72 |  |
-| Floodfarm Verge | 4 | 215 | 0 | 0 | 187 |  |  |
-| Gleaming Bastion | 3 | 169 | 0 | 0 | 154 |  |  |
-| Hallowed Fountain | 4 | 247 | 0 | 0 | 216 |  |  |
-| Island | 1 | 59 | 0 | 0 | 54 |  |  |
-| Multiversal Passage | 2 | 124 | 0 | 0 | 90 |  |  |
-| Plains | 7 | 557 | 0 | 0 | 449 |  |  |
-
-## Dimir Uldaros Theorix (new) (`04_dimir_uldaros_theorix_new.dck`, 168 games)
+## Azorius Momo (`02_azorius_momo.dck`, 240 games)
 
 | Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
 |---|---|---|---|---|---|---|---|
-| Bitter Triumph | 2 | 119 | 102 | 0 |  | 0.86 |  |
-| Deadly Cover-Up | 3 | 167 | 69 | 0 |  | 0.41 |  |
-| Deceit | 4 | 250 | 240 | 0 |  | 0.96 |  |
-| Emeritus of Ideation | 1 | 56 | 45 | 0 |  | 0.80 |  |
-| Overlord of the Balemurk | 2 | 122 | 101 | 0 |  | 0.83 |  |
-| Requiting Hex | 4 | 220 | 141 | 0 |  | 0.64 |  |
-| Salt Vampire | 3 | 188 | 0 | 0 |  | 0.00 | NEVER_USED |
-| Seasoned Cryomancer | 3 | 182 | 0 | 12 |  | 0.00 | RARELY_CAST |
-| Strategic Betrayal | 1 | 80 | 70 | 0 |  | 0.88 |  |
-| Superior Spider-Man | 4 | 252 | 172 | 0 |  | 0.68 |  |
-| The Soul Stone | 1 | 61 | 51 | 0 |  | 0.84 |  |
-| The Theorist, Jace Beleren | 3 | 190 | 126 | 228 |  | 0.66 |  |
-| Uldaros Theorix | 2 | 115 | 76 | 0 |  | 0.66 |  |
-| Vraska's Final Mercy | 2 | 120 | 70 | 0 |  | 0.58 |  |
-| Cavern of Souls | 1 | 59 | 0 | 0 | 54 |  |  |
-| Gloomlake Verge | 4 | 246 | 0 | 0 | 189 |  |  |
-| Multiversal Passage | 2 | 121 | 0 | 0 | 79 |  |  |
-| Restless Reef | 3 | 217 | 0 | 234 | 181 |  |  |
-| Shipwreck Marsh | 4 | 272 | 0 | 0 | 221 |  |  |
-| Swamp | 4 | 251 | 0 | 0 | 198 |  |  |
-| The Unicomplex | 1 | 68 | 0 | 0 | 47 |  |  |
-| Undercity Sewers | 2 | 140 | 0 | 0 | 109 |  |  |
-| Watery Grave | 4 | 262 | 0 | 0 | 198 |  |  |
+| Daydream | 4 | 327 | 267 | 0 |  | 0.82 |  |
+| Erode | 1 | 56 | 47 | 0 |  | 0.84 |  |
+| Get Lost | 1 | 76 | 58 | 0 |  | 0.76 |  |
+| Guiding Hydra | 1 | 87 | 59 | 0 |  | 0.68 |  |
+| Momo, Friendly Flier | 4 | 287 | 213 | 0 |  | 0.74 |  |
+| Nurturing Pixie | 1 | 66 | 0 | 0 |  | 0.00 | NEVER_USED |
+| Practiced Offense | 4 | 301 | 458 | 0 |  | 1.52 |  |
+| Quantum Riddler | 4 | 285 | 352 | 0 |  | 1.24 |  |
+| Sage of the Skies | 4 | 307 | 293 | 0 |  | 0.95 |  |
+| Seam Rip | 1 | 64 | 50 | 0 |  | 0.78 |  |
+| Springleaf Drum | 4 | 293 | 268 | 0 |  | 0.91 |  |
+| Starfield Shepherd | 4 | 300 | 269 | 0 |  | 0.90 |  |
+| Steamcore Scholar | 4 | 332 | 196 | 0 |  | 0.59 |  |
+| The Wondrous Wasp | 2 | 154 | 108 | 0 |  | 0.70 |  |
+| Floodfarm Verge | 4 | 302 | 0 | 0 | 273 |  |  |
+| Gleaming Bastion | 3 | 221 | 0 | 0 | 194 |  |  |
+| Hallowed Fountain | 4 | 310 | 0 | 0 | 251 |  |  |
+| Island | 1 | 82 | 0 | 0 | 62 |  |  |
+| Multiversal Passage | 2 | 173 | 0 | 0 | 127 |  |  |
+| Plains | 7 | 843 | 0 | 0 | 695 |  |  |
 
-## Mono-Green Landfall (`05_mono_green_landfall.dck`, 168 games)
+## Jund Sacrifice (`03_jund_sacrifice.dck`, 240 games)
 
 | Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
 |---|---|---|---|---|---|---|---|
-| Carnivorous Cultivator | 4 | 184 | 162 | 0 |  | 0.88 |  |
-| Earthbender Ascension | 4 | 188 | 68 | 0 |  | 0.36 |  |
-| Esper Origins | 2 | 90 | 139 | 0 |  | 1.54 |  |
-| Icetill Explorer | 4 | 176 | 86 | 0 |  | 0.49 |  |
-| Llanowar Elves | 4 | 178 | 127 | 0 |  | 0.71 |  |
-| Meltstrider's Resolve | 1 | 55 | 0 | 0 |  | 0.00 | NEVER_USED |
-| Mightform Harmonizer | 3 | 163 | 154 | 0 |  | 0.94 |  |
-| Mossborn Hydra | 4 | 210 | 113 | 0 |  | 0.54 |  |
-| Sapling Nursery | 3 | 157 | 97 | 32 |  | 0.62 |  |
-| Sazh's Chocobo | 4 | 201 | 146 | 0 |  | 0.73 |  |
-| Ba Sing Se | 4 | 233 | 0 | 352 | 212 |  |  |
-| Demolition Field | 1 | 48 | 0 | 5 | 52 |  | AI_REMOVEDECK:Random |
-| Elven Passage | 4 | 221 | 0 | 162 | 169 |  |  |
-| Escape Tunnel | 1 | 56 | 0 | 68 | 70 |  |  |
-| Fabled Passage | 4 | 232 | 0 | 191 | 191 |  |  |
-| Forest | 13 | 1122 | 0 | 0 | 577 |  |  |
+| Biotech Specialist | 4 | 251 | 214 | 0 |  | 0.85 |  |
+| Bitter Triumph | 1 | 65 | 56 | 0 |  | 0.86 |  |
+| Gene Pollinator | 4 | 257 | 221 | 0 |  | 0.86 |  |
+| Greedy Freebooter | 4 | 257 | 236 | 0 |  | 0.92 |  |
+| Lively Dirge | 4 | 261 | 205 | 0 |  | 0.79 |  |
+| Obsessive Pursuit | 4 | 250 | 175 | 0 |  | 0.70 |  |
+| Smaug the Magnificent | 1 | 131 | 72 | 0 |  | 0.55 |  |
+| Tarrian's Journal | 1 | 49 | 42 | 47 |  | 0.86 |  |
+| The Ooze | 1 | 61 | 62 | 107 |  | 1.02 |  |
+| The Sackville-Bagginses | 4 | 244 | 191 | 0 |  | 0.78 |  |
+| Torch the Tower | 4 | 266 | 155 | 0 |  | 0.58 |  |
+| Umbral Collar Zealot | 3 | 190 | 175 | 223 |  | 0.92 |  |
+| Witherbloom Charm | 1 | 52 | 43 | 0 |  | 0.83 |  |
+| Wolverine, Fierce Fighter | 1 | 112 | 31 | 0 |  | 0.28 |  |
+| Blazemire Verge | 2 | 147 | 0 | 0 | 130 |  |  |
+| Blood Crypt | 4 | 261 | 0 | 0 | 239 |  |  |
+| Blooming Marsh | 4 | 240 | 0 | 0 | 217 |  |  |
+| Forest | 1 | 131 | 0 | 0 | 70 |  |  |
+| Mountain | 1 | 119 | 0 | 0 | 55 |  |  |
+| Overgrown Tomb | 1 | 59 | 0 | 0 | 50 |  |  |
+| Starting Town | 4 | 262 | 0 | 0 | 238 |  |  |
+| Stomping Ground | 4 | 257 | 0 | 0 | 227 |  |  |
+| Swamp | 1 | 143 | 0 | 0 | 54 |  |  |
+| Thornspire Verge | 1 | 68 | 0 | 0 | 62 |  |  |
 
-## Selesnya Ouroboroid (new) (`06_selesnya_ouroboroid_new.dck`, 168 games)
-
-| Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
-|---|---|---|---|---|---|---|---|
-| Bejeweled Warg | 4 | 148 | 142 | 0 |  | 0.96 |  |
-| Brightglass Gearhulk | 3 | 120 | 73 | 0 |  | 0.61 |  |
-| Gene Pollinator | 3 | 236 | 199 | 0 |  | 0.84 |  |
-| Guiding Hydra | 1 | 37 | 27 | 0 |  | 0.73 |  |
-| Llanowar Elves | 4 | 169 | 158 | 0 |  | 0.93 |  |
-| Meltstrider's Resolve | 2 | 75 | 0 | 0 |  | 0.00 | NEVER_USED |
-| Michelangelo, Weirdness to 11 | 4 | 169 | 106 | 0 |  | 0.63 |  |
-| Ouroboroid | 4 | 149 | 94 | 0 |  | 0.63 |  |
-| Pawpatch Recruit | 4 | 161 | 160 | 0 |  | 0.99 |  |
-| Practiced Offense | 4 | 160 | 274 | 0 |  | 1.71 |  |
-| Seam Rip | 2 | 75 | 53 | 0 |  | 0.71 |  |
-| Surrak, Elusive Hunter | 2 | 94 | 78 | 0 |  | 0.83 |  |
-| Abandoned Air Temple | 2 | 70 | 0 | 74 | 68 |  |  |
-| Forest | 6 | 248 | 0 | 0 | 227 |  |  |
-| Hushwood Verge | 4 | 166 | 0 | 0 | 156 |  |  |
-| Multiversal Passage | 2 | 77 | 0 | 0 | 65 |  |  |
-| Plains | 2 | 82 | 0 | 0 | 71 |  |  |
-| Starting Town | 3 | 142 | 0 | 0 | 138 |  |  |
-| Temple Garden | 4 | 191 | 0 | 0 | 179 |  |  |
-
-## Azorius Countersculpt (new) (`07_azorius_countersculpt_new.dck`, 168 games)
+## Mono-Green Landfall (`04_mono_green_landfall.dck`, 240 games)
 
 | Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
 |---|---|---|---|---|---|---|---|
-| Captain Marvel, Earth's Protector | 1 | 75 | 67 | 37 |  | 0.89 |  |
-| Consult the Star Charts | 4 | 284 | 227 | 0 |  | 0.80 |  |
-| Countersculpt | 4 | 259 | 0 | 0 |  | 0.00 | NEVER_USED |
-| Day of Judgment | 4 | 311 | 221 | 0 |  | 0.71 |  |
-| Get Lost | 4 | 287 | 229 | 0 |  | 0.80 |  |
-| Jace's Machinations | 3 | 231 | 0 | 0 |  | 0.00 | NEVER_USED |
-| No More Lies | 3 | 203 | 114 | 0 |  | 0.56 |  |
-| Pinnacle Starcage | 1 | 68 | 50 | 32 |  | 0.74 |  |
-| Seam Rip | 4 | 262 | 205 | 0 |  | 0.78 |  |
-| Spell Snare | 2 | 132 | 65 | 0 |  | 0.49 |  |
-| The Theorist, Jace Beleren | 4 | 327 | 276 | 483 |  | 0.84 |  |
-| Deserted Beach | 4 | 303 | 0 | 0 | 272 |  |  |
-| Floodfarm Verge | 4 | 248 | 0 | 0 | 221 |  |  |
-| Hallowed Fountain | 4 | 301 | 0 | 0 | 255 |  |  |
-| Island | 3 | 174 | 0 | 0 | 137 |  |  |
-| Meticulous Archive | 2 | 135 | 0 | 0 | 116 |  |  |
-| Multiversal Passage | 1 | 61 | 0 | 0 | 46 |  |  |
-| Petrified Hamlet | 3 | 199 | 0 | 0 | 186 |  |  |
-| Plains | 2 | 140 | 0 | 0 | 120 |  |  |
-| Restless Anchorage | 1 | 78 | 0 | 200 | 73 |  |  |
-| Theorist's Sanctum | 2 | 128 | 0 | 0 | 114 |  |  |
+| Carnivorous Cultivator | 4 | 337 | 341 | 0 |  | 1.01 |  |
+| Earthbender Ascension | 4 | 332 | 159 | 0 |  | 0.48 |  |
+| Esper Origins | 2 | 143 | 179 | 0 |  | 1.25 |  |
+| Icetill Explorer | 4 | 298 | 196 | 0 |  | 0.66 |  |
+| Llanowar Elves | 4 | 339 | 201 | 0 |  | 0.59 |  |
+| Mightform Harmonizer | 4 | 302 | 199 | 0 |  | 0.66 |  |
+| Mossborn Hydra | 4 | 326 | 204 | 0 |  | 0.63 |  |
+| Sapling Nursery | 3 | 241 | 142 | 47 |  | 0.59 |  |
+| Sazh's Chocobo | 4 | 327 | 236 | 0 |  | 0.72 |  |
+| Ba Sing Se | 3 | 281 | 0 | 237 | 205 |  |  |
+| Demolition Field | 1 | 92 | 0 | 8 | 64 |  | AI_REMOVEDECK:Random |
+| Elven Passage | 4 | 384 | 0 | 404 | 430 |  |  |
+| Escape Tunnel | 1 | 91 | 0 | 96 | 99 |  |  |
+| Fabled Passage | 4 | 370 | 0 | 389 | 399 |  |  |
+| Forest | 13 | 1941 | 0 | 0 | 619 |  |  |
+| Pit of Offerings | 1 | 84 | 0 | 0 | 33 |  |  |
 
-## Dimir Midrange (`08_dimir_midrange.dck`, 168 games)
+## Dimir Uldaros Theorix (new) (`05_dimir_uldaros_theorix_new.dck`, 240 games)
 
 | Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
 |---|---|---|---|---|---|---|---|
-| Bitter Triumph | 2 | 93 | 72 | 0 |  | 0.77 |  |
-| Dream Beavers | 4 | 182 | 179 | 0 |  | 0.98 |  |
-| Enduring Curiosity | 4 | 172 | 112 | 0 |  | 0.65 |  |
-| Floodpits Drowner | 3 | 132 | 146 | 43 |  | 1.11 |  |
-| Kaito, Bane of Nightmares | 4 | 212 | 91 | 370 |  | 0.43 |  |
-| Requiting Hex | 3 | 155 | 105 | 0 |  | 0.68 |  |
-| Salt Vampire | 2 | 115 | 0 | 0 |  | 0.00 | NEVER_USED |
-| Shoot the Sheriff | 1 | 70 | 58 | 0 |  | 0.83 |  |
-| Spell Snare | 2 | 80 | 36 | 0 |  | 0.45 |  |
-| Spyglass Siren | 4 | 186 | 204 | 0 |  | 1.10 |  |
-| Strategic Betrayal | 1 | 49 | 46 | 0 |  | 0.94 |  |
-| The Wondrous Wasp | 1 | 46 | 40 | 0 |  | 0.87 |  |
-| Tishana's Tidebinder | 1 | 54 | 42 | 0 |  | 0.78 |  |
-| Wan Shi Tong, Librarian | 1 | 41 | 50 | 0 |  | 1.22 |  |
-| We Say Thee Nay! | 3 | 154 | 93 | 0 |  | 0.60 |  |
-| Gloomlake Verge | 4 | 257 | 0 | 0 | 238 |  |  |
-| Hidden Lair | 1 | 47 | 0 | 0 | 44 |  |  |
-| Island | 4 | 228 | 0 | 0 | 191 |  |  |
-| Multiversal Passage | 1 | 48 | 0 | 0 | 38 |  |  |
-| Ni'Var Science Academy | 1 | 53 | 0 | 0 | 45 |  |  |
-| Restless Reef | 1 | 51 | 0 | 57 | 48 |  |  |
-| Shipwreck Marsh | 2 | 89 | 0 | 0 | 80 |  |  |
-| Soulstone Sanctuary | 2 | 105 | 0 | 99 | 104 |  |  |
-| Swamp | 4 | 234 | 0 | 0 | 204 |  |  |
-| Watery Grave | 4 | 240 | 0 | 0 | 213 |  |  |
+| Bitter Triumph | 2 | 170 | 134 | 0 |  | 0.79 |  |
+| Deadly Cover-Up | 2 | 170 | 93 | 0 |  | 0.55 |  |
+| Deceit | 4 | 336 | 277 | 0 |  | 0.82 |  |
+| Emeritus of Ideation | 1 | 101 | 74 | 0 |  | 0.73 |  |
+| Overlord of the Balemurk | 1 | 77 | 68 | 0 |  | 0.88 |  |
+| Requiting Hex | 4 | 323 | 207 | 0 |  | 0.64 |  |
+| Salt Vampire | 3 | 272 | 217 | 0 |  | 0.80 |  |
+| Seasoned Cryomancer | 3 | 260 | 152 | 64 |  | 0.58 |  |
+| Sphinx of False Conclusions | 1 | 80 | 15 | 0 |  | 0.19 | RARELY_CAST |
+| Superior Spider-Man | 4 | 338 | 219 | 0 |  | 0.65 |  |
+| The Theorist, Jace Beleren | 3 | 250 | 141 | 251 |  | 0.56 |  |
+| Three Steps Ahead | 2 | 178 | 140 | 0 |  | 0.79 | ENGINE_WARN |
+| Uldaros Theorix | 2 | 160 | 74 | 0 |  | 0.46 |  |
+| Vraska's Final Mercy | 2 | 170 | 105 | 0 |  | 0.62 |  |
+| Cavern of Souls | 2 | 169 | 0 | 0 | 148 |  |  |
+| Gloomlake Verge | 4 | 361 | 0 | 0 | 293 |  |  |
+| Multiversal Passage | 3 | 288 | 0 | 0 | 184 |  |  |
+| Restless Reef | 3 | 280 | 0 | 250 | 219 |  |  |
+| Shipwreck Marsh | 3 | 272 | 0 | 0 | 223 |  |  |
+| Swamp | 3 | 269 | 0 | 0 | 180 |  |  |
+| The Unicomplex | 1 | 80 | 0 | 0 | 63 |  |  |
+| Undercity Sewers | 3 | 292 | 0 | 0 | 203 |  |  |
+| Watery Grave | 4 | 364 | 0 | 0 | 267 |  |  |
+
+## Mono-Red Aggro (`06_mono_red_aggro.dck`, 240 games)
+
+| Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
+|---|---|---|---|---|---|---|---|
+| Burst Lightning | 4 | 227 | 186 | 0 |  | 0.82 |  |
+| Captain James T. Kirk | 4 | 223 | 157 | 0 |  | 0.70 |  |
+| Emberheart Challenger | 3 | 184 | 188 | 0 |  | 1.02 |  |
+| Hired Claw | 4 | 218 | 198 | 69 |  | 0.91 |  |
+| Manifold Mouse | 2 | 123 | 114 | 0 |  | 0.93 |  |
+| Master of Barbs | 4 | 237 | 193 | 0 |  | 0.81 |  |
+| Nova Hellkite | 3 | 157 | 76 | 0 |  | 0.48 |  |
+| Stadium Headliner | 4 | 226 | 196 | 25 |  | 0.87 |  |
+| Sunspine Lynx | 4 | 223 | 156 | 0 |  | 0.70 |  |
+| The Naked Time | 4 | 248 | 126 | 0 |  | 0.51 |  |
+| Mountain | 15 | 982 | 0 | 0 | 771 |  |  |
+| Quark's Bar | 4 | 247 | 0 | 0 | 220 |  |  |
+| Rockface Village | 3 | 181 | 0 | 114 | 174 |  |  |
+| Soulstone Sanctuary | 2 | 117 | 0 | 88 | 114 |  |  |
+
+## Izzet Spellementals (`07_izzet_spellementals.dck`, 240 games)
+
+| Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
+|---|---|---|---|---|---|---|---|
+| Anthropological Mission | 1 | 87 | 74 | 0 |  | 0.85 |  |
+| Burst Lightning | 3 | 246 | 200 | 0 |  | 0.81 |  |
+| Eddymurk Crab | 4 | 347 | 226 | 0 |  | 0.65 |  |
+| Flow State | 2 | 191 | 141 | 0 |  | 0.74 |  |
+| Get Out | 2 | 202 | 120 | 0 |  | 0.59 |  |
+| Hearth Elemental | 4 | 364 | 434 | 0 |  | 1.19 |  |
+| Impractical Joke | 2 | 178 | 122 | 0 |  | 0.69 |  |
+| Opt | 4 | 343 | 281 | 0 |  | 0.82 |  |
+| Prismari Charm | 4 | 363 | 295 | 0 |  | 0.81 |  |
+| Sleight of Hand | 4 | 340 | 276 | 0 |  | 0.81 |  |
+| Spell Pierce | 1 | 86 | 32 | 0 |  | 0.37 |  |
+| Spell Snare | 2 | 182 | 67 | 0 |  | 0.37 |  |
+| Stock Up | 1 | 97 | 78 | 0 |  | 0.80 |  |
+| Sunderflock | 4 | 412 | 156 | 0 |  | 0.38 |  |
+| Traumatic Critique | 2 | 180 | 132 | 0 |  | 0.73 |  |
+| Cavern of Souls | 1 | 79 | 0 | 0 | 72 |  |  |
+| Island | 6 | 568 | 0 | 0 | 415 |  |  |
+| Riverpyre Verge | 4 | 366 | 0 | 0 | 322 |  |  |
+| Spirebluff Canal | 4 | 397 | 0 | 0 | 348 |  |  |
+| Steam Vents | 4 | 373 | 0 | 0 | 287 |  |  |
+| Stormcarved Coast | 1 | 95 | 0 | 0 | 75 |  |  |
+
+## Lifegain (`08_lifegain.dck`, 240 games)
+
+| Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
+|---|---|---|---|---|---|---|---|
+| Amalia Benavides Aguirre | 4 | 295 | 235 | 0 |  | 0.80 |  |
+| Aunt May | 1 | 70 | 62 | 0 |  | 0.89 |  |
+| Case of the Uneaten Feast | 4 | 264 | 220 | 0 |  | 0.83 |  |
+| Enlightened Confidant | 4 | 308 | 300 | 0 |  | 0.97 |  |
+| Erode | 3 | 199 | 184 | 0 |  | 0.92 |  |
+| Haliya, Guided by Light | 4 | 254 | 332 | 0 |  | 1.31 |  |
+| Hinterland Sanctifier | 4 | 332 | 292 | 0 |  | 0.88 |  |
+| Liliana the Faultless | 2 | 145 | 122 | 0 |  | 0.84 |  |
+| Lunar Convocation | 3 | 217 | 168 | 253 |  | 0.77 | AI_REMOVEDECK:Random |
+| Moseo, Vein's New Dean | 3 | 231 | 195 | 0 |  | 0.84 |  |
+| Professor Dellian Fel | 1 | 60 | 39 | 52 |  | 0.65 |  |
+| Salt Vampire | 2 | 156 | 154 | 0 |  | 0.99 |  |
+| Starscape Cleric | 2 | 164 | 147 | 0 |  | 0.90 |  |
+| Concealed Courtyard | 3 | 217 | 0 | 0 | 196 |  |  |
+| Federation Outpost | 4 | 296 | 0 | 0 | 253 |  |  |
+| Godless Shrine | 4 | 325 | 0 | 0 | 291 |  |  |
+| Great Arashin City | 1 | 89 | 0 | 85 | 82 |  |  |
+| Multiversal Passage | 4 | 313 | 0 | 0 | 213 |  |  |
+| Plains | 3 | 248 | 0 | 0 | 217 |  |  |
+| Starting Town | 4 | 315 | 0 | 0 | 292 |  |  |
+
+## Dimir Midrange (`09_dimir_midrange.dck`, 240 games)
+
+| Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
+|---|---|---|---|---|---|---|---|
+| Bitter Triumph | 2 | 133 | 111 | 0 |  | 0.83 |  |
+| Dream Beavers | 4 | 279 | 307 | 0 |  | 1.10 |  |
+| Enduring Curiosity | 4 | 247 | 149 | 0 |  | 0.60 |  |
+| Floodpits Drowner | 3 | 181 | 212 | 51 |  | 1.17 |  |
+| Kaito, Bane of Nightmares | 4 | 289 | 115 | 481 |  | 0.40 |  |
+| Requiting Hex | 3 | 216 | 137 | 0 |  | 0.63 |  |
+| Salt Vampire | 2 | 151 | 136 | 0 |  | 0.90 |  |
+| Shoot the Sheriff | 1 | 79 | 69 | 0 |  | 0.87 |  |
+| Spell Snare | 2 | 117 | 52 | 0 |  | 0.44 |  |
+| Spyglass Siren | 4 | 270 | 284 | 0 |  | 1.05 |  |
+| Strategic Betrayal | 1 | 78 | 78 | 0 |  | 1.00 |  |
+| The Wondrous Wasp | 1 | 63 | 61 | 0 |  | 0.97 |  |
+| Tishana's Tidebinder | 1 | 70 | 52 | 0 |  | 0.74 |  |
+| Wan Shi Tong, Librarian | 1 | 75 | 79 | 0 |  | 1.05 |  |
+| We Say Thee Nay! | 3 | 224 | 120 | 0 |  | 0.54 |  |
+| Gloomlake Verge | 4 | 331 | 0 | 0 | 302 |  |  |
+| Hidden Lair | 1 | 73 | 0 | 0 | 64 |  |  |
+| Island | 4 | 319 | 0 | 0 | 262 |  |  |
+| Multiversal Passage | 1 | 85 | 0 | 0 | 70 |  |  |
+| Ni'Var Science Academy | 1 | 72 | 0 | 0 | 62 |  |  |
+| Restless Reef | 1 | 83 | 0 | 85 | 72 |  |  |
+| Shipwreck Marsh | 2 | 126 | 0 | 0 | 117 |  |  |
+| Soulstone Sanctuary | 2 | 118 | 0 | 111 | 120 |  |  |
+| Swamp | 4 | 321 | 0 | 0 | 278 |  |  |
+| Watery Grave | 4 | 329 | 0 | 0 | 301 |  |  |
+
+## Selesnya Ouroboroid (new) (`10_selesnya_ouroboroid_new.dck`, 240 games)
+
+| Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
+|---|---|---|---|---|---|---|---|
+| Bejeweled Warg | 4 | 232 | 207 | 0 |  | 0.89 |  |
+| Brightglass Gearhulk | 2 | 99 | 58 | 0 |  | 0.59 |  |
+| Gene Pollinator | 3 | 274 | 219 | 0 |  | 0.80 |  |
+| Guiding Hydra | 1 | 41 | 24 | 0 |  | 0.59 |  |
+| Lavaspur Boots | 1 | 54 | 53 | 69 |  | 0.98 |  |
+| Leatherhead, Swamp Stalker | 2 | 117 | 78 | 0 |  | 0.67 |  |
+| Llanowar Elves | 4 | 235 | 193 | 0 |  | 0.82 |  |
+| Meltstrider's Resolve | 1 | 52 | 33 | 0 |  | 0.63 |  |
+| Michelangelo, Weirdness to 11 | 4 | 214 | 127 | 0 |  | 0.59 |  |
+| Ouroboroid | 4 | 192 | 102 | 0 |  | 0.53 |  |
+| Pawpatch Recruit | 4 | 213 | 213 | 0 |  | 1.00 |  |
+| Practiced Offense | 4 | 239 | 412 | 0 |  | 1.72 |  |
+| Seam Rip | 1 | 70 | 46 | 0 |  | 0.66 |  |
+| Surrak, Elusive Hunter | 2 | 114 | 88 | 0 |  | 0.77 |  |
+| Abandoned Air Temple | 2 | 109 | 0 | 96 | 107 |  |  |
+| Ba Sing Se | 1 | 48 | 0 | 63 | 45 |  |  |
+| Forest | 7 | 426 | 0 | 0 | 412 |  |  |
+| Hushwood Verge | 4 | 200 | 0 | 0 | 197 |  |  |
+| Multiversal Passage | 3 | 183 | 0 | 0 | 161 |  |  |
+| Plains | 2 | 136 | 0 | 0 | 116 |  |  |
+| Temple Garden | 4 | 244 | 0 | 0 | 236 |  |  |
+
+## Azorius Countersculpt (new) (`11_azorius_countersculpt_new.dck`, 240 games)
+
+| Card | Copies | Seen | Cast | Activated | Land drops | Cast/seen | Flags |
+|---|---|---|---|---|---|---|---|
+| Captain Marvel, Earth's Protector | 1 | 134 | 107 | 67 |  | 0.80 |  |
+| Consult the Star Charts | 4 | 435 | 340 | 0 |  | 0.78 |  |
+| Countersculpt | 4 | 409 | 318 | 0 |  | 0.78 |  |
+| Day of Judgment | 4 | 495 | 303 | 0 |  | 0.61 |  |
+| Get Lost | 4 | 439 | 319 | 0 |  | 0.73 |  |
+| Jace's Machinations | 3 | 317 | 232 | 0 |  | 0.73 |  |
+| No More Lies | 3 | 311 | 175 | 0 |  | 0.56 |  |
+| Pinnacle Starcage | 1 | 114 | 63 | 52 |  | 0.55 |  |
+| Seam Rip | 4 | 438 | 326 | 0 |  | 0.74 |  |
+| Spell Snare | 2 | 212 | 126 | 0 |  | 0.59 |  |
+| The Theorist, Jace Beleren | 4 | 502 | 379 | 1001 |  | 0.75 |  |
+| Deserted Beach | 4 | 462 | 0 | 0 | 412 |  |  |
+| Floodfarm Verge | 4 | 396 | 0 | 0 | 344 |  |  |
+| Fountainport | 1 | 119 | 0 | 497 | 106 |  |  |
+| Hallowed Fountain | 4 | 444 | 0 | 0 | 359 |  |  |
+| Island | 3 | 357 | 0 | 0 | 290 |  |  |
+| Meticulous Archive | 2 | 216 | 0 | 0 | 178 |  |  |
+| Petrified Hamlet | 3 | 306 | 0 | 0 | 284 |  |  |
+| Plains | 2 | 242 | 0 | 0 | 190 |  |  |
+| Restless Anchorage | 1 | 116 | 0 | 313 | 99 |  |  |
+| Theorist's Sanctum | 2 | 200 | 0 | 363 | 165 |  |  |
 
