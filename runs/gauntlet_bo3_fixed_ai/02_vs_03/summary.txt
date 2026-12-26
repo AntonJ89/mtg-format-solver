@@ -1,0 +1,12 @@
+Azorius Momo  vs  Jund Sacrifice, best of 3
+A Azorius Momo: +2 Clarion Conqueror, 3 Seam Rip  -2 Springleaf Drum, 1 Nurturing Pixie, 2 Daydream
+B Jund Sacrifice: +2 Fire Magic, 1 Bitter Triumph, 1 Vicious Rivalry, 1 Maelstrom Pulse  -1 Tarrian's Journal, 1 The Ooze, 2 Lively Dirge, 1 Gene Pollinator
+matches played: 12 (requested 12), 28 games, status: {'ok': 28}; drawn matches counted out: 0
+wall time 85s with 1 workers
+Azorius Momo matches     10/12     83.3%  95% CI [55.2%, 95.3%]
+  game 1                  9/12     75.0%  95% CI [46.8%, 91.1%]
+  sideboarded games      12/16     75.0%  95% CI [50.5%, 89.8%]
+  A on the play          10/11     90.9%  95% CI [62.3%, 98.4%]
+  A on the draw          11/17     64.7%  95% CI [41.3%, 82.7%]
+player on the play       16/28     57.1%  95% CI [39.1%, 73.5%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

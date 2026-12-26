@@ -1,0 +1,12 @@
+Dimir Midrange  vs  Selesnya Ouroboroid (new), best of 3
+A Dimir Midrange: +2 Day of Black Sun, 1 Requiting Hex, 1 Shoot the Sheriff, 1 Flashfreeze, 1 Spell Snare  -2 Salt Vampire, 1 Wan Shi Tong, Librarian, 2 We Say Thee Nay!, 1 Kaito, Bane of Nightmares
+B Selesnya Ouroboroid (new): +3 Storm, Windrider, 1 Erode, 1 Seam Rip, 2 Sheltered by Ghosts  -1 Guiding Hydra, 1 Lavaspur Boots, 2 Gene Pollinator, 2 Leatherhead, Swamp Stalker, 1 Practiced Offense
+matches played: 12 (requested 12), 29 games, status: {'ok': 29}; drawn matches counted out: 0
+wall time 92s with 1 workers
+Dimir Midrange matches    5/12     41.7%  95% CI [19.3%, 68.0%]
+  game 1                  2/12     16.7%  95% CI [ 4.7%, 44.8%]
+  sideboarded games       8/17     47.1%  95% CI [26.2%, 69.0%]
+  A on the play           5/18     27.8%  95% CI [12.5%, 50.9%]
+  A on the draw           5/11     45.5%  95% CI [21.3%, 72.0%]
+player on the play       11/29     37.9%  95% CI [22.7%, 56.0%]
+game 1 winner wins match    9/12     75.0%  95% CI [46.8%, 91.1%]

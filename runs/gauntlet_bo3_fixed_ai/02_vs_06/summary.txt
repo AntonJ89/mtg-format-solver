@@ -1,0 +1,12 @@
+Azorius Momo  vs  Mono-Red Aggro, best of 3
+A Azorius Momo: +3 Seam Rip  -1 Nurturing Pixie, 1 Guiding Hydra, 1 Springleaf Drum
+B Mono-Red Aggro: +2 Torch the Tower, 1 Sear, 1 Impractical Joke, 2 Giant Cindermaw  -3 Emberheart Challenger, 2 Manifold Mouse, 1 Captain James T. Kirk
+matches played: 12 (requested 12), 29 games, status: {'ok': 29}; drawn matches counted out: 0
+wall time 79s with 1 workers
+Azorius Momo matches      5/12     41.7%  95% CI [19.3%, 68.0%]
+  game 1                  6/12     50.0%  95% CI [25.4%, 74.6%]
+  sideboarded games       7/17     41.2%  95% CI [21.6%, 64.0%]
+  A on the play           8/15     53.3%  95% CI [30.1%, 75.2%]
+  A on the draw           5/14     35.7%  95% CI [16.3%, 61.2%]
+player on the play       17/29     58.6%  95% CI [40.7%, 74.5%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

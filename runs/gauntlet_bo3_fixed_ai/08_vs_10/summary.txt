@@ -1,0 +1,12 @@
+Lifegain  vs  Selesnya Ouroboroid (new), best of 3
+A Lifegain: +3 Seam Rip, 2 Pyrrhic Strike  -1 Aunt May, 2 Liliana the Faultless, 2 Starscape Cleric
+B Selesnya Ouroboroid (new): +1 Seam Rip, 1 Erode, 1 Get Lost, 2 Sheltered by Ghosts  -1 Guiding Hydra, 1 Lavaspur Boots, 1 Gene Pollinator, 2 Surrak, Elusive Hunter
+matches played: 12 (requested 12), 30 games, status: {'ok': 30}; drawn matches counted out: 0
+wall time 87s with 1 workers
+Lifegain matches          3/12     25.0%  95% CI [ 8.9%, 53.2%]
+  game 1                  3/12     25.0%  95% CI [ 8.9%, 53.2%]
+  sideboarded games       6/18     33.3%  95% CI [16.3%, 56.3%]
+  A on the play           5/18     27.8%  95% CI [12.5%, 50.9%]
+  A on the draw           4/12     33.3%  95% CI [13.8%, 60.9%]
+player on the play       13/30     43.3%  95% CI [27.4%, 60.8%]
+game 1 winner wins match    8/12     66.7%  95% CI [39.1%, 86.2%]

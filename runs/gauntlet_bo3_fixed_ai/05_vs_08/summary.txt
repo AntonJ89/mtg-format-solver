@@ -1,0 +1,12 @@
+Dimir Uldaros Theorix (new)  vs  Lifegain, best of 3
+A Dimir Uldaros Theorix (new): +2 Spell Snare, 1 M.O.D.O.K., 2 Day of Black Sun  -2 The Theorist, Jace Beleren, 2 Three Steps Ahead, 1 Sphinx of False Conclusions
+B Lifegain: +2 Duress, 2 Pyrrhic Strike, 1 Lunar Convocation  -1 Aunt May, 2 Liliana the Faultless, 2 Hinterland Sanctifier
+matches played: 12 (requested 12), 30 games, status: {'ok': 30}; drawn matches counted out: 0
+wall time 130s with 1 workers
+Dimir Uldaros Theorix (new) matches    4/12     33.3%  95% CI [13.8%, 60.9%]
+  game 1                  2/12     16.7%  95% CI [ 4.7%, 44.8%]
+  sideboarded games      10/18     55.6%  95% CI [33.7%, 75.4%]
+  A on the play           7/16     43.8%  95% CI [23.1%, 66.8%]
+  A on the draw           5/14     35.7%  95% CI [16.3%, 61.2%]
+player on the play       16/30     53.3%  95% CI [36.1%, 69.8%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

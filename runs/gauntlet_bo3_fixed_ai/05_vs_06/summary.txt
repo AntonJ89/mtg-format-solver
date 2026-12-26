@@ -1,0 +1,12 @@
+Dimir Uldaros Theorix (new)  vs  Mono-Red Aggro, best of 3
+A Dimir Uldaros Theorix (new): +2 Flashfreeze, 2 Spell Snare, 1 M.O.D.O.K., 2 Day of Black Sun  -3 The Theorist, Jace Beleren, 2 Three Steps Ahead, 1 Emeritus of Ideation, 1 Deceit
+B Mono-Red Aggro: +2 The Legend of Roku, 2 Giant Cindermaw, 2 Hexing Squelcher  -2 Manifold Mouse, 3 Emberheart Challenger, 1 Stadium Headliner
+matches played: 12 (requested 12), 27 games, status: {'ok': 27}; drawn matches counted out: 0
+wall time 92s with 1 workers
+Dimir Uldaros Theorix (new) matches    0/12      0.0%  95% CI [ 0.0%, 24.2%]
+  game 1                  1/12      8.3%  95% CI [ 1.5%, 35.4%]
+  sideboarded games       2/15     13.3%  95% CI [ 3.7%, 37.9%]
+  A on the play           3/18     16.7%  95% CI [ 5.8%, 39.2%]
+  A on the draw           0/9       0.0%  95% CI [ 0.0%, 29.9%]
+player on the play       12/27     44.4%  95% CI [27.6%, 62.7%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

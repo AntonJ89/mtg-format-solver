@@ -1,0 +1,12 @@
+Mono-Red Aggro  vs  Lifegain, best of 3
+A Mono-Red Aggro: +2 Giant Cindermaw, 2 Torch the Tower, 1 Sear, 1 Impractical Joke  -2 Manifold Mouse, 3 Emberheart Challenger, 1 Captain James T. Kirk
+B Lifegain: +1 Crystal Barricade, 3 Seam Rip  -2 Liliana the Faultless, 1 Professor Dellian Fel, 1 Starscape Cleric
+matches played: 12 (requested 12), 31 games, status: {'ok': 31}; drawn matches counted out: 0
+wall time 108s with 1 workers
+Mono-Red Aggro matches   10/12     83.3%  95% CI [55.2%, 95.3%]
+  game 1                  9/12     75.0%  95% CI [46.8%, 91.1%]
+  sideboarded games      13/19     68.4%  95% CI [46.0%, 84.6%]
+  A on the play          11/13     84.6%  95% CI [57.8%, 95.7%]
+  A on the draw          11/18     61.1%  95% CI [38.6%, 79.7%]
+player on the play       18/31     58.1%  95% CI [40.8%, 73.6%]
+game 1 winner wins match    9/12     75.0%  95% CI [46.8%, 91.1%]

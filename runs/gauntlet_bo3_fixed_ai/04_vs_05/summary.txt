@@ -1,0 +1,12 @@
+Mono-Green Landfall  vs  Dimir Uldaros Theorix (new), best of 3
+A Mono-Green Landfall: +2 Surrak, Elusive Hunter, 2 Keen-Eyed Curator, 1 Sapling Nursery  -2 Llanowar Elves, 2 Esper Origins, 1 Mossborn Hydra
+B Dimir Uldaros Theorix (new): +2 Flashfreeze, 2 Day of Black Sun  -2 The Theorist, Jace Beleren, 2 Three Steps Ahead
+matches played: 12 (requested 12), 25 games, status: {'ok': 25}; drawn matches counted out: 0
+wall time 96s with 1 workers
+Mono-Green Landfall matches   12/12    100.0%  95% CI [75.8%, 100.0%]
+  game 1                 12/12    100.0%  95% CI [75.8%, 100.0%]
+  sideboarded games      12/13     92.3%  95% CI [66.7%, 98.6%]
+  A on the play           7/7     100.0%  95% CI [64.6%, 100.0%]
+  A on the draw          17/18     94.4%  95% CI [74.2%, 99.0%]
+player on the play        8/25     32.0%  95% CI [17.2%, 51.6%]
+game 1 winner wins match   12/12    100.0%  95% CI [75.8%, 100.0%]
