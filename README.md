@@ -105,6 +105,7 @@ built on this needs to report which AI it used and should be calibrated against 
 ## Next steps
 1. **Bo3:** done, see "Best of 3" above.
 2. **Meta data:** done, see `meta/README.md`: fetcher (mtgo.com or its GitHub mirror), archetype labelling + clustering, meta share table, 8-deck gauntlet, round robin and per-card audit. The five never-cast cards it flagged are fixed, see `CONTROL_CARDS.md`.
-3. **Deck generation:** start with local search: swap N cards from the sideboard/card pool, re-sim vs a meta-weighted gauntlet, keep improvements (needs ~1–2k games per candidate for ±2–3% CIs, so parallel cloud workers).
+3. **Deck tuning:** done for one-for-one swaps, see `tuning/README.md`: tries card swaps that real lists support, replays the
+   meta-weighted gauntlet with shared shuffles, and keeps a swap only if fresh games prove it better. Next: re-run after each AI fix, and tune the other decks.
 4. **Engine reliability:** first pass done for the two test decks (`ENGINE_RELIABILITY.md`). Repeat the traced-game audit
    (`MTGSIM_TRACE` + `tools/audit_logs.py`) for every new meta deck and flag any main-deck card that is never cast or activated.
