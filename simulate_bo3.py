@@ -10,11 +10,12 @@ usage: simulate_bo3.py deckA.dck deckB.dck -n 100 [-w 4] [--seed 1] [--sideboard
 Writes one JSON line per match (its games nested under "games") and prints match and game win rates.
 The sideboarded decks are written next to the results as <out>.A_play.dck and so on.
 """
-import argparse, collections, json, os, subprocess, sys, time
+import argparse, collections, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
+import forge_server
 import sideboard
-from simulate import CLASSES, JAR, RUNDIR, fmt
+from simulate import fmt
 
 
 def boarded_specs(deck, opponent, plans, mode, prefix, side):
@@ -45,18 +46,12 @@ def boarded_specs(deck, opponent, plans, mode, prefix, side):
     return specs
 
 
-def run_worker(args, first, count, out, specs):
-    cmd = ["java", "-Xmx3g", "-Djava.awt.headless=true", "-cp", f"{CLASSES}:{JAR}", "mtgsim.MatchRunner",
-           os.path.abspath(args.deckA), os.path.abspath(args.deckB), str(count), str(first), str(args.seed),
-           str(args.timeout), out, args.mc or "default"] + specs
-    for _ in range(2):  # parallel workers can collide creating ~/.forge on a fresh machine (see simulate.py)
-        if os.path.exists(out):
-            os.remove(out)
-        with open(out + ".log", "w") as log:
-            code = subprocess.run(cmd, cwd=RUNDIR, stdout=log, stderr=subprocess.STDOUT).returncode
-        if code == 0:
-            break
-    return code
+def play_match(server, args, index, out, specs):
+    """-> None or an error message"""
+    if os.path.exists(out):
+        os.remove(out)
+    return server.run("MatchRunner", [os.path.abspath(args.deckA), os.path.abspath(args.deckB), 1, index, args.seed,
+                                      args.timeout, out, args.mc or "default"] + specs, os.environ.get("MTGSIM_TRACE"))
 
 
 def report(matches, a, b):
@@ -99,23 +94,22 @@ def main():
     specs = boarded_specs(da, db, plans, args.sideboard, out, "A") + boarded_specs(db, da, plans, args.sideboard, out, "B")
     specs += [sideboard.choice(plans, da.name), sideboard.choice(plans, db.name)]
 
-    per = [args.n // args.workers + (i < args.n % args.workers) for i in range(args.workers)]
-    t0, first, jobs = time.time(), 0, []
-    with ThreadPoolExecutor(args.workers) as ex:
-        for i, count in enumerate(per):
-            if count:
-                part = f"{out}.part{i}"
-                jobs.append((part, ex.submit(run_worker, args, first, count, part, specs)))
-                first += count
+    # One job per match: every match has its own seed, so the split does not matter and no core waits for a slow block.
+    t0 = time.time()
+    with forge_server.start(args.workers, out + ".log", separate=forge_server.monte_carlo(args.mc)) as server, ThreadPoolExecutor(args.workers) as ex:
+        parts = [f"{out}.part{i}" for i in range(args.n)]
+        jobs = [(part, ex.submit(play_match, server, args, i, part, specs)) for i, part in enumerate(parts)]
     wall = time.time() - t0
 
     matches = []
     with open(out, "w") as f:
         for part, job in jobs:
             if job.result():
-                print(f"WARNING: a worker failed, see {part}.log", file=sys.stderr)
+                print(f"WARNING: a match failed: {job.result()}", file=sys.stderr)
             if os.path.exists(part):
-                for line in open(part):
+                lines = open(part).readlines()
+                os.remove(part)
+                for line in lines:
                     m = {"deck_a": os.path.basename(args.deckA), "deck_b": os.path.basename(args.deckB), **json.loads(line)}
                     matches.append(m)
                     f.write(json.dumps(m) + "\n")

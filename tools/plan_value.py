@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+import forge_server  # noqa: E402
 import sideboard  # noqa: E402
 
 
@@ -54,7 +55,7 @@ def main():
     plans = sideboard.load_plans(a.plans)
     base = baseline_games(a.baseline, files)
 
-    def play(pair):
+    def play(pair, server):
         i, j = pair
         plan = sideboard.find_plan(plans, decks[i].name, decks[j].name)
         if plan is None:
@@ -67,15 +68,16 @@ def main():
             sideboard.write_dck(sideboard.apply_plan(decks[i], plan).deck, deck)
             r = subprocess.run([sys.executable, os.path.join(ROOT, "simulate.py"), deck, os.path.join(a.gauntlet, files[j]),
                                 "-n", str(a.n), "-w", "1", "--seed", str(a.seed + 100 * i + j), "--out", res],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, env=server.env())
             open(os.path.join(d, "summary.txt"), "w").write(r.stdout + r.stderr)
         games = [json.loads(line) for line in open(res)]
         games = [g for g in games if g["winner"] in ("A", "B")]
         return pair, [sum(g["winner"] == "A" for g in games), len(games)]
 
     pairs = [(i, j) for i in range(len(decks)) for j in range(len(decks)) if i != j]
-    with ThreadPoolExecutor(a.jobs) as ex:
-        boarded = dict(ex.map(play, pairs))
+    os.makedirs(a.out, exist_ok=True)
+    with forge_server.start(a.jobs, os.path.join(a.out, "server.log")) as server, ThreadPoolExecutor(a.jobs) as ex:
+        boarded = dict(ex.map(lambda pair: play(pair, server), pairs))
 
     md = ["# Value of the sideboard plans", "",
           "Win rate of the sideboarded deck against the opponent's game 1 list, minus the win rate of the game 1 list. "

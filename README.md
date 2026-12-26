@@ -6,7 +6,8 @@ strictly (even game index = deck A on the play). Reports win rate overall, on th
 on the draw, and the general play advantage, each with a 95% Wilson interval.
 
 ## Layout
-- `simulate.py` : driver. Splits N games across parallel JVM workers, aggregates JSONL, prints Wilson CIs.
+- `simulate.py` : driver. Plays N games on all cores, aggregates JSONL, prints Wilson CIs.
+- `forge_server.py`, `runner/src/mtgsim/SimServer.java` : the one Forge process that all games of a run share (see "Speed").
 - `runner/src/mtgsim/MatchupRunner.java` : plays games via Forge's Java API, one JSON line per game
   (winner, who was on the play, turns, ms, status, life totals).
 - `patches/forge-ai-meta-cards.patch`, `patches/forge-cardscripts.patch` : AI and card-script fixes for the test decks' cards
@@ -20,7 +21,9 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
   applied after the two above.
 - `patches/forge-ai-control-cards.patch` : makes the AI cast five cards it never cast (Countersculpt, Jace's Machinations, Salt Vampire,
   Seasoned Cryomancer, Meltstrider's Resolve), applied after those. See `CONTROL_CARDS.md`.
-- `patches/forge-sideboard-cards-ai.patch` : Day of Black Sun, Vicious Rivalry, Maelstrom Pulse and Q, Stacking the Deck; applied last.
+- `patches/forge-sideboard-cards-ai.patch` : Day of Black Sun, Vicious Rivalry, Maelstrom Pulse and Q, Stacking the Deck; applied after those.
+- `patches/forge-speed.patch` : no change to how games play. Lets several games share a process without seeing each other's ids and
+  cached results (`GameScope`), and speeds up the busiest lookups (replacement effects, static abilities, card types).
 - `tools/audit_logs.py` : counts per-card AI behaviour (casts, earthbends, fetch cracks, Harmonizer targets, mulligans)
   from game logs written with `MTGSIM_TRACE=<dir>`.
 - `calibration/` : scores simulated win rates against real MTGO match records and tracks the gap after every change.
@@ -36,7 +39,7 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 order in `patches/series`; add new patches there. By hand:
 
     git clone --depth 1 https://github.com/Card-Forge/forge.git && cd forge
-    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch ../mtgsim/patches/forge-ai-control-cards.patch ../mtgsim/patches/forge-sideboard-cards-ai.patch
+    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch ../mtgsim/patches/forge-ai-control-cards.patch ../mtgsim/patches/forge-sideboard-cards-ai.patch ../mtgsim/patches/forge-speed.patch
     mvn -B -q -T 4 -pl forge-gui-desktop -am -DskipTests -Dcheckstyle.skip package     # ~3 min first time
     cp forge-gui-desktop/target/forge-gui-desktop-*-jar-with-dependencies.jar ../mtgsim/forge.jar
     cd ../mtgsim && mkdir -p run && ln -sfn ../forge/forge-gui/res run/res
@@ -91,8 +94,11 @@ and 51.0% (Monte Carlo, 200 games). Each deck had been handicapped by roughly 16
 Azorius-side fixes alone give Momo 67%, Mono-Green-side fixes alone give 35%. Details in `ENGINE_RELIABILITY.md`.
 
 ## Findings
-**Speed.** About 8 s JVM start-up per worker, then 1 to 5 s per game (median 2.5 s, worst 15 s) with the default AI.
-4 cores give about 4,000 games/hour. Monte Carlo AI is about 3x slower. No crashes or timeouts in 300 games.
+**Speed.** A 220-match best-of-3 round robin (`run_gauntlet.py --bo3 -n 4 -j 4 -w 1`, 535 games) takes 3 min 33 s on 4
+cores, about 9,000 games/hour. It took 16 min 56 s before all games of a run shared one Forge process and
+`patches/forge-speed.patch`; the logs of all 535 games are identical. Loading Forge takes about 7 s and the first games
+of a fresh JVM are several times slower than later ones, so one long run is quicker than many short ones. The Monte
+Carlo AI and `tuning/` still use one process per worker, so they gain little.
 
 **The AI setting moves the answer more than the CI width.** Default AI says Momo 53%, Monte Carlo AI says 39%.
 Results measure "how these decks perform when Forge plays them", not human-level play. Any solver

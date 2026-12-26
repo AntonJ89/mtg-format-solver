@@ -5,13 +5,16 @@ usage: run_gauntlet.py meta/standard/gauntlet -n 24 [-w 4] [--mc on] [--seed 1] 
 Writes <out>/<i>_vs_<j>/ (game logs, results.jsonl, summary.txt), <out>/pairs.json and <out>/matrix.md
 (row deck's win rate vs column deck, plus each deck's meta-weighted win rate against the whole gauntlet,
 including an implied 50% mirror). With --bo3 every -n is a best-of-3 match with sideboarding (simulate_bo3.py).
--j plays that many pairs at once; -j 4 -w 1 wastes less time on JVM start-up than -j 1 -w 4. Feed <out> to tools/card_audit.py.
+-j plays that many pairs at once. All pairs share one Forge process with j x w games at a time (see forge_server.py), except with
+the Monte Carlo AI. A stopped or failed run continues where it was when started again. Feed <out> to tools/card_audit.py.
 """
-import argparse, itertools, json, math, os, subprocess, sys
+import argparse, contextlib, itertools, json, math, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+import forge_server  # noqa: E402
 
 
 def main():
@@ -28,6 +31,11 @@ def main():
     a = ap.parse_args()
     g = json.load(open(os.path.join(a.gauntlet, "gauntlet.json")))["gauntlet"]
     os.makedirs(a.out, exist_ok=True)
+    threads = a.jobs * a.workers
+    shared = not forge_server.monte_carlo(a.mc)
+    # Best-of-3 results don't depend on -w, so with a shared process every pair offers it enough matches to keep all
+    # cores busy to the end. The seeds of single games do depend on it.
+    workers = threads if a.bo3 and shared else a.workers
     pairs, todo = [], []
     for i, j in itertools.combinations(range(len(g)), 2):
         d = os.path.join(a.out, f"{i + 1:02d}_vs_{j + 1:02d}")
@@ -37,7 +45,7 @@ def main():
         if os.path.exists(os.path.join(d, "summary.txt")):
             continue  # resume
         cmd = [sys.executable, os.path.join(ROOT, "simulate_bo3.py" if a.bo3 else "simulate.py"), os.path.join(a.gauntlet, g[i]["file"]),
-               os.path.join(a.gauntlet, g[j]["file"]), "-n", str(a.n), "-w", str(a.workers),
+               os.path.join(a.gauntlet, g[j]["file"]), "-n", str(a.n), "-w", str(workers),
                "--seed", str(a.seed), "--out", res]
         if a.mc:
             cmd += ["--mc", a.mc]
@@ -45,14 +53,23 @@ def main():
             cmd += ["--sideboard", a.sideboard]
         todo.append((f"{g[i]['archetype']} vs {g[j]['archetype']}", cmd, d))
 
-    def play(job):
+    def play(job, env):
         label, cmd, d = job
         print(label, file=sys.stderr, flush=True)
-        r = subprocess.run(cmd, env=dict(os.environ, MTGSIM_TRACE=os.path.abspath(d)), capture_output=True, text=True)
+        r = subprocess.run(cmd, env=dict(env, MTGSIM_TRACE=os.path.abspath(d)), capture_output=True, text=True)
+        if r.returncode:
+            print(f"{label} failed:\n{r.stdout}{r.stderr}", file=sys.stderr, flush=True)
+            return False
         open(os.path.join(d, "summary.txt"), "w").write(r.stdout + r.stderr)
+        return True
 
-    with ThreadPoolExecutor(a.jobs) as ex:
-        list(ex.map(play, todo))
+    if todo:
+        server = forge_server.start(threads, os.path.join(a.out, "server.log")) if shared else contextlib.nullcontext()
+        with server as s, ThreadPoolExecutor(a.jobs) as ex:
+            env = s.env() if s else os.environ
+            failed = len(todo) - sum(ex.map(lambda job: play(job, env), todo))
+        if failed:
+            sys.exit(f"{failed} pairs failed; run the same command again to finish them")
     json.dump(pairs, open(os.path.join(a.out, "pairs.json"), "w"), indent=1)
 
     # matrix
