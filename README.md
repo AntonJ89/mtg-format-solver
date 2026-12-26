@@ -28,7 +28,7 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
     mvn -B -q -T 4 -pl forge-gui-desktop -am -DskipTests -Dcheckstyle.skip package     # ~3 min first time
     cp forge-gui-desktop/target/forge-gui-desktop-*-jar-with-dependencies.jar ../mtgsim/forge.jar
     cd ../mtgsim && mkdir -p run && ln -sfn ../forge/forge-gui/res run/res
-    mkdir -p runner/classes && javac -cp forge.jar -d runner/classes runner/src/mtgsim/MatchupRunner.java
+    mkdir -p runner/classes && javac -cp forge.jar -d runner/classes runner/src/mtgsim/*.java
     python3 simulate.py decks/azorius_momo.dck decks/mono_green_landfall.dck -n 200 -w 4 [--mc on]
 
 Forge commit tested: 080a311d (2026-12-18) for the first table below; 33d18006 (2026-12-19) for the reliability audit.
@@ -64,6 +64,7 @@ built on this needs to report which AI it used and should be calibrated against 
 ## Next steps
 1. **Bo3:** Forge already has `GameRules.setAISideboardingEnabled`; its AI sideboarding is generic. Better: supply per-matchup sideboard plans (in/out lists) and apply them between games; loser chooses play/draw.
 2. **Meta data:** done, see `meta/README.md`: fetcher (mtgo.com or its GitHub mirror), archetype labelling + clustering, meta share table, 8-deck gauntlet, round robin and per-card audit. Next: fix the never-cast cards it flags (Countersculpt, Salt Vampire, Seasoned Cryomancer, Jace's Machinations, Meltstrider's Resolve) before trusting gauntlet results for those decks.
-3. **Deck generation:** start with local search: swap N cards from the sideboard/card pool, re-sim vs a meta-weighted gauntlet, keep improvements (needs ~1–2k games per candidate for ±2–3% CIs, so parallel cloud workers).
+3. **Deck tuning:** done for one-for-one swaps, see `tuning/README.md`: tries card swaps that real lists support, replays the
+   meta-weighted gauntlet with shared shuffles, and keeps a swap only if fresh games prove it better. Next: more machines, so that small gains can be measured.
 4. **Engine reliability:** first pass done for the two test decks (`ENGINE_RELIABILITY.md`). Repeat the traced-game audit
    (`MTGSIM_TRACE` + `tools/audit_logs.py`) for every new meta deck and flag any main-deck card that is never cast or activated.
