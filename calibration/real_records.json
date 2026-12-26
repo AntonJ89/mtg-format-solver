@@ -1,12 +1,13 @@
 {
  "window": [
-  "2026-12-05",
+  "2026-11-19",
   "2026-12-26"
  ],
- "lists": 938,
+ "lists": 1847,
  "lists_without_record": 0,
  "model": {
-  "skill_sd": 0.35,
+  "skill_sd": 0.25,
+  "drift_sd": 0.035,
   "deck_sd": 0.2,
   "cut": 32
  },
@@ -16,722 +17,1107 @@
    "players": 9,
    "published": 9,
    "published_win_rate": 0.536,
-   "expected_published_win_rate": 0.5,
-   "visible_share": 0.908
+   "expected_published_win_rate": 0.5
+  },
+  {
+   "event": "MONT RCQ Standard - 28/11 2026-11-28",
+   "players": 10,
+   "published": 10,
+   "published_win_rate": 0.511,
+   "expected_published_win_rate": 0.5
   },
   {
    "event": "MTG: LAVKA NEW YEAR STANDARD 2026-12-20",
    "players": 23,
    "published": 23,
    "published_win_rate": 0.519,
-   "expected_published_win_rate": 0.5,
-   "visible_share": 0.882
+   "expected_published_win_rate": 0.5
+  },
+  {
+   "event": "NRG Series: Magic $2.5k Standard Trial 2026-11-22",
+   "players": 41,
+   "published": 41,
+   "published_win_rate": 0.509,
+   "expected_published_win_rate": 0.557
+  },
+  {
+   "event": "Prada's Cup Live: Reality Frature 2026-11-21",
+   "players": 47,
+   "published": 47,
+   "published_win_rate": 0.509,
+   "expected_published_win_rate": 0.581
+  },
+  {
+   "event": "RCQ #3 Ronda 2 2026-2027 | Armenia | 29 Noviembre 2026-11-29",
+   "players": 10,
+   "published": 10,
+   "published_win_rate": 0.5,
+   "expected_published_win_rate": 0.5
+  },
+  {
+   "event": "Standard RCQ @ Unbound Games 2026-11-22",
+   "players": 12,
+   "published": 12,
+   "published_win_rate": 0.519,
+   "expected_published_win_rate": 0.5
+  },
+  {
+   "event": "Standard ReCQ with up to 2 Invites and NRG Points 2026-11-21",
+   "players": 8,
+   "published": 8,
+   "published_win_rate": 0.632,
+   "expected_published_win_rate": 0.5
+  },
+  {
+   "event": "Standard ReCQ with up to 2 Invites and NRG Points 2026-11-22",
+   "players": 15,
+   "published": 15,
+   "published_win_rate": 0.588,
+   "expected_published_win_rate": 0.5
+  },
+  {
+   "event": "Standard Store Сhampionship  2026-11-29",
+   "players": 15,
+   "published": 15,
+   "published_win_rate": 0.522,
+   "expected_published_win_rate": 0.5
+  },
+  {
+   "event": "standard-challenge-16-2026-11-1912858915",
+   "players": 36,
+   "published": 32,
+   "published_win_rate": 0.521,
+   "expected_published_win_rate": 0.529
+  },
+  {
+   "event": "standard-challenge-16-2026-11-1912858917",
+   "players": 33,
+   "published": 32,
+   "published_win_rate": 0.511,
+   "expected_published_win_rate": 0.508
+  },
+  {
+   "event": "standard-challenge-16-2026-11-2212858953",
+   "players": 30,
+   "published": 30,
+   "published_win_rate": 0.5,
+   "expected_published_win_rate": 0.5
+  },
+  {
+   "event": "standard-challenge-16-2026-11-2512858973",
+   "players": 35,
+   "published": 32,
+   "published_win_rate": 0.517,
+   "expected_published_win_rate": 0.523
+  },
+  {
+   "event": "standard-challenge-16-2026-11-2612859848",
+   "players": 39,
+   "published": 32,
+   "published_win_rate": 0.546,
+   "expected_published_win_rate": 0.547
+  },
+  {
+   "event": "standard-challenge-16-2026-11-2612859850",
+   "players": 30,
+   "published": 30,
+   "published_win_rate": 0.5,
+   "expected_published_win_rate": 0.5
+  },
+  {
+   "event": "standard-challenge-16-2026-11-2812859870",
+   "players": 33,
+   "published": 32,
+   "published_win_rate": 0.506,
+   "expected_published_win_rate": 0.508
+  },
+  {
+   "event": "standard-challenge-16-2026-11-2912859886",
+   "players": 37,
+   "published": 32,
+   "published_win_rate": 0.525,
+   "expected_published_win_rate": 0.536
+  },
+  {
+   "event": "standard-challenge-16-2026-12-0312860508",
+   "players": 27,
+   "published": 27,
+   "published_win_rate": 0.5,
+   "expected_published_win_rate": 0.5
+  },
+  {
+   "event": "standard-challenge-16-2026-12-0312860510",
+   "players": 24,
+   "published": 24,
+   "published_win_rate": 0.5,
+   "expected_published_win_rate": 0.5
   },
   {
    "event": "standard-challenge-16-2026-12-0512860538",
    "players": 39,
    "published": 32,
    "published_win_rate": 0.544,
-   "expected_published_win_rate": 0.557,
-   "visible_share": 0.57
+   "expected_published_win_rate": 0.547
   },
   {
    "event": "standard-challenge-16-2026-12-0612860546",
    "players": 47,
    "published": 32,
    "published_win_rate": 0.574,
-   "expected_published_win_rate": 0.6,
-   "visible_share": 0.425
+   "expected_published_win_rate": 0.581
   },
   {
    "event": "standard-challenge-16-2026-12-0912860566",
    "players": 30,
    "published": 30,
    "published_win_rate": 0.5,
-   "expected_published_win_rate": 0.5,
-   "visible_share": 0.892
+   "expected_published_win_rate": 0.5
   },
   {
    "event": "standard-challenge-16-2026-12-1012861727",
    "players": 44,
    "published": 32,
    "published_win_rate": 0.563,
-   "expected_published_win_rate": 0.585,
-   "visible_share": 0.466
+   "expected_published_win_rate": 0.57
   },
   {
    "event": "standard-challenge-16-2026-12-1012861729",
    "players": 36,
    "published": 32,
    "published_win_rate": 0.522,
-   "expected_published_win_rate": 0.541,
-   "visible_share": 0.614
+   "expected_published_win_rate": 0.529
   },
   {
    "event": "standard-challenge-16-2026-12-1212861748",
    "players": 35,
    "published": 32,
    "published_win_rate": 0.519,
-   "expected_published_win_rate": 0.529,
-   "visible_share": 0.688
+   "expected_published_win_rate": 0.523
   },
   {
    "event": "standard-challenge-16-2026-12-1312861764",
    "players": 42,
    "published": 32,
    "published_win_rate": 0.565,
-   "expected_published_win_rate": 0.574,
-   "visible_share": 0.513
+   "expected_published_win_rate": 0.561
   },
   {
    "event": "standard-challenge-16-2026-12-1612861785",
    "players": 25,
    "published": 25,
    "published_win_rate": 0.5,
-   "expected_published_win_rate": 0.5,
-   "visible_share": 0.878
+   "expected_published_win_rate": 0.5
   },
   {
    "event": "standard-challenge-16-2026-12-1712862626",
    "players": 34,
    "published": 32,
    "published_win_rate": 0.517,
-   "expected_published_win_rate": 0.522,
-   "visible_share": 0.723
+   "expected_published_win_rate": 0.516
   },
   {
    "event": "standard-challenge-16-2026-12-1712862628",
    "players": 35,
    "published": 32,
    "published_win_rate": 0.515,
-   "expected_published_win_rate": 0.529,
-   "visible_share": 0.688
+   "expected_published_win_rate": 0.523
   },
   {
    "event": "standard-challenge-16-2026-12-1912862647",
    "players": 26,
    "published": 26,
    "published_win_rate": 0.5,
-   "expected_published_win_rate": 0.5,
-   "visible_share": 0.874
+   "expected_published_win_rate": 0.5
   },
   {
    "event": "standard-challenge-16-2026-12-2012862663",
    "players": 43,
    "published": 32,
    "published_win_rate": 0.557,
-   "expected_published_win_rate": 0.578,
-   "visible_share": 0.506
+   "expected_published_win_rate": 0.566
   },
   {
    "event": "standard-challenge-16-2026-12-2312862684",
    "players": 27,
    "published": 27,
    "published_win_rate": 0.5,
-   "expected_published_win_rate": 0.5,
-   "visible_share": 0.876
+   "expected_published_win_rate": 0.5
   },
   {
    "event": "standard-challenge-16-2026-12-2412863251",
    "players": 47,
    "published": 32,
    "published_win_rate": 0.584,
-   "expected_published_win_rate": 0.6,
-   "visible_share": 0.425
+   "expected_published_win_rate": 0.581
   },
   {
    "event": "standard-challenge-16-2026-12-2412863253",
    "players": 31,
    "published": 31,
    "published_win_rate": 0.5,
-   "expected_published_win_rate": 0.5,
-   "visible_share": 0.883
+   "expected_published_win_rate": 0.5
   },
   {
    "event": "standard-challenge-16-2026-12-2612863272",
    "players": 35,
    "published": 32,
    "published_win_rate": 0.529,
-   "expected_published_win_rate": 0.529,
-   "visible_share": 0.688
+   "expected_published_win_rate": 0.523
+  },
+  {
+   "event": "standard-challenge-32-2026-11-2012858925",
+   "players": 52,
+   "published": 32,
+   "published_win_rate": 0.597,
+   "expected_published_win_rate": 0.597
+  },
+  {
+   "event": "standard-challenge-32-2026-11-2012858930",
+   "players": 63,
+   "published": 32,
+   "published_win_rate": 0.631,
+   "expected_published_win_rate": 0.63
+  },
+  {
+   "event": "standard-challenge-32-2026-11-2312858960",
+   "players": 66,
+   "published": 32,
+   "published_win_rate": 0.621,
+   "expected_published_win_rate": 0.619
+  },
+  {
+   "event": "standard-challenge-32-2026-11-2412858969",
+   "players": 63,
+   "published": 32,
+   "published_win_rate": 0.634,
+   "expected_published_win_rate": 0.63
+  },
+  {
+   "event": "standard-challenge-32-2026-11-2712859858",
+   "players": 44,
+   "published": 32,
+   "published_win_rate": 0.564,
+   "expected_published_win_rate": 0.57
+  },
+  {
+   "event": "standard-challenge-32-2026-11-2712859863",
+   "players": 44,
+   "published": 32,
+   "published_win_rate": 0.561,
+   "expected_published_win_rate": 0.57
+  },
+  {
+   "event": "standard-challenge-32-2026-11-3012859893",
+   "players": 44,
+   "published": 32,
+   "published_win_rate": 0.554,
+   "expected_published_win_rate": 0.57
+  },
+  {
+   "event": "standard-challenge-32-2026-12-0412860518",
+   "players": 44,
+   "published": 32,
+   "published_win_rate": 0.561,
+   "expected_published_win_rate": 0.57
+  },
+  {
+   "event": "standard-challenge-32-2026-12-0412860523",
+   "players": 49,
+   "published": 32,
+   "published_win_rate": 0.594,
+   "expected_published_win_rate": 0.588
   },
   {
    "event": "standard-challenge-32-2026-12-0712860553",
    "players": 65,
    "published": 32,
    "published_win_rate": 0.62,
-   "expected_published_win_rate": 0.649,
-   "visible_share": 0.261
+   "expected_published_win_rate": 0.617
   },
   {
    "event": "standard-challenge-32-2026-12-0812860562",
    "players": 54,
    "published": 32,
    "published_win_rate": 0.607,
-   "expected_published_win_rate": 0.623,
-   "visible_share": 0.353
+   "expected_published_win_rate": 0.604
   },
   {
    "event": "standard-challenge-32-2026-12-1112861736",
    "players": 48,
    "published": 32,
    "published_win_rate": 0.575,
-   "expected_published_win_rate": 0.607,
-   "visible_share": 0.388
+   "expected_published_win_rate": 0.584
   },
   {
    "event": "standard-challenge-32-2026-12-1112861741",
    "players": 52,
    "published": 32,
    "published_win_rate": 0.6,
-   "expected_published_win_rate": 0.619,
-   "visible_share": 0.357
+   "expected_published_win_rate": 0.597
   },
   {
    "event": "standard-challenge-32-2026-12-1412861771",
    "players": 66,
    "published": 32,
    "published_win_rate": 0.633,
-   "expected_published_win_rate": 0.65,
-   "visible_share": 0.261
+   "expected_published_win_rate": 0.619
   },
   {
    "event": "standard-challenge-32-2026-12-1512861780",
    "players": 65,
    "published": 32,
    "published_win_rate": 0.621,
-   "expected_published_win_rate": 0.649,
-   "visible_share": 0.261
+   "expected_published_win_rate": 0.617
   },
   {
    "event": "standard-challenge-32-2026-12-1812862635",
    "players": 50,
    "published": 32,
    "published_win_rate": 0.585,
-   "expected_published_win_rate": 0.614,
-   "visible_share": 0.355
+   "expected_published_win_rate": 0.591
   },
   {
    "event": "standard-challenge-32-2026-12-1812862640",
    "players": 48,
    "published": 32,
    "published_win_rate": 0.581,
-   "expected_published_win_rate": 0.607,
-   "visible_share": 0.388
+   "expected_published_win_rate": 0.584
   },
   {
    "event": "standard-challenge-32-2026-12-2112862670",
    "players": 63,
    "published": 32,
    "published_win_rate": 0.639,
-   "expected_published_win_rate": 0.643,
-   "visible_share": 0.338
+   "expected_published_win_rate": 0.63
   },
   {
    "event": "standard-challenge-32-2026-12-2212862679",
    "players": 64,
    "published": 32,
    "published_win_rate": 0.636,
-   "expected_published_win_rate": 0.646,
-   "visible_share": 0.338
+   "expected_published_win_rate": 0.632
   },
   {
    "event": "standard-challenge-32-2026-12-2512863260",
    "players": 44,
    "published": 32,
    "published_win_rate": 0.566,
-   "expected_published_win_rate": 0.585,
-   "visible_share": 0.466
+   "expected_published_win_rate": 0.57
   },
   {
    "event": "standard-challenge-32-2026-12-2512863265",
    "players": 44,
    "published": 32,
    "published_win_rate": 0.565,
-   "expected_published_win_rate": 0.585,
-   "visible_share": 0.466
+   "expected_published_win_rate": 0.57
+  },
+  {
+   "event": "standard-last-chance-2026-11-3012859910",
+   "players": 41,
+   "published": 32,
+   "published_win_rate": 0.55,
+   "expected_published_win_rate": 0.557
+  },
+  {
+   "event": "standard-last-chance-2026-11-3012859913",
+   "players": 57,
+   "published": 32,
+   "published_win_rate": 0.607,
+   "expected_published_win_rate": 0.613
+  },
+  {
+   "event": "standard-last-chance-2026-12-0112859917",
+   "players": 43,
+   "published": 32,
+   "published_win_rate": 0.56,
+   "expected_published_win_rate": 0.566
+  },
+  {
+   "event": "standard-last-chance-2026-12-0212859922",
+   "players": 57,
+   "published": 32,
+   "published_win_rate": 0.611,
+   "expected_published_win_rate": 0.613
+  },
+  {
+   "event": "standard-showcase-challenge-2026-11-2112858912",
+   "players": 183,
+   "published": 32,
+   "published_win_rate": 0.737,
+   "expected_published_win_rate": 0.736
   },
   {
    "event": "standard-showcase-qualifier-2026-12-1212861722",
    "players": 31,
    "published": 31,
    "published_win_rate": 0.5,
-   "expected_published_win_rate": 0.5,
-   "visible_share": 0.883
+   "expected_published_win_rate": 0.5
   }
  ],
  "archetypes": {
-  "Azorius Momo": {
-   "lists": 107,
-   "wins": 376,
-   "losses": 272,
-   "raw": 0.5802,
-   "real": 0.5426,
-   "se": 0.0342
-  },
   "4c Control": {
-   "lists": 103,
-   "wins": 333,
-   "losses": 259,
-   "raw": 0.5625,
-   "real": 0.4829,
-   "se": 0.0361
+   "lists": 190,
+   "wins": 645,
+   "losses": 454,
+   "raw": 0.5869,
+   "real": 0.5257,
+   "se": 0.023
+  },
+  "Azorius Momo": {
+   "lists": 183,
+   "wins": 619,
+   "losses": 429,
+   "raw": 0.5906,
+   "real": 0.5243,
+   "se": 0.0223
   },
   "Jund Sacrifice": {
-   "lists": 101,
-   "wins": 330,
-   "losses": 247,
-   "raw": 0.5719,
-   "real": 0.5004,
-   "se": 0.037
+   "lists": 182,
+   "wins": 595,
+   "losses": 439,
+   "raw": 0.5754,
+   "real": 0.5068,
+   "se": 0.0233
   },
   "Dimir Uldaros Theorix (new)": {
-   "lists": 66,
-   "wins": 213,
-   "losses": 175,
-   "raw": 0.549,
-   "real": 0.4775,
-   "se": 0.0485
+   "lists": 129,
+   "wins": 413,
+   "losses": 328,
+   "raw": 0.5574,
+   "real": 0.4634,
+   "se": 0.0283
   },
   "Mono-Green Landfall": {
-   "lists": 66,
-   "wins": 230,
-   "losses": 159,
-   "raw": 0.5913,
-   "real": 0.5426,
-   "se": 0.0433
-  },
-  "Mono-Red Aggro": {
-   "lists": 48,
-   "wins": 135,
-   "losses": 124,
-   "raw": 0.5212,
-   "real": 0.3718,
-   "se": 0.058
-  },
-  "Izzet Spellementals": {
-   "lists": 46,
-   "wins": 171,
-   "losses": 110,
-   "raw": 0.6085,
-   "real": 0.5933,
-   "se": 0.0493
-  },
-  "Lifegain": {
-   "lists": 41,
-   "wins": 142,
-   "losses": 102,
-   "raw": 0.582,
-   "real": 0.5463,
-   "se": 0.053
-  },
-  "Dimir Midrange": {
-   "lists": 34,
-   "wins": 117,
-   "losses": 90,
-   "raw": 0.5652,
-   "real": 0.5228,
-   "se": 0.0623
+   "lists": 118,
+   "wins": 385,
+   "losses": 278,
+   "raw": 0.5807,
+   "real": 0.5436,
+   "se": 0.0272
   },
   "Selesnya Ouroboroid (new)": {
-   "lists": 30,
-   "wins": 90,
-   "losses": 83,
-   "raw": 0.5202,
-   "real": 0.4717,
-   "se": 0.0646
+   "lists": 89,
+   "wins": 271,
+   "losses": 236,
+   "raw": 0.5345,
+   "real": 0.4607,
+   "se": 0.0336
+  },
+  "Izzet Spellementals": {
+   "lists": 89,
+   "wins": 314,
+   "losses": 210,
+   "raw": 0.5992,
+   "real": 0.5299,
+   "se": 0.0318
+  },
+  "Dimir Midrange": {
+   "lists": 79,
+   "wins": 256,
+   "losses": 205,
+   "raw": 0.5553,
+   "real": 0.4613,
+   "se": 0.0358
   },
   "Azorius Countersculpt (new)": {
-   "lists": 28,
-   "wins": 98,
-   "losses": 71,
-   "raw": 0.5799,
-   "real": 0.466,
-   "se": 0.0815
+   "lists": 77,
+   "wins": 254,
+   "losses": 169,
+   "raw": 0.6005,
+   "real": 0.5042,
+   "se": 0.0359
   },
-  "Jund Aggro": {
-   "lists": 28,
-   "wins": 91,
-   "losses": 70,
-   "raw": 0.5652,
-   "real": 0.4749,
-   "se": 0.0752
+  "Lifegain": {
+   "lists": 72,
+   "wins": 230,
+   "losses": 177,
+   "raw": 0.5651,
+   "real": 0.5079,
+   "se": 0.0348
   },
-  "Reanimator": {
-   "lists": 19,
-   "wins": 59,
-   "losses": 51,
-   "raw": 0.5364,
-   "real": 0.4388,
-   "se": 0.0904
-  },
-  "Izzet Aggro": {
-   "lists": 18,
-   "wins": 78,
-   "losses": 43,
-   "raw": 0.6446,
-   "real": 0.5614,
-   "se": 0.1176
-  },
-  "Boros Dwarves": {
-   "lists": 14,
-   "wins": 52,
-   "losses": 33,
-   "raw": 0.6118,
-   "real": 0.4983,
-   "se": 0.0949
+  "Mono-Red Aggro": {
+   "lists": 62,
+   "wins": 176,
+   "losses": 158,
+   "raw": 0.5269,
+   "real": 0.4346,
+   "se": 0.0354
   },
   "Izzet Control": {
-   "lists": 13,
-   "wins": 41,
-   "losses": 32,
-   "raw": 0.5616,
-   "real": 0.4981,
-   "se": 0.1121
+   "lists": 41,
+   "wins": 107,
+   "losses": 115,
+   "raw": 0.482,
+   "real": 0.4346,
+   "se": 0.0455
+  },
+  "Jund Aggro": {
+   "lists": 35,
+   "wins": 112,
+   "losses": 82,
+   "raw": 0.5773,
+   "real": 0.5159,
+   "se": 0.0527
+  },
+  "Dimir Control": {
+   "lists": 32,
+   "wins": 103,
+   "losses": 80,
+   "raw": 0.5628,
+   "real": 0.468,
+   "se": 0.0518
+  },
+  "Izzet Unknown": {
+   "lists": 28,
+   "wins": 87,
+   "losses": 62,
+   "raw": 0.5839,
+   "real": 0.5118,
+   "se": 0.0531
+  },
+  "Reanimator": {
+   "lists": 28,
+   "wins": 94,
+   "losses": 73,
+   "raw": 0.5629,
+   "real": 0.4998,
+   "se": 0.0509
+  },
+  "Grixis Unknown": {
+   "lists": 26,
+   "wins": 69,
+   "losses": 68,
+   "raw": 0.5036,
+   "real": 0.4783,
+   "se": 0.0578
+  },
+  "Boros Momo": {
+   "lists": 24,
+   "wins": 62,
+   "losses": 57,
+   "raw": 0.521,
+   "real": 0.4126,
+   "se": 0.0581
+  },
+  "4c Unknown": {
+   "lists": 23,
+   "wins": 66,
+   "losses": 58,
+   "raw": 0.5323,
+   "real": 0.5068,
+   "se": 0.0611
+  },
+  "Izzet Aggro": {
+   "lists": 21,
+   "wins": 89,
+   "losses": 50,
+   "raw": 0.6403,
+   "real": 0.5965,
+   "se": 0.0638
+  },
+  "Boros Dwarves": {
+   "lists": 19,
+   "wins": 66,
+   "losses": 45,
+   "raw": 0.5946,
+   "real": 0.5141,
+   "se": 0.0596
   },
   "Selesnya Landfall": {
-   "lists": 13,
+   "lists": 19,
+   "wins": 64,
+   "losses": 50,
+   "raw": 0.5614,
+   "real": 0.4699,
+   "se": 0.0604
+  },
+  "Grixis Aggro": {
+   "lists": 16,
+   "wins": 52,
+   "losses": 42,
+   "raw": 0.5532,
+   "real": 0.4545,
+   "se": 0.0723
+  },
+  "Jeskai Momo": {
+   "lists": 16,
+   "wins": 43,
+   "losses": 46,
+   "raw": 0.4831,
+   "real": 0.3922,
+   "se": 0.064
+  },
+  "Rakdos Aggro": {
+   "lists": 15,
+   "wins": 46,
+   "losses": 36,
+   "raw": 0.561,
+   "real": 0.5216,
+   "se": 0.066
+  },
+  "Selesnya Unknown": {
+   "lists": 15,
+   "wins": 41,
+   "losses": 36,
+   "raw": 0.5325,
+   "real": 0.5083,
+   "se": 0.0775
+  },
+  "Izzet Looting": {
+   "lists": 14,
+   "wins": 35,
+   "losses": 39,
+   "raw": 0.473,
+   "real": 0.3807,
+   "se": 0.0698
+  },
+  "Jeskai Lessons": {
+   "lists": 14,
    "wins": 42,
    "losses": 36,
    "raw": 0.5385,
-   "real": 0.4782,
-   "se": 0.1055
+   "real": 0.4579,
+   "se": 0.0676
+  },
+  "Temur Omniscience": {
+   "lists": 13,
+   "wins": 51,
+   "losses": 26,
+   "raw": 0.6623,
+   "real": 0.6414,
+   "se": 0.0759
   },
   "Orzhov Aristocrats": {
    "lists": 12,
    "wins": 46,
    "losses": 27,
    "raw": 0.6301,
-   "real": 0.6246,
-   "se": 0.1089
-  },
-  "Grixis Unknown": {
-   "lists": 11,
-   "wins": 34,
-   "losses": 30,
-   "raw": 0.5312,
-   "real": 0.4803,
-   "se": 0.1066
-  },
-  "Jeskai Lessons": {
-   "lists": 11,
-   "wins": 34,
-   "losses": 28,
-   "raw": 0.5484,
-   "real": 0.4784,
-   "se": 0.1227
-  },
-  "Grixis Aggro": {
-   "lists": 10,
-   "wins": 36,
-   "losses": 26,
-   "raw": 0.5806,
-   "real": 0.4925,
-   "se": 0.1284
-  },
-  "Izzet Unknown": {
-   "lists": 10,
-   "wins": 33,
-   "losses": 25,
-   "raw": 0.569,
-   "real": 0.5325,
-   "se": 0.1055
+   "real": 0.5727,
+   "se": 0.0725
   },
   "Boros Aggro": {
+   "lists": 11,
+   "wins": 37,
+   "losses": 30,
+   "raw": 0.5522,
+   "real": 0.4995,
+   "se": 0.0751
+  },
+  "Rakdos Discard": {
    "lists": 10,
-   "wins": 35,
-   "losses": 27,
-   "raw": 0.5645,
-   "real": 0.5098,
-   "se": 0.1108
+   "wins": 32,
+   "losses": 25,
+   "raw": 0.5614,
+   "real": 0.4863,
+   "se": 0.0961
   },
-  "Jeskai Momo": {
+  "Mardu Discard": {
    "lists": 10,
-   "wins": 28,
-   "losses": 28,
-   "raw": 0.5,
-   "real": 0.4883,
-   "se": 0.1032
-  },
-  "4c Unknown": {
-   "lists": 8,
-   "wins": 22,
-   "losses": 23,
-   "raw": 0.4889,
-   "real": 0.3901,
-   "se": 0.1357
-  },
-  "Rakdos Aggro": {
-   "lists": 8,
-   "wins": 30,
-   "losses": 17,
-   "raw": 0.6383,
-   "real": 0.6549,
-   "se": 0.1234
-  },
-  "Dimir Control": {
-   "lists": 8,
-   "wins": 19,
+   "wins": 20,
    "losses": 20,
-   "raw": 0.4872,
-   "real": 0.4432,
-   "se": 0.1124
+   "raw": 0.5,
+   "real": 0.4188,
+   "se": 0.085
   },
-  "Temur Omniscience": {
-   "lists": 6,
-   "wins": 31,
-   "losses": 11,
-   "raw": 0.7381,
-   "real": 0.9342,
-   "se": 0.1491
+  "Grixis Control": {
+   "lists": 10,
+   "wins": 27,
+   "losses": 24,
+   "raw": 0.5294,
+   "real": 0.4268,
+   "se": 0.086
   },
-  "Boros Momo": {
-   "lists": 6,
-   "wins": 12,
-   "losses": 15,
-   "raw": 0.4444,
-   "real": 0.3398,
-   "se": 0.1733
-  },
-  "Izzet Looting": {
-   "lists": 5,
-   "wins": 18,
-   "losses": 14,
-   "raw": 0.5625,
-   "real": 0.4134,
-   "se": 0.2439
+  "Temur Battlecrier": {
+   "lists": 8,
+   "wins": 26,
+   "losses": 19,
+   "raw": 0.5778,
+   "real": 0.5396,
+   "se": 0.095
   },
   "Jeskai Artifacts": {
+   "lists": 8,
+   "wins": 28,
+   "losses": 18,
+   "raw": 0.6087,
+   "real": 0.5431,
+   "se": 0.0938
+  },
+  "Azorius Artifacts": {
+   "lists": 7,
+   "wins": 17,
+   "losses": 13,
+   "raw": 0.5667,
+   "real": 0.5452,
+   "se": 0.097
+  },
+  "Golgari Midrange": {
+   "lists": 7,
+   "wins": 17,
+   "losses": 14,
+   "raw": 0.5484,
+   "real": 0.4731,
+   "se": 0.1017
+  },
+  "Boros Dragons": {
+   "lists": 6,
+   "wins": 15,
+   "losses": 16,
+   "raw": 0.4839,
+   "real": 0.3714,
+   "se": 0.1028
+  },
+  "Boros Unknown": {
+   "lists": 6,
+   "wins": 14,
+   "losses": 17,
+   "raw": 0.4516,
+   "real": 0.4152,
+   "se": 0.1037
+  },
+  "Sultai Unknown": {
+   "lists": 4,
+   "wins": 6,
+   "losses": 10,
+   "raw": 0.375,
+   "real": 0.3752,
+   "se": 0.1246
+  },
+  "Temur Unknown": {
+   "lists": 4,
+   "wins": 7,
+   "losses": 10,
+   "raw": 0.4118,
+   "real": 0.3772,
+   "se": 0.1297
+  },
+  "Temur Landfall": {
+   "lists": 4,
+   "wins": 14,
+   "losses": 8,
+   "raw": 0.6364,
+   "real": 0.644,
+   "se": 0.1311
+  },
+  "Mardu Aggro": {
+   "lists": 4,
+   "wins": 10,
+   "losses": 10,
+   "raw": 0.5,
+   "real": 0.5346,
+   "se": 0.1302
+  },
+  "Jeskai Unknown": {
    "lists": 4,
    "wins": 9,
    "losses": 10,
    "raw": 0.4737,
-   "real": 0.3552,
-   "se": 0.193
+   "real": 0.2865,
+   "se": 0.1417
+  },
+  "Jeskai Manufacturing": {
+   "lists": 3,
+   "wins": 4,
+   "losses": 6,
+   "raw": 0.4,
+   "real": 0.4422,
+   "se": 0.1449
+  },
+  "Golgari Unknown": {
+   "lists": 3,
+   "wins": 9,
+   "losses": 9,
+   "raw": 0.5,
+   "real": 0.3458,
+   "se": 0.1571
+  },
+  "Gruul Unknown": {
+   "lists": 3,
+   "wins": 6,
+   "losses": 8,
+   "raw": 0.4286,
+   "real": 0.4026,
+   "se": 0.16
+  },
+  "Esper Unknown": {
+   "lists": 3,
+   "wins": 5,
+   "losses": 9,
+   "raw": 0.3571,
+   "real": 0.3226,
+   "se": 0.1531
+  },
+  "Bant AirbendingCombo": {
+   "lists": 3,
+   "wins": 9,
+   "losses": 7,
+   "raw": 0.5625,
+   "real": 0.5491,
+   "se": 0.1433
   },
   "Jeskai Control": {
    "lists": 3,
    "wins": 1,
    "losses": 7,
    "raw": 0.125,
-   "real": -0.0712,
-   "se": 0.2459
+   "real": 0.2544,
+   "se": 0.1384
   },
-  "Boros Unknown": {
-   "lists": 3,
+  "Abzan Unknown": {
+   "lists": 2,
+   "wins": 8,
+   "losses": 4,
+   "raw": 0.6667,
+   "real": 0.6701,
+   "se": 0.1911
+  },
+  "Orzhov Unknown": {
+   "lists": 2,
    "wins": 9,
-   "losses": 9,
-   "raw": 0.5,
-   "real": 0.3194,
-   "se": 0.2252
+   "losses": 5,
+   "raw": 0.6429,
+   "real": 0.7302,
+   "se": 0.187
   },
-  "Sultai Unknown": {
-   "lists": 3,
-   "wins": 5,
-   "losses": 8,
-   "raw": 0.3846,
-   "real": 0.2493,
-   "se": 0.1988
-  },
-  "Temur Battlecrier": {
-   "lists": 3,
-   "wins": 10,
-   "losses": 7,
-   "raw": 0.5882,
-   "real": 0.576,
-   "se": 0.2072
-  },
-  "Mardu Aggro": {
+  "Jund Unknown": {
    "lists": 2,
    "wins": 4,
-   "losses": 6,
-   "raw": 0.4,
-   "real": 0.2021,
-   "se": 0.2967
+   "losses": 3,
+   "raw": 0.5714,
+   "real": 0.5558,
+   "se": 0.1972
   },
-  "Bant AirbendingCombo": {
+  "Rakdos Unknown": {
    "lists": 2,
-   "wins": 6,
-   "losses": 6,
-   "raw": 0.5,
-   "real": 0.5114,
-   "se": 0.1982
+   "wins": 3,
+   "losses": 7,
+   "raw": 0.3,
+   "real": 0.2225,
+   "se": 0.1972
   },
-  "Grixis Control": {
+  "Dimir Oculus": {
    "lists": 2,
-   "wins": 7,
-   "losses": 6,
-   "raw": 0.5385,
-   "real": 0.4433,
-   "se": 0.3256
+   "wins": 4,
+   "losses": 8,
+   "raw": 0.3333,
+   "real": 0.2438,
+   "se": 0.1801
   },
-  "Azorius Artifacts": {
+  "Mono-Black Aggro": {
    "lists": 2,
    "wins": 4,
    "losses": 5,
    "raw": 0.4444,
-   "real": 0.4205,
-   "se": 0.1869
+   "real": 0.424,
+   "se": 0.185
   },
-  "Boros Dragons": {
+  "Sultai Control": {
    "lists": 2,
-   "wins": 8,
-   "losses": 5,
-   "raw": 0.6154,
-   "real": 0.5376,
-   "se": 0.2253
-  },
-  "Mardu Discard": {
-   "lists": 2,
-   "wins": 1,
+   "wins": 4,
    "losses": 4,
-   "raw": 0.2,
-   "real": 0.1359,
-   "se": 0.2519
+   "raw": 0.5,
+   "real": 0.2092,
+   "se": 0.1819
+  },
+  "Dimir Excruciator": {
+   "lists": 2,
+   "wins": 5,
+   "losses": 6,
+   "raw": 0.4545,
+   "real": 0.3511,
+   "se": 0.1814
+  },
+  "Temur Harmonizer": {
+   "lists": 2,
+   "wins": 3,
+   "losses": 6,
+   "raw": 0.3333,
+   "real": 0.301,
+   "se": 0.1684
+  },
+  "Esper SelfBounce": {
+   "lists": 2,
+   "wins": 6,
+   "losses": 5,
+   "raw": 0.5455,
+   "real": 0.4665,
+   "se": 0.1827
+  },
+  "Dimir Unknown": {
+   "lists": 2,
+   "wins": 0,
+   "losses": 4,
+   "raw": 0.0,
+   "real": 0.087,
+   "se": 0.187
   },
   "Selesnya Aggro": {
    "lists": 2,
    "wins": 8,
    "losses": 5,
    "raw": 0.6154,
-   "real": 0.6085,
-   "se": 0.1939
+   "real": 0.6503,
+   "se": 0.1778
   },
   "Jeskai Artifact Aggro": {
    "lists": 2,
    "wins": 3,
    "losses": 5,
    "raw": 0.375,
-   "real": 0.258,
-   "se": 0.2702
+   "real": 0.3896,
+   "se": 0.1761
   },
-  "Golgari Unknown": {
+  "Mono-White Caretaker": {
+   "lists": 1,
+   "wins": 4,
+   "losses": 2,
+   "raw": 0.6667,
+   "real": 0.5383,
+   "se": 0.2895
+  },
+  "Simic Unknown": {
+   "lists": 1,
+   "wins": 0,
+   "losses": 1,
+   "raw": 0.0,
+   "real": 0.3457,
+   "se": 0.2766
+  },
+  "Simic Landfall": {
    "lists": 1,
    "wins": 2,
    "losses": 3,
    "raw": 0.4,
-   "real": 0.091,
-   "se": 0.5266
+   "real": 0.3662,
+   "se": 0.265
   },
-  "Rakdos Discard": {
+  "Simic Control": {
+   "lists": 1,
+   "wins": 0,
+   "losses": 1,
+   "raw": 0.0,
+   "real": 0.3312,
+   "se": 0.254
+  },
+  "Jund Delirium": {
    "lists": 1,
    "wins": 3,
    "losses": 3,
    "raw": 0.5,
-   "real": 0.3265,
-   "se": 0.4807
+   "real": 0.3169,
+   "se": 0.2606
+  },
+  "Abzan Yuna": {
+   "lists": 1,
+   "wins": 3,
+   "losses": 3,
+   "raw": 0.5,
+   "real": 0.0225,
+   "se": 0.2895
+  },
+  "4c Elementals": {
+   "lists": 1,
+   "wins": 4,
+   "losses": 2,
+   "raw": 0.6667,
+   "real": 0.5923,
+   "se": 0.2367
+  },
+  "4c Aggro": {
+   "lists": 1,
+   "wins": 1,
+   "losses": 4,
+   "raw": 0.2,
+   "real": 0.0916,
+   "se": 0.2423
+  },
+  "Mono-Blue Unknown": {
+   "lists": 1,
+   "wins": 1,
+   "losses": 3,
+   "raw": 0.25,
+   "real": 0.1031,
+   "se": 0.2414
+  },
+  "Esper Control": {
+   "lists": 1,
+   "wins": 4,
+   "losses": 2,
+   "raw": 0.6667,
+   "real": 0.7161,
+   "se": 0.254
+  },
+  "Esper Oculus": {
+   "lists": 1,
+   "wins": 2,
+   "losses": 3,
+   "raw": 0.4,
+   "real": 0.375,
+   "se": 0.2535
+  },
+  "Rakdos Lizards": {
+   "lists": 1,
+   "wins": 1,
+   "losses": 3,
+   "raw": 0.25,
+   "real": 0.0869,
+   "se": 0.2527
   },
   "5c Elementals": {
    "lists": 1,
    "wins": 1,
    "losses": 2,
    "raw": 0.3333,
-   "real": 0.3131,
-   "se": 0.3236
+   "real": 0.3829,
+   "se": 0.2383
   },
   "Mono-Red Unknown": {
    "lists": 1,
    "wins": 2,
    "losses": 1,
    "raw": 0.6667,
-   "real": 0.6441,
-   "se": 0.3178
+   "real": 0.5832,
+   "se": 0.2394
   },
   "Azorius Omniscience": {
    "lists": 1,
    "wins": 1,
    "losses": 3,
    "raw": 0.25,
-   "real": 0.0565,
-   "se": 0.4069
-  },
-  "Abzan Unknown": {
-   "lists": 1,
-   "wins": 3,
-   "losses": 3,
-   "raw": 0.5,
-   "real": 0.2198,
-   "se": 0.5719
+   "real": 0.2715,
+   "se": 0.2384
   },
   "5c Legends": {
    "lists": 1,
    "wins": 2,
    "losses": 3,
    "raw": 0.4,
-   "real": 0.3868,
-   "se": 0.2532
+   "real": 0.3839,
+   "se": 0.2343
   },
   "Temur Elementals": {
    "lists": 1,
    "wins": 0,
    "losses": 3,
    "raw": 0.0,
-   "real": -0.0661,
-   "se": 0.3269
-  },
-  "Selesnya Unknown": {
-   "lists": 1,
-   "wins": 4,
-   "losses": 3,
-   "raw": 0.5714,
-   "real": 0.2644,
-   "se": 0.7243
-  },
-  "Temur Landfall": {
-   "lists": 1,
-   "wins": 3,
-   "losses": 3,
-   "raw": 0.5,
-   "real": 0.4764,
-   "se": 0.2824
-  },
-  "Temur Harmonizer": {
-   "lists": 1,
-   "wins": 1,
-   "losses": 3,
-   "raw": 0.25,
-   "real": 0.1149,
-   "se": 0.3636
+   "real": 0.1394,
+   "se": 0.2343
   },
   "Dimir Looting": {
    "lists": 1,
    "wins": 1,
    "losses": 4,
    "raw": 0.2,
-   "real": 0.1568,
-   "se": 0.2558
-  },
-  "Orzhov Unknown": {
-   "lists": 1,
-   "wins": 5,
-   "losses": 3,
-   "raw": 0.625,
-   "real": 0.6335,
-   "se": 0.349
-  },
-  "Dimir Unknown": {
-   "lists": 1,
-   "wins": 0,
-   "losses": 2,
-   "raw": 0.0,
-   "real": -0.6005,
-   "se": 0.698
+   "real": 0.1714,
+   "se": 0.2405
   },
   "Azorius Tempo": {
    "lists": 1,
    "wins": 3,
    "losses": 3,
    "raw": 0.5,
-   "real": 0.3609,
-   "se": 0.4383
-  },
-  "Sultai Control": {
-   "lists": 1,
-   "wins": 0,
-   "losses": 2,
-   "raw": 0.0,
-   "real": -0.2699,
-   "se": 0.5142
+   "real": 0.4918,
+   "se": 0.2503
   }
  }
 }
