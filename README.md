@@ -26,6 +26,8 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
   Obsessive Pursuit); applied after those. See `AGGRO_MISPLAYS.md`.
 - `patches/forge-speed.patch` : no change to how games play. Lets several games share a process without seeing each other's ids and
   cached results (`GameScope`), and speeds up the busiest lookups (replacement effects, static abilities, card types).
+- `patches/forge-removal-and-mulligan-ai.patch` : opening hands of tempo decks, and removal against creatures that grow with every
+  land; applied last. See `LANDFALL_EXCESS.md`.
 - `runner/src/mtgsim/StateTracer.java`, `tools/misplays.py` : with `MTGSIM_STATE=1` traced logs also hold both players' hands and boards,
   and `misplays.py` counts blocks, races, discards and unspent mana that were plainly worse than another play.
 - `MTGSIM_AI_A`, `MTGSIM_AI_B` : pick each side's AI for `simulate.py`: `off` (heuristics), `mc`, `max` (Monte Carlo at full strength),
@@ -49,7 +51,7 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 order in `patches/series`; add new patches there. By hand:
 
     git clone --depth 1 https://github.com/Card-Forge/forge.git && cd forge
-    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch ../mtgsim/patches/forge-ai-control-cards.patch ../mtgsim/patches/forge-sideboard-cards-ai.patch ../mtgsim/patches/forge-ai-wasted-cards.patch ../mtgsim/patches/forge-speed.patch ../mtgsim/patches/forge-ai-held-main-deck-cards.patch
+    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch ../mtgsim/patches/forge-ai-control-cards.patch ../mtgsim/patches/forge-sideboard-cards-ai.patch ../mtgsim/patches/forge-ai-wasted-cards.patch ../mtgsim/patches/forge-speed.patch ../mtgsim/patches/forge-ai-held-main-deck-cards.patch ../mtgsim/patches/forge-removal-and-mulligan-ai.patch
     mvn -B -q -T 4 -pl forge-gui-desktop -am -DskipTests -Dcheckstyle.skip package     # ~3 min first time
     cp forge-gui-desktop/target/forge-gui-desktop-*-jar-with-dependencies.jar ../mtgsim/forge.jar
     cd ../mtgsim && mkdir -p run && ln -sfn ../forge/forge-gui/res run/res

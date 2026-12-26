@@ -43,12 +43,14 @@ Earlier versions, stopped before 20 games per pair and compared with Forge's ful
   32 of 120 in this test: 33% together, against 26% for the ordinary AI in the larger earlier sample.
 - **A likely reason, not tested:** the playouts let Forge's rules play both decks, so the search judges a Jund or Izzet plan by how
   badly the rules carry it out. A player that learned from games, or rules written for these decks, would not share that limit.
-- These games ran on the engine before PRs 18 to 20 (wasted plays, speed, held cards). The searches are limited by time, so games
+- These games ran on the engine before PRs 18 to 21 (wasted plays, speed, held cards, opening hands). The searches are limited by time, so games
   can't be repeated exactly.
 - Cost: about 30 seconds a game with the prototype on one side and 47 on both, against 2 with the ordinary AI.
 
 ## Recommendation
-Don't build a full version of this player. Look for deck-specific faults instead: wrong mulligans, cards never used as intended.
+Don't build a full version of this player. Fixing single faults hasn't measurably closed the gap either (`AGGRO_MISPLAYS.md`,
+`LANDFALL_EXCESS.md`). The cheapest test of the remaining idea is one deck: write rules for how Jund Sacrifice wants to win, and
+see whether its win rate against the ordinary AI moves. If it doesn't, AI quality is probably not worth more work.
 
 Raw games: `results/stronger_ai/games.jsonl`. Tables:
 
