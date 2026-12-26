@@ -1,0 +1,326 @@
+diff --git a/forge-ai/src/main/java/forge/ai/AiController.java b/forge-ai/src/main/java/forge/ai/AiController.java
+index edc2e01963..51e7afea78 100644
+--- a/forge-ai/src/main/java/forge/ai/AiController.java
++++ b/forge-ai/src/main/java/forge/ai/AiController.java
+@@ -2745,6 +2745,11 @@ public class AiController {
+             // apply to every AI profile, not only FlatMC. A spell that is only castable then ("cast only during your upkeep") or
+             // is marked MustCastInUpkeep stays (FlatMonteCarloPicker.mustBeCastNow).
+             saList.removeIf(sa -> FlatMonteCarloPicker.shouldDeferEarlySpell(player, sa));
++            if (game.getPhaseHandler().isPlayerTurn(player)) {
++                // mana spent on an ability before the draw is mana the main phase no longer has (Lander Token)
++                saList.removeIf(sa -> sa.isActivatedAbility() && !sa.isManaAbility() && sa.getPayCosts().hasManaCost()
++                        && !sa.hasParam("ActivationPhases") && !sa.hasParam("PlayerTurn") && !FlatMonteCarloPicker.mustBeCastNow(player, sa));
++            }
+         }
+ 
+         List<SpellAbility> planarRolls = Lists.newArrayList();
+diff --git a/forge-ai/src/main/java/forge/ai/ComputerUtilCombat.java b/forge-ai/src/main/java/forge/ai/ComputerUtilCombat.java
+index 0262004ca1..75386bc6bf 100644
+--- a/forge-ai/src/main/java/forge/ai/ComputerUtilCombat.java
++++ b/forge-ai/src/main/java/forge/ai/ComputerUtilCombat.java
+@@ -460,6 +460,25 @@ public class ComputerUtilCombat {
+     public static boolean lifeInDanger(final Player ai, final Combat combat) {
+         return lifeInDanger(ai, combat, 0);
+     }
++    /** Life the AI loses in its next upkeep to its own permanents (Obsessive Pursuit): damage it can no longer afford. */
++    static int ownUpkeepLifeLoss(final Player ai) {
++        int loss = 0;
++        for (final Card c : ai.getCardsIn(ZoneType.Battlefield)) {
++            for (final Trigger t : c.getTriggers()) {
++                if (t.getMode() != TriggerType.Phase || !"Upkeep".equals(t.getParam("Phase")) || !"You".equals(t.getParam("ValidPlayer"))
++                        || t.hasParam("OptionalDecider")) {
++                    continue;
++                }
++                final SpellAbility effect = t.ensureAbility();
++                if (effect != null && effect.getApi() == ApiType.LoseLife && !effect.usesTargeting()
++                        && "You".equals(effect.getParamOrDefault("Defined", "You"))) {
++                    loss += AbilityUtils.calculateAmount(c, effect.getParam("LifeAmount"), effect);
++                }
++            }
++        }
++        return loss;
++    }
++
+     public static boolean lifeInDanger(final Player ai, final Combat combat, final int payment) {
+         // life in danger only cares about the player's life. Not Planeswalkers' life
+         if (ai.cantLose() || combat == null || ai.sharesTeamWith(combat.getAttackingPlayer())) {
+@@ -521,7 +540,7 @@ public class ComputerUtilCombat {
+             maxTreshold--;
+         }
+ 
+-        return !ai.cantLoseForZeroOrLessLife() && lifeThatWouldRemain(ai, combat) - payment < Math.min(threshold, ai.getLife());
++        return !ai.cantLoseForZeroOrLessLife() && lifeThatWouldRemain(ai, combat) - payment - ownUpkeepLifeLoss(ai) < Math.min(threshold, ai.getLife());
+     }
+ 
+     /**
+@@ -564,7 +583,7 @@ public class ComputerUtilCombat {
+             return true;
+         }
+ 
+-        return !ai.cantLoseForZeroOrLessLife() && lifeThatWouldRemain(ai, combat) - payment < 1;
++        return !ai.cantLoseForZeroOrLessLife() && lifeThatWouldRemain(ai, combat) - payment - ownUpkeepLifeLoss(ai) < 1;
+     }
+ 
+     // This calculates the amount of damage a blockgang can deal to the attacker
+diff --git a/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java b/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
+index bf7e1d498e..629dfeb630 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
+@@ -299,6 +299,10 @@ public class ChangeZoneAi extends SpellAbilityAi {
+         }
+         final String destination = sa.getParam("Destination");
+ 
++        if (isManaForLand(sa, origin, destination) && !isSpareManaForLand(ai, sa)) {
++            return new AiAbilityDecision(0, AiPlayDecision.AnotherTime);
++        }
++
+         final AiPlayDecision fetchTiming = landfallFetchTiming(ai, sa, origin, destination);
+         if (fetchTiming != null) {
+             return new AiAbilityDecision(0, fetchTiming);
+@@ -516,6 +520,34 @@ public class ChangeZoneAi extends SpellAbilityAi {
+         return ph.is(PhaseType.END_OF_TURN) ? null : AiPlayDecision.AnotherTime;
+     }
+ 
++    /** An artifact or creature that pays mana to put a land from the library onto the battlefield (Lander Token). */
++    private static boolean isManaForLand(final SpellAbility sa, final List<ZoneType> origin, final String destination) {
++        return sa.isActivatedAbility() && !sa.getHostCard().isLand() && sa.getPayCosts().hasManaCost()
++                && origin != null && origin.contains(ZoneType.Library) && "Battlefield".equals(destination)
++                && sa.getParamOrDefault("ChangeType", "").startsWith("Land");
++    }
++
++    /** Ramp comes after the spells: in main phase 2 or the opponent's end step, when no card in hand could use the mana. */
++    private static boolean isSpareManaForLand(final Player ai, final SpellAbility sa) {
++        final PhaseHandler ph = ai.getGame().getPhaseHandler();
++        if (ph.is(PhaseType.END_OF_TURN) && !ph.isPlayerTurn(ai)) {
++            return true;
++        }
++        if (!ph.is(PhaseType.MAIN2, ai)) {
++            return false;
++        }
++        for (final Card c : ai.getCardsIn(ZoneType.Hand)) {
++            if (!c.isLand() && c.isPermanent()) {
++                final SpellAbility spell = c.getSpellPermanent();
++                spell.setActivatingPlayer(ai);
++                if (ComputerUtilCost.canPayCost(spell, ai, false)) {
++                    return false;
++                }
++            }
++        }
++        return true;
++    }
++
+     /**
+      * Whether the fetched land would be untapped: Fabled Passage with four or more lands, Elven Passage beholding an Elf.
+      * A fetch that only gives a tapped land on the AI's own turn has no mana to offer that turn.
+diff --git a/forge-ai/src/main/java/forge/ai/ability/CharmAi.java b/forge-ai/src/main/java/forge/ai/ability/CharmAi.java
+index 9f8fff9ce9..02b0a3bc1a 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/CharmAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/CharmAi.java
+@@ -256,6 +256,9 @@ public class CharmAi extends SpellAbilityAi {
+                 }
+             }
+         }
++        if (!isTrigger && isSetupWithoutPayoff(ai, sa, chosen)) {
++            chosen.clear();
++        }
+         if (chosen.size() < min) {
+             // not enough choices
+             chosen.clear();
+@@ -264,6 +267,26 @@ public class CharmAi extends SpellAbilityAi {
+         return chosen;
+     }
+ 
++    /**
++     * Lively Dirge: a mode that only puts a card into the graveyard for another mode of the same spell to return. Cast
++     * for that mode alone the spell is spent for nothing, unless the card has a use in the graveyard by itself.
++     */
++    private static boolean isSetupWithoutPayoff(final Player ai, final SpellAbility sa, final List<AbilitySub> chosen) {
++        if (chosen.size() != 1 || !movesCards(chosen.get(0), "Library", "Graveyard")) {
++            return false;
++        }
++        boolean returnsFromGraveyard = false;
++        for (final AbilitySub mode : CharmEffect.makePossibleOptions(sa)) {
++            returnsFromGraveyard |= movesCards(mode, "Graveyard", "Battlefield") || movesCards(mode, "Graveyard", "Hand");
++        }
++        return returnsFromGraveyard && ai.getCardsIn(ZoneType.Library).stream().noneMatch(c ->
++                c.hasKeyword(Keyword.FLASHBACK) || c.hasKeyword(Keyword.ESCAPE) || c.hasKeyword(Keyword.UNEARTH));
++    }
++
++    private static boolean movesCards(final SpellAbility mode, final String origin, final String destination) {
++        return mode.getApi() == ApiType.ChangeZone && origin.equals(mode.getParam("Origin")) && destination.equals(mode.getParam("Destination"));
++    }
++
+     private List<AbilitySub> chooseTriskaidekaphobia(List<AbilitySub> choices, final Player ai) {
+         List<AbilitySub> chosenList = Lists.newArrayList();
+         if (choices == null || choices.isEmpty()) { return chosenList; }
+diff --git a/forge-ai/src/main/java/forge/ai/ability/DiscardAi.java b/forge-ai/src/main/java/forge/ai/ability/DiscardAi.java
+index 2dd9329487..feafe0a0fe 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/DiscardAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/DiscardAi.java
+@@ -56,6 +56,9 @@ public class DiscardAi extends SpellAbilityAi {
+ 
+             if (players.size() == 1) {
+                 if (players.get(0) == ai) {
++                    if ("Hand".equals(sa.getParam("Mode")) && !MayDecisions.discardOwnHandToDraw(ai, sa)) {
++                        return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
++                    }
+                     // the ai should only be using something like this if he has
+                     // few cards in hand,
+                     // cards like this better have a good drawback to be in the AIs deck
+diff --git a/forge-ai/src/main/java/forge/ai/ability/MayDecisions.java b/forge-ai/src/main/java/forge/ai/ability/MayDecisions.java
+index 27def04c14..3c86c52115 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/MayDecisions.java
++++ b/forge-ai/src/main/java/forge/ai/ability/MayDecisions.java
+@@ -131,6 +131,34 @@ public final class MayDecisions {
+         }
+     }
+ 
++    /**
++     * "Discard your hand, then draw N" cast by choice: only when fewer cards the AI could still use are lost than drawn.
++     * The card itself has left the hand by then, so it does not count.
++     */
++    public static boolean discardOwnHandToDraw(final Player ai, final SpellAbility sa) {
++        int draw = 0;
++        for (SpellAbility sub = sa.getSubAbility(); sub != null; sub = sub.getSubAbility()) {
++            if (sub.getApi() == ApiType.Draw) {
++                draw += AbilityUtils.calculateAmount(sa.getHostCard(), sub.getParamOrDefault("NumCards", "1"), sub);
++            }
++        }
++        final int lands = CardLists.count(ai.getCardsIn(ZoneType.Battlefield), CardPredicates.LANDS);
++        int useful = 0;
++        int landsKept = 0;
++        for (final Card c : ai.getCardsIn(ZoneType.Hand)) {
++            if (c.equals(sa.getHostCard())) {
++                continue;
++            }
++            if (!c.isLand()) {
++                useful++;
++            } else if (lands + landsKept < 5) {
++                landsKept++;
++                useful++;
++            }
++        }
++        return useful < draw;
++    }
++
+     // ------------------------------------------------------------------------------------------ any number
+ 
+     /**
+diff --git a/forge-gui-desktop/src/test/java/forge/ai/WastedCardsAiTest.java b/forge-gui-desktop/src/test/java/forge/ai/WastedCardsAiTest.java
+new file mode 100644
+index 0000000000..f1c24411c4
+--- /dev/null
++++ b/forge-gui-desktop/src/test/java/forge/ai/WastedCardsAiTest.java
+@@ -0,0 +1,112 @@
++package forge.ai;
++
++import java.util.List;
++
++import org.testng.AssertJUnit;
++import org.testng.annotations.Test;
++
++import forge.game.Game;
++import forge.game.card.Card;
++import forge.game.combat.Combat;
++import forge.game.phase.PhaseType;
++import forge.game.player.Player;
++import forge.game.spellability.SpellAbility;
++import forge.game.zone.ZoneType;
++
++/** Plays that threw away cards, mana or life in Jund Sacrifice's and Izzet Spellementals' games against aggro decks. */
++public class WastedCardsAiTest extends AITest {
++
++    private Game game;
++    private Player ai;
++    private Player opp;
++
++    private void newGame() {
++        game = initAndCreateGame();
++        ai = game.getPlayers().get(1);
++        ai.setTeam(0);
++        opp = game.getPlayers().get(0);
++        opp.setTeam(1);
++        fillLibrary(ai, 10);
++        fillLibrary(opp, 10);
++    }
++
++    private void startAt(PhaseType phase, Player turn) {
++        game.getPhaseHandler().devModeSet(phase, turn);
++        game.getAction().checkStateEffects(true);
++    }
++
++    /** The name of the card the AI plays with priority now, or null. */
++    private String aiPlays() {
++        final List<SpellAbility> chosen = ((PlayerControllerAi) ai.getController()).getAi().chooseSpellAbilityToPlay();
++        return chosen == null || chosen.isEmpty() ? null : chosen.get(0).getHostCard().getName();
++    }
++
++    @Test
++    public void livelyDirgeIsNotCastOnlyToFillTheGraveyard() {
++        newGame();
++        addCards("Swamp", 3, ai);
++        addCardToZone("Lively Dirge", ai, ZoneType.Hand);
++        addCardToZone("Umbral Collar Zealot", ai, ZoneType.Library);
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertNull(aiPlays());
++    }
++
++    @Test
++    public void livelyDirgeFetchesAndReturnsWithFiveLands() {
++        newGame();
++        addCards("Swamp", 5, ai);
++        addCardToZone("Lively Dirge", ai, ZoneType.Hand);
++        addCardToZone("Umbral Collar Zealot", ai, ZoneType.Library);
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertEquals("Lively Dirge", aiPlays());
++    }
++
++    @Test
++    public void stokeGeniusKeepsAFullHand() {
++        newGame();
++        addCards("Mountain", 2, ai);
++        addCardToZone("Hearth Elemental", ai, ZoneType.Hand);
++        addCardToZone("Sunderflock", ai, ZoneType.Hand);
++        addCardToZone("Eddymurk Crab", ai, ZoneType.Hand);
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertNull(aiPlays());
++    }
++
++    @Test
++    public void stokeGeniusRefillsAnEmptyHand() {
++        newGame();
++        addCards("Mountain", 2, ai);
++        addCardToZone("Hearth Elemental", ai, ZoneType.Hand);
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertEquals("Hearth Elemental", aiPlays());
++    }
++
++    @Test
++    public void landerTokenWaitsForSpareMana() {
++        newGame();
++        addCards("Swamp", 3, ai);
++        addToken("c_a_lander_sac_search", ai);
++        final Card zealot = addCardToZone("Umbral Collar Zealot", ai, ZoneType.Hand);
++        addCardToZone("Swamp", ai, ZoneType.Library);
++        startAt(PhaseType.UPKEEP, ai);
++        AssertJUnit.assertNull(aiPlays());
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertEquals("Umbral Collar Zealot", aiPlays());
++        game.getAction().moveToGraveyard(zealot, null);
++        AssertJUnit.assertEquals("Lander Token", aiPlays());
++    }
++
++    @Test
++    public void ownUpkeepLifeLossCountsAsDanger() {
++        newGame();
++        ai.setLife(3, null);
++        final Card attacker = addCard("Grizzly Bears", opp);
++        attacker.setSickness(false);
++        startAt(PhaseType.COMBAT_DECLARE_ATTACKERS, opp);
++        final Combat combat = new Combat(opp);
++        combat.addAttacker(attacker, ai);
++        AssertJUnit.assertFalse(ComputerUtilCombat.lifeInSeriousDanger(ai, combat));
++        addCard("Obsessive Pursuit", ai);
++        AssertJUnit.assertTrue(ComputerUtilCombat.lifeInSeriousDanger(ai, combat));
++    }
++}
