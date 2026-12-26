@@ -194,6 +194,17 @@ def fetch_cache(fmt, since, until, leagues, cache_dir):
     return decks
 
 
+def drop_repeats(decks):
+    """The mirror has some MTGO events twice, under two dates (seen in Nov 2026). The event number at the end of the
+    address is the same; the later date is the one that fits the neighbouring events, so keep that copy."""
+    number = lambda d: slug_of(d["url"])[-8:] if d["source"] == "mtgo.com" else None
+    last = {}
+    for d in decks:
+        if number(d):
+            last[number(d)] = max(last.get(number(d), ""), d["date"])
+    return [d for d in decks if not number(d) or d["date"] == last[number(d)]]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--format", default="standard")
@@ -215,6 +226,7 @@ def main():
         have = {slug_of(d["url"]) for d in decks}
         fresh, failed = fetch_mtgo(fmt, a.since, a.until, a.leagues, a.page_dir, skip=have)
         decks += fresh
+    decks = drop_repeats(decks)
     decks = [d for d in decks if sum(d["main"].values()) >= 60]  # drop broken/partial lists
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:

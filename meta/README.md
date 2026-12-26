@@ -13,6 +13,10 @@ archetype, to simulate candidate decks against.
     # 4. score the round robin against the decks' real match records (see calibration/README.md)
     python3 calibration/score.py runs/gauntlet_rr --label "what changed"
 
+**Every week** `python3 meta/refresh.py` does steps 1 to 3 against the last commit and reports what changed in
+[standard/weekly/REPORT.md](standard/weekly/REPORT.md): decks that join or leave, share moves, and cards the AI can't play.
+[WEEKLY.md](WEEKLY.md) says how to handle the result.
+
 Everything is standard-library Python 3.9+ plus git. `run/res` is the Forge resource folder (see top-level README).
 
 ## Sources
@@ -24,6 +28,10 @@ Everything is standard-library Python 3.9+ plus git. `run/res` is the Forge reso
 
 Not used: MTGGoldfish and mtgdecks.net (robots.txt disallows automated fetching).
 MTGO 5-0 league lists are skipped by default (`--leagues` to include): MTGO publishes only a small curated sample of them.
+
+Some events are in the mirror twice under two dates; repeats are dropped by event number.
+MTGO sells the Spider-Man cards under other names (Kavaero, Mind-Bitten is Superior Spider-Man). `carddb.py` reads those names from
+the Forge scripts, and `.dck` files are written with Forge's names.
 
 ## Archetypes
 1. **Rules** from [Jiliac/MTGOFormatData](https://github.com/Jiliac/MTGOFormatData) `Formats/<Format>/Archetypes`, the
@@ -42,26 +50,34 @@ The representative list of each archetype is its **medoid**: the real 75 with th
 other lists of the archetype (ties: better finish), preferring lists whose main deck exists in Forge. Real lists, not
 averaged ones, so card counts stay legal and coherent.
 
+### Which decks are in the gauntlet
+`--top N` takes the N most played. The weekly refresh uses `--enter-share 0.03 --leave-share 0.02 --keep-lists 0.95` instead: a deck
+joins at 3%, stays until it falls below 2%, and keeps its list until that list is less than 95% as close to the current lists as
+their medoid is. Files keep their numbers too, so the number is not the rank; `gauntlet.json` is in rank order. That keeps results comparable between weeks and sideboard plans valid. A common card that is suddenly in no list for a
+week is reported as possibly banned, and lists with it are not used.
+
 ## Caveats
 - Share = share of *published* lists. Challenges publish only the top 16/32, so this measures what does well, not
   what is played. Match records come from those players' standings and are biased upward for every archetype.
   `calibration/real_records.py` corrects for this.
 - Archetype rules are community-maintained and lag new sets; check the "Clusters the rule set does not name" section.
-- Forge may not have scripts for the newest cards (see "Cards not found in Forge" in META.md). Lists with them
+- Forge may not have scripts for the newest cards (META.md then has a "Cards not found in Forge" section). Lists with them
   cannot be simulated as registered; the medoid step avoids them where it can.
 
-## Current run: Standard, 2026-12-05 to 2026-12-25 (`meta/standard/`)
+## Second run: Standard, 2026-12-05 to 2026-12-25
+
+For the current numbers see [META.md](standard/META.md) and the [weekly report](standard/weekly/REPORT.md).
 
 Data: 1,877 lists from 64 events since Nov 19 (mirror up to Dec 20, mtgo.com directly for Dec 21 to 25). Shares count only
 the 874 lists from Dec 5 on, so they show the current field. mtgo.com has the bracket but no decklists for the
 Dec 21 Challenge 32, so that event is missing. The direct parser and the mirror gave identical decks, ranks and records
 on the two events checked in both (58 lists).
 
-- [META.md](standard/META.md): 4c Control 11.2%, Azorius Momo 10.9%, Jund Sacrifice 10.5%, Mono-Green Landfall 7.1%,
+- Shares: 4c Control 11.2%, Azorius Momo 10.9%, Jund Sacrifice 10.5%, Mono-Green Landfall 7.1%,
   Dimir Uldaros Theorix 6.9%, Mono-Red Aggro 5.4%, Izzet Spellementals 4.8%, Lifegain 4.2%, Dimir Midrange 3.8%,
   Selesnya Ouroboroid 3.2%, Azorius Countersculpt 3.0%.
 - The gauntlet has 11 decks: Mono-Red Aggro, Izzet Spellementals and Lifegain joined the first run's eight.
-- The Azorius Momo list has one sideboard card Forge lacks (Detect Intrusion); it only matters for Bo3.
+- Detect Intrusion in the Azorius Momo sideboard was reported as missing from Forge. It is there as Spider-Sense (see Sources).
 - [AUDIT_2026-12-26.md](standard/AUDIT_2026-12-26.md): 216 games (8 per pair) of the three new decks against each other and the
   rest, default AI, before the control-card fixes. All 11 decks load and every game finished. In the new decks the only
   never-cast card is Salt Vampire (2 in Lifegain). Mono-Red won 53/80, Lifegain 47/80, Izzet Spellementals 28/80; Izzet has the best
@@ -83,7 +99,7 @@ changed nothing in Standard. The mirror stops at Dec 13; re-run with `--source m
   Dimir Midrange 5.0%. Together 57% of published lists.
 - Three of the top 8 (and Izzet "Ral, Crackling Wit" at 3.5%) are not in the community rule set yet: about 22% of
   lists would otherwise be "Unknown" or a generic fallback.
-- 15 cards in the data have no Forge script on the tested commit (listed in META.md); only one gauntlet list touches one, in its sideboard.
+- 15 cards in the data were reported as missing from Forge. All were MTGO names of Spider-Man cards that Forge has.
 - [gauntlet/](standard/gauntlet/): the 8 medoid `.dck` files with `gauntlet.json` (meta weights, source list links).
 - [MATRIX.md](standard/MATRIX.md): 24-game round robin (default AI, PR 1's fixes). The aggro decks (Momo 67%, Landfall 67%,
   Ouroboroid 63% meta-weighted) beat every control deck (34 to 43%). Part of that is the AI, see below.

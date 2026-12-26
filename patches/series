@@ -1,0 +1,7 @@
+# Forge patches in the order they apply, on the commit in patches/FORGE_COMMIT. tools/setup_engine.sh reads this file.
+../forge-forced-starting-player.patch
+forge-ai-meta-cards.patch
+forge-cardscripts.patch
+forge-landfall-ai.patch
+forge-ai-control-cards.patch
+forge-sideboard-cards-ai.patch

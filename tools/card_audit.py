@@ -78,6 +78,7 @@ def main():
     ap.add_argument("--forge-res", required=True)
     ap.add_argument("--min-seen", type=int, default=10)
     ap.add_argument("--out")
+    ap.add_argument("--json", help="also write the flagged cards here, one object per deck and card")
     a = ap.parse_args()
     db = carddb.load(a.forge_res)
     meta = {g["file"]: g for g in json.load(open(os.path.join(a.gauntlet, "gauntlet.json")))["gauntlet"]}
@@ -151,6 +152,10 @@ def main():
                 summary.append(f"- **{c}** ({k}x): `{line}`")
     out = out[:5] + summary + [""] + out[5:]
     text = "\n".join(out) + "\n"
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as f:
+            json.dump([dict(deck=d, card=c, flags=fl, seen=s, cast=ca, activated=ac)
+                       for d, c, fl, s, ca, ac in flagged_all], f, indent=1, ensure_ascii=False)
     if a.out:
         open(a.out, "w").write(text)
     print(text)

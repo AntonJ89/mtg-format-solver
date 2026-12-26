@@ -57,6 +57,9 @@ def load(res_dir):
             FACES[alt.group(1).strip()] = name
             for spell in (f"{name} // {alt.group(1).strip()}", f"{name}/{alt.group(1).strip()}"):
                 db.setdefault(spell, db[name])
+        # Cards MTGO sells under another name (the Spider-Man set is "Through the Omenpaths" there)
+        for other in re.findall(r"^Variant:\w+:FlavorName:(.+)$", text, re.M):
+            db.setdefault(other.strip(), db[name])
     return db
 
 
