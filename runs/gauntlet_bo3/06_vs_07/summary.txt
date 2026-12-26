@@ -1,0 +1,12 @@
+Mono-Red Aggro  vs  Izzet Spellementals, best of 3
+A Mono-Red Aggro: +2 Hexing Squelcher, 2 Ghost Vacuum, 2 The Legend of Roku  -4 Burst Lightning, 2 Manifold Mouse
+B Izzet Spellementals: +2 Avengers Disassembled, 1 Flashfreeze, 1 Spell Snare, 1 Get Out  -1 Anthropological Mission, 1 Stock Up, 1 Spell Pierce, 2 Flow State
+matches played: 12 (requested 12), 28 games, status: {'ok': 28}; drawn matches counted out: 0
+wall time 118s with 1 workers
+Mono-Red Aggro matches    8/12     66.7%  95% CI [39.1%, 86.2%]
+  game 1                  7/12     58.3%  95% CI [32.0%, 80.7%]
+  sideboarded games      10/16     62.5%  95% CI [38.6%, 81.5%]
+  A on the play           7/13     53.8%  95% CI [29.1%, 76.8%]
+  A on the draw          10/15     66.7%  95% CI [41.7%, 84.8%]
+player on the play       12/28     42.9%  95% CI [26.5%, 60.9%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

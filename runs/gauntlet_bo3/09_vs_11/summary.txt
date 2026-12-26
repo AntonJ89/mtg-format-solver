@@ -1,0 +1,12 @@
+Dimir Midrange  vs  Azorius Countersculpt (new), best of 3
+A Dimir Midrange: +3 Duress, 2 Disdainful Stroke  -3 Requiting Hex, 1 Shoot the Sheriff, 1 Strategic Betrayal
+B Azorius Countersculpt (new): +1 Erode, 1 Spell Snare, 1 Captain Marvel, Earth's Protector  -3 Jace's Machinations
+matches played: 12 (requested 12), 28 games, status: {'ok': 28}; drawn matches counted out: 0
+wall time 125s with 1 workers
+Dimir Midrange matches    9/12     75.0%  95% CI [46.8%, 91.1%]
+  game 1                  9/12     75.0%  95% CI [46.8%, 91.1%]
+  sideboarded games      11/16     68.8%  95% CI [44.4%, 85.8%]
+  A on the play           7/11     63.6%  95% CI [35.4%, 84.8%]
+  A on the draw          13/17     76.5%  95% CI [52.7%, 90.4%]
+player on the play       11/28     39.3%  95% CI [23.6%, 57.6%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

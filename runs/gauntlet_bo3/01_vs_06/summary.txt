@@ -1,0 +1,12 @@
+4c Control  vs  Mono-Red Aggro, best of 3
+A 4c Control: +1 Day of Judgment, 1 Fire Magic, 1 Pinnacle Starcage, 1 Flashfreeze, 1 Spell Snare, 2 Beza, the Bounding Spring  -2 Together as One, 1 Twinned Vision, 2 Flashback, 2 Stock Up
+B Mono-Red Aggro: +2 The Legend of Roku, 2 Hexing Squelcher, 3 Vengeful Tracker  -4 Burst Lightning, 2 Manifold Mouse, 1 Nova Hellkite
+matches played: 12 (requested 12), 30 games, status: {'ok': 30}; drawn matches counted out: 0
+wall time 103s with 1 workers
+4c Control matches        1/12      8.3%  95% CI [ 1.5%, 35.4%]
+  game 1                  1/12      8.3%  95% CI [ 1.5%, 35.4%]
+  sideboarded games       6/18     33.3%  95% CI [16.3%, 56.3%]
+  A on the play           6/18     33.3%  95% CI [16.3%, 56.3%]
+  A on the draw           1/12      8.3%  95% CI [ 1.5%, 35.4%]
+player on the play       17/30     56.7%  95% CI [39.2%, 72.6%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

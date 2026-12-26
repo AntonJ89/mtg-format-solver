@@ -1,0 +1,12 @@
+Mono-Green Landfall  vs  Selesnya Ouroboroid (new), best of 3
+A Mono-Green Landfall: +2 Sandman, Shifting Scoundrel  -2 Esper Origins
+B Selesnya Ouroboroid (new): +1 Erode, 1 Get Lost, 1 Seam Rip, 2 Sheltered by Ghosts  -1 Guiding Hydra, 1 Lavaspur Boots, 1 Gene Pollinator, 2 Surrak, Elusive Hunter
+matches played: 12 (requested 12), 30 games, status: {'ok': 30}; drawn matches counted out: 0
+wall time 127s with 1 workers
+Mono-Green Landfall matches    9/12     75.0%  95% CI [46.8%, 91.1%]
+  game 1                  9/12     75.0%  95% CI [46.8%, 91.1%]
+  sideboarded games      12/18     66.7%  95% CI [43.7%, 83.7%]
+  A on the play          10/12     83.3%  95% CI [55.2%, 95.3%]
+  A on the draw          11/18     61.1%  95% CI [38.6%, 79.7%]
+player on the play       17/30     56.7%  95% CI [39.2%, 72.6%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

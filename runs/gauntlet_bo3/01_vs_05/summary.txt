@@ -1,0 +1,12 @@
+4c Control  vs  Dimir Uldaros Theorix (new), best of 3
+A 4c Control: +2 Negate, 1 Outrageous Robbery, 2 Strategic Betrayal, 2 Emeritus of Ideation  -2 Fire Magic, 2 Day of Judgment, 2 Sear, 1 Twinned Vision
+B Dimir Uldaros Theorix (new): +2 Duress, 1 Negate, 1 Disdainful Stroke, 2 Spell Snare  -4 Requiting Hex, 2 Deadly Cover-Up
+matches played: 12 (requested 12), 29 games, status: {'ok': 29}; drawn matches counted out: 0
+wall time 157s with 1 workers
+4c Control matches        6/12     50.0%  95% CI [25.4%, 74.6%]
+  game 1                  5/12     41.7%  95% CI [19.3%, 68.0%]
+  sideboarded games       9/17     52.9%  95% CI [31.0%, 73.8%]
+  A on the play           7/15     46.7%  95% CI [24.8%, 69.9%]
+  A on the draw           7/14     50.0%  95% CI [26.8%, 73.2%]
+player on the play       14/29     48.3%  95% CI [31.4%, 65.6%]
+game 1 winner wins match    9/12     75.0%  95% CI [46.8%, 91.1%]

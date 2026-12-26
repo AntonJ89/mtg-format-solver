@@ -1,0 +1,12 @@
+Dimir Uldaros Theorix (new)  vs  Dimir Midrange, best of 3
+A Dimir Uldaros Theorix (new): +1 M.O.D.O.K., 2 Spell Snare  -2 The Theorist, Jace Beleren, 1 Emeritus of Ideation
+B Dimir Midrange: +3 Duress, 2 Disdainful Stroke  -3 Requiting Hex, 1 Floodpits Drowner, 1 Wan Shi Tong, Librarian
+matches played: 12 (requested 12), 30 games, status: {'ok': 30}; drawn matches counted out: 0
+wall time 200s with 1 workers
+Dimir Uldaros Theorix (new) matches    6/12     50.0%  95% CI [25.4%, 74.6%]
+  game 1                  7/12     58.3%  95% CI [32.0%, 80.7%]
+  sideboarded games       7/18     38.9%  95% CI [20.3%, 61.4%]
+  A on the play           8/16     50.0%  95% CI [28.0%, 72.0%]
+  A on the draw           6/14     42.9%  95% CI [21.4%, 67.4%]
+player on the play       16/30     53.3%  95% CI [36.1%, 69.8%]
+game 1 winner wins match    9/12     75.0%  95% CI [46.8%, 91.1%]

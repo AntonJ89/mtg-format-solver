@@ -1,0 +1,12 @@
+Azorius Momo  vs  Azorius Countersculpt (new), best of 3
+A Azorius Momo: +2 No More Lies, 1 Spell Pierce, 2 Clarion Conqueror  -1 Seam Rip, 1 Erode, 1 Nurturing Pixie, 2 Springleaf Drum
+B Azorius Countersculpt (new): +1 Erode, 1 Settle the Wreckage, 1 Captain Marvel, Earth's Protector  -2 Spell Snare, 1 Jace's Machinations
+matches played: 12 (requested 12), 29 games, status: {'ok': 29}; drawn matches counted out: 0
+wall time 116s with 1 workers
+Azorius Momo matches     12/12    100.0%  95% CI [75.8%, 100.0%]
+  game 1                 11/12     91.7%  95% CI [64.6%, 98.5%]
+  sideboarded games      13/17     76.5%  95% CI [52.7%, 90.4%]
+  A on the play          10/11     90.9%  95% CI [62.3%, 98.4%]
+  A on the draw          14/18     77.8%  95% CI [54.8%, 91.0%]
+player on the play       14/29     48.3%  95% CI [31.4%, 65.6%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

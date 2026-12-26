@@ -1,0 +1,12 @@
+Jund Sacrifice  vs  Dimir Midrange, best of 3
+A Jund Sacrifice: +2 Fire Magic, 1 Bitter Triumph  -1 Tarrian's Journal, 1 The Ooze, 1 Lively Dirge
+B Dimir Midrange: +1 Requiting Hex, 1 Spell Snare, 1 Flashfreeze  -1 Wan Shi Tong, Librarian, 2 Kaito, Bane of Nightmares
+matches played: 12 (requested 12), 27 games, status: {'ok': 27}; drawn matches counted out: 0
+wall time 114s with 1 workers
+Jund Sacrifice matches    5/12     41.7%  95% CI [19.3%, 68.0%]
+  game 1                  4/12     33.3%  95% CI [13.8%, 60.9%]
+  sideboarded games       6/15     40.0%  95% CI [19.8%, 64.3%]
+  A on the play           5/16     31.2%  95% CI [14.2%, 55.6%]
+  A on the draw           5/11     45.5%  95% CI [21.3%, 72.0%]
+player on the play       11/27     40.7%  95% CI [24.5%, 59.3%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

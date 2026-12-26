@@ -1,0 +1,12 @@
+Mono-Green Landfall  vs  Mono-Red Aggro, best of 3
+A Mono-Green Landfall: +2 Sandman, Shifting Scoundrel  -2 Mossborn Hydra
+B Mono-Red Aggro: +2 Torch the Tower, 1 Sear, 1 Impractical Joke  -4 Sunspine Lynx
+matches played: 12 (requested 12), 29 games, status: {'ok': 29}; drawn matches counted out: 0
+wall time 121s with 1 workers
+Mono-Green Landfall matches    8/12     66.7%  95% CI [39.1%, 86.2%]
+  game 1                  8/12     66.7%  95% CI [39.1%, 86.2%]
+  sideboarded games      10/17     58.8%  95% CI [36.0%, 78.4%]
+  A on the play           8/13     61.5%  95% CI [35.5%, 82.3%]
+  A on the draw          10/16     62.5%  95% CI [38.6%, 81.5%]
+player on the play       14/29     48.3%  95% CI [31.4%, 65.6%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

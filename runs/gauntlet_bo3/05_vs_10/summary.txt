@@ -1,0 +1,12 @@
+Dimir Uldaros Theorix (new)  vs  Selesnya Ouroboroid (new), best of 3
+A Dimir Uldaros Theorix (new): +1 M.O.D.O.K., 2 Flashfreeze, 2 Spell Snare  -3 The Theorist, Jace Beleren, 2 Three Steps Ahead
+B Selesnya Ouroboroid (new): +3 Storm, Windrider, 1 Erode, 1 Get Lost  -1 Meltstrider's Resolve, 1 Seam Rip, 1 Guiding Hydra, 1 Lavaspur Boots, 1 Gene Pollinator
+matches played: 12 (requested 12), 24 games, status: {'ok': 24}; drawn matches counted out: 0
+wall time 72s with 1 workers
+Dimir Uldaros Theorix (new) matches    0/12      0.0%  95% CI [ 0.0%, 24.2%]
+  game 1                  0/12      0.0%  95% CI [ 0.0%, 24.2%]
+  sideboarded games       0/12      0.0%  95% CI [ 0.0%, 24.2%]
+  A on the play           0/18      0.0%  95% CI [ 0.0%, 17.6%]
+  A on the draw           0/6       0.0%  95% CI [ 0.0%, 39.0%]
+player on the play        6/24     25.0%  95% CI [12.0%, 44.9%]
+game 1 winner wins match   12/12    100.0%  95% CI [75.8%, 100.0%]

@@ -1,0 +1,12 @@
+Jund Sacrifice  vs  Izzet Spellementals, best of 3
+A Jund Sacrifice: +4 Duress, 1 Ghost Vacuum, 1 Bitter Triumph  -3 Torch the Tower, 1 Witherbloom Charm, 1 Wolverine, Fierce Fighter, 1 The Ooze
+B Izzet Spellementals: +2 Avengers Disassembled, 1 Spell Snare, 1 Flashfreeze  -1 Spell Pierce, 1 Stock Up, 1 Anthropological Mission, 1 Traumatic Critique
+matches played: 12 (requested 12), 29 games, status: {'ok': 29}; drawn matches counted out: 0
+wall time 109s with 1 workers
+Jund Sacrifice matches    0/12      0.0%  95% CI [ 0.0%, 24.2%]
+  game 1                  5/12     41.7%  95% CI [19.3%, 68.0%]
+  sideboarded games       0/17      0.0%  95% CI [ 0.0%, 18.4%]
+  A on the play           2/18     11.1%  95% CI [ 3.1%, 32.8%]
+  A on the draw           3/11     27.3%  95% CI [ 9.7%, 56.6%]
+player on the play       10/29     34.5%  95% CI [19.9%, 52.7%]
+game 1 winner wins match    7/12     58.3%  95% CI [32.0%, 80.7%]

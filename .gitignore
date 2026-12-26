@@ -5,3 +5,7 @@ results/*.part*
 runs/**/game_*.log
 runs/**/*.part*
 __pycache__/
+runs/**/*.dck
+runs/**/games.jsonl
+runs/**/worker*.log
+runs/**/decks/

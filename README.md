@@ -12,10 +12,15 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 - `patches/forge-ai-meta-cards.patch`, `patches/forge-cardscripts.patch` : AI and card-script fixes for the test decks' cards
   (mulligan deck classification, Springleaf Drum, Practiced Offense, Mightform Harmonizer, Ba Sing Se, fetchland timing).
   See `ENGINE_RELIABILITY.md` for what each fixes, the before/after numbers, and the cards that are still unreliable.
+- `simulate_bo3.py`, `runner/src/mtgsim/MatchRunner.java` : best-of-3 matches with sideboarding (see "Best of 3").
+- `sideboard.py`, `sideboards/standard.json` : the sideboard plans, and tools to view and check them.
+- `tools/plan_value.py` : measures whether each sideboard plan raises the win rate.
+- `tests/` : `python3 -m unittest discover tests`.
 - `patches/forge-landfall-ai.patch` : second pass for the landfall deck (Harmonizer, Ba Sing Se, Defend the Rider, Icetill Explorer),
   applied after the two above.
 - `patches/forge-ai-control-cards.patch` : makes the AI cast five cards it never cast (Countersculpt, Jace's Machinations, Salt Vampire,
-  Seasoned Cryomancer, Meltstrider's Resolve), applied last. See `CONTROL_CARDS.md`.
+  Seasoned Cryomancer, Meltstrider's Resolve), applied after those. See `CONTROL_CARDS.md`.
+- `patches/forge-sideboard-cards-ai.patch` : Day of Black Sun, Vicious Rivalry, Maelstrom Pulse and Q, Stacking the Deck; applied last.
 - `tools/audit_logs.py` : counts per-card AI behaviour (casts, earthbends, fetch cracks, Harmonizer targets, mulligans)
   from game logs written with `MTGSIM_TRACE=<dir>`.
 - `calibration/` : scores simulated win rates against real MTGO match records and tracks the gap after every change.
@@ -28,14 +33,46 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 
 ## Setup (Linux, JDK 17+, Maven)
     git clone --depth 1 https://github.com/Card-Forge/forge.git && cd forge
-    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch ../mtgsim/patches/forge-ai-control-cards.patch
+    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch ../mtgsim/patches/forge-ai-control-cards.patch ../mtgsim/patches/forge-sideboard-cards-ai.patch
     mvn -B -q -T 4 -pl forge-gui-desktop -am -DskipTests -Dcheckstyle.skip package     # ~3 min first time
     cp forge-gui-desktop/target/forge-gui-desktop-*-jar-with-dependencies.jar ../mtgsim/forge.jar
     cd ../mtgsim && mkdir -p run && ln -sfn ../forge/forge-gui/res run/res
-    mkdir -p runner/classes && javac -cp forge.jar -d runner/classes runner/src/mtgsim/MatchupRunner.java
+    mkdir -p runner/classes && javac -cp forge.jar -d runner/classes runner/src/mtgsim/*.java
     python3 simulate.py decks/azorius_momo.dck decks/mono_green_landfall.dck -n 200 -w 4 [--mc on]
 
 Forge commit tested: 080a311d (2026-12-18) for the first table below; 33d18006 (2026-12-19) for the reliability audit.
+
+## Best of 3
+    python3 simulate_bo3.py meta/standard/gauntlet/02_azorius_momo.dck meta/standard/gauntlet/04_mono_green_landfall.dck -n 100
+    python3 meta/run_gauntlet.py meta/standard/gauntlet --bo3 -n 16 -j 4 -w 1 --out runs/gauntlet_bo3
+    python3 sideboard.py show deck.dck opponent.dck        # the swaps for one matchup
+    python3 sideboard.py check meta/standard/gauntlet --forge-res run/res
+
+- **Play or draw.** The die roll alternates between the decks for game 1; after that the loser of the previous game
+  chooses. Each deck's choice is `on_choice` in the plans file (all "play" now). A drawn or timed-out game is replayed
+  with the same player choosing, up to 5 games.
+- **Sideboarding.** `sideboards/standard.json` has a plan for every pair of gauntlet decks: `in` and `out` are priority
+  lists, `why` is the reason. An optional `"play"` or `"draw"` object replaces either list for that seat. Both decks
+  use their plan for games 2 and 3; there is no re-sideboarding between games 2 and 3 beyond the seat.
+- **Changed lists.** Plans are found by deck name (`Name=` in the .dck). Cards a list doesn't have are skipped and the
+  main deck keeps its size, so tuned lists work without edits. A matchup with no plan, mirrors included, uses Forge's
+  own sideboarding and says so. After refreshing the gauntlet, run `sideboard.py check`.
+- **`never_cast`.** Cards the AI holds all game. The plans want them, but they stay in the sideboard until they are
+  removed from this list. `tools/card_audit.py` on a best-of-3 run also lists the sideboard cards that were seen.
+- **Repeatable.** Every match has its own seed, so the same match number gives the same result however many workers run it.
+- Output: one JSON line per match with `winner`, `wins_a`, `wins_b` and the full `games`, so tools that read
+  `winner` from single-game results also work on match results.
+
+**First results (2026-12-26, default AI, Forge 33d18006 with the patches above).**
+- Best-of-3 round robin of the 11-deck gauntlet, 12 matches per pair (660 matches, 1,590 games, no errors or timeouts):
+  [matrix](runs/gauntlet_bo3/matrix.md), [card audit](runs/gauntlet_bo3/AUDIT.md), raw matches in
+  `runs/gauntlet_bo3/<pair>/results.jsonl` (`deck_a`, `deck_b`, `winner`). Meta-weighted match win rates run from
+  Mono-Green Landfall 84%, Selesnya Ouroboroid 74% and Mono-Red Aggro 72% down to Jund Sacrifice 27%. The control and
+  Dimir decks are still held down by cards the AI never casts (Countersculpt, Jace's Machinations, Salt Vampire).
+- Do the plans help? Measured one deck at a time against unsideboarded opponents with `tools/plan_value.py`, on the earlier
+  8-deck gauntlet: +5.4 points per game on average (95% interval +/- 3.1), from -1 (Landfall) to +12 (Azorius Momo).
+  Details in `results/bo3/`. The lists, plans and AI have changed since; re-run it to judge the current plans.
+- Compare plans with `plan_value.py`, not with game 1 against games 2 and 3: both decks sideboard in those games.
 
 ## Test matchup (lists from MTGGoldfish, 2026-12-17/18 MTGO Challenges)
 Azorius Momo (ejk, 4th, Challenge 32 Dec 18) vs Mono-Green Landfall (Davidowiz, 3rd, Challenge 16 Dec 17).
@@ -66,8 +103,9 @@ built on this needs to report which AI it used and should be calibrated against 
 - Taps out main phase 2 leaving no blockers at low life.
 
 ## Next steps
-1. **Bo3:** Forge already has `GameRules.setAISideboardingEnabled`; its AI sideboarding is generic. Better: supply per-matchup sideboard plans (in/out lists) and apply them between games; loser chooses play/draw.
+1. **Bo3:** done, see "Best of 3" above.
 2. **Meta data:** done, see `meta/README.md`: fetcher (mtgo.com or its GitHub mirror), archetype labelling + clustering, meta share table, 8-deck gauntlet, round robin and per-card audit. The five never-cast cards it flagged are fixed, see `CONTROL_CARDS.md`.
-3. **Deck generation:** start with local search: swap N cards from the sideboard/card pool, re-sim vs a meta-weighted gauntlet, keep improvements (needs ~1–2k games per candidate for ±2–3% CIs, so parallel cloud workers).
+3. **Deck tuning:** done for one-for-one swaps, see `tuning/README.md`: tries card swaps that real lists support, replays the
+   meta-weighted gauntlet with shared shuffles, and keeps a swap only if fresh games prove it better. Next: re-run after each AI fix, and tune the other decks.
 4. **Engine reliability:** first pass done for the two test decks (`ENGINE_RELIABILITY.md`). Repeat the traced-game audit
    (`MTGSIM_TRACE` + `tools/audit_logs.py`) for every new meta deck and flag any main-deck card that is never cast or activated.
