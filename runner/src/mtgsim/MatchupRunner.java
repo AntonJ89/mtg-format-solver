@@ -58,6 +58,11 @@ public class MatchupRunner {
     }
 
     static String playOne(Deck da, Deck db, boolean aOnPlay, int timeout, Boolean mc, int gi) {
+        return playOne(da, db, aOnPlay, timeout, mc, gi, null);
+    }
+
+    /** As above; {@code players} (null, or a {@link PlayerSpec} for A and one for B) gives each side its own strength. */
+    static String playOne(Deck da, Deck db, boolean aOnPlay, int timeout, Boolean mc, int gi, String[] players) {
         GameRules rules = new GameRules(GameType.Constructed);
         rules.setAppliedVariants(EnumSet.of(GameType.Constructed));
         rules.setGamesPerMatch(1);
@@ -72,6 +77,12 @@ public class MatchupRunner {
         final Game g = match.createGame();
         g.setNoGUIUser();
         if (mc != null) g.AI_FLAT_MONTE_CARLO = mc;
+        if (players != null) {
+            g.AI_TIMEOUT = 60; // a search may use half of what is left of this: its own time limit should decide
+            for (Player p : g.getRegisteredPlayers()) {
+                PlayerSpec.apply(p, players[p.getRegisteredPlayer() == ra ? 0 : 1]);
+            }
+        }
 
         long t0 = System.nanoTime();
         String status = "ok";
