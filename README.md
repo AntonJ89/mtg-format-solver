@@ -104,7 +104,8 @@ Azorius-side fixes alone give Momo 67%, Mono-Green-side fixes alone give 35%. De
 cores, about 9,000 games/hour. It took 16 min 56 s before all games of a run shared one Forge process and
 `patches/forge-speed.patch`; the logs of all 535 games are identical. Loading Forge takes about 7 s and the first games
 of a fresh JVM are several times slower than later ones, so one long run is quicker than many short ones. The Monte
-Carlo AI and `tuning/` still use one process per worker, so they gain little.
+Carlo AI and `tuning/` still use one process per worker, so they gain little. The same seed gives the same game, except
+when the AI runs into its 5-second thinking limit on a huge board (seen in Mono-Green Landfall vs Lifegain).
 
 **The AI setting moves the answer more than the CI width.** Default AI says Momo 53%, Monte Carlo AI says 39%.
 Results measure "how these decks perform when Forge plays them", not human-level play. Any solver
