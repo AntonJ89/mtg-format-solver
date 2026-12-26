@@ -1,0 +1,8 @@
+
+azorius_momo.dck  vs  mono_green_landfall.dck
+games played: 200 (requested 200); status: {'ok': 200}; draws/timeouts counted out: 0
+wall time 296s with 4 workers = 1.48s/game effective; mean in-game time 5.19s; mean turns 10.8
+azorius_momo.dck overall   60/200    30.0%  95% CI [24.1%, 36.7%]
+  A on the play          34/100    34.0%  95% CI [25.5%, 43.7%]
+  A on the draw          26/100    26.0%  95% CI [18.4%, 35.4%]
+player on the play      108/200    54.0%  95% CI [47.1%, 60.8%]
