@@ -1,0 +1,12 @@
+Mono-Green Landfall  vs  Lifegain, best of 3
+A Mono-Green Landfall: +2 Sandman, Shifting Scoundrel, 4 Meltstrider's Resolve  -2 Esper Origins, 2 Mossborn Hydra, 2 Icetill Explorer
+B Lifegain: +3 Seam Rip, 2 Pyrrhic Strike, 2 Shattered Acolyte  -1 Aunt May, 2 Liliana the Faultless, 2 Starscape Cleric, 1 Professor Dellian Fel, 1 Moseo, Vein's New Dean
+matches played: 12 (requested 12), 28 games, status: {'ok': 28}; drawn matches counted out: 0
+wall time 141s with 1 workers
+Mono-Green Landfall matches   10/12     83.3%  95% CI [55.2%, 95.3%]
+  game 1                  9/12     75.0%  95% CI [46.8%, 91.1%]
+  sideboarded games      13/16     81.2%  95% CI [57.0%, 93.4%]
+  A on the play           7/10     70.0%  95% CI [39.7%, 89.2%]
+  A on the draw          15/18     83.3%  95% CI [60.8%, 94.2%]
+player on the play       10/28     35.7%  95% CI [20.7%, 54.2%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

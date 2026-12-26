@@ -1,0 +1,12 @@
+4c Control  vs  Jund Sacrifice, best of 3
+A 4c Control: +1 Spell Snare, 1 Fire Magic, 1 Day of Judgment, 1 Pinnacle Starcage, 2 Beza, the Bounding Spring  -1 Twinned Vision, 2 Flashback, 2 Together as One, 1 Stock Up
+B Jund Sacrifice: +4 Duress, 1 Q, Stacking the Deck, 1 Leatherhead, Swamp Stalker  -4 Torch the Tower, 1 Bitter Triumph, 1 Witherbloom Charm
+matches played: 12 (requested 12), 31 games, status: {'ok': 31}; drawn matches counted out: 0
+wall time 135s with 1 workers
+4c Control matches        7/12     58.3%  95% CI [32.0%, 80.7%]
+  game 1                  5/12     41.7%  95% CI [19.3%, 68.0%]
+  sideboarded games      13/19     68.4%  95% CI [46.0%, 84.6%]
+  A on the play          10/14     71.4%  95% CI [45.4%, 88.3%]
+  A on the draw           8/17     47.1%  95% CI [26.2%, 69.0%]
+player on the play       19/31     61.3%  95% CI [43.8%, 76.3%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

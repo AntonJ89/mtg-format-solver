@@ -1,0 +1,12 @@
+4c Control  vs  Azorius Countersculpt (new), best of 3
+A 4c Control: +2 Negate, 1 Outrageous Robbery, 1 Spell Snare, 2 Emeritus of Ideation  -2 Day of Judgment, 2 Fire Magic, 2 Sear
+B Azorius Countersculpt (new): +1 Negate, 1 Captain Marvel, Earth's Protector, 1 Emeritus of Ideation, 3 Sphinx of False Conclusions, 1 Wan Shi Tong, Librarian, 1 Three Steps Ahead  -4 Day of Judgment, 4 Seam Rip
+matches played: 12 (requested 12), 34 games, status: {'ok': 34}; drawn matches counted out: 0
+wall time 145s with 1 workers
+4c Control matches        3/12     25.0%  95% CI [ 8.9%, 53.2%]
+  game 1                  7/12     58.3%  95% CI [32.0%, 80.7%]
+  sideboarded games       6/22     27.3%  95% CI [13.2%, 48.2%]
+  A on the play           8/18     44.4%  95% CI [24.6%, 66.3%]
+  A on the draw           5/16     31.2%  95% CI [14.2%, 55.6%]
+player on the play       19/34     55.9%  95% CI [39.5%, 71.1%]
+game 1 winner wins match    6/12     50.0%  95% CI [25.4%, 74.6%]

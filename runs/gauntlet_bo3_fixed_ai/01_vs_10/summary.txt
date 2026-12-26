@@ -1,0 +1,12 @@
+4c Control  vs  Selesnya Ouroboroid (new), best of 3
+A 4c Control: +1 Day of Judgment, 1 Fire Magic, 1 Pinnacle Starcage, 1 Flashfreeze, 1 Spell Snare, 2 Beza, the Bounding Spring  -2 Together as One, 1 Twinned Vision, 2 Flashback, 1 Jeskai Revelation, 1 Stock Up
+B Selesnya Ouroboroid (new): +3 Storm, Windrider, 1 Jennifer Walters  -1 Meltstrider's Resolve, 1 Seam Rip, 1 Guiding Hydra, 1 Lavaspur Boots
+matches played: 12 (requested 12), 30 games, status: {'ok': 30}; drawn matches counted out: 0
+wall time 91s with 1 workers
+4c Control matches        2/12     16.7%  95% CI [ 4.7%, 44.8%]
+  game 1                  3/12     25.0%  95% CI [ 8.9%, 53.2%]
+  sideboarded games       5/18     27.8%  95% CI [12.5%, 50.9%]
+  A on the play           6/18     33.3%  95% CI [16.3%, 56.3%]
+  A on the draw           2/12     16.7%  95% CI [ 4.7%, 44.8%]
+player on the play       16/30     53.3%  95% CI [36.1%, 69.8%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

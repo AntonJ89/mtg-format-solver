@@ -1,0 +1,12 @@
+Lifegain  vs  Azorius Countersculpt (new), best of 3
+A Lifegain: +2 Duress, 1 Lunar Convocation, 1 Clarion Conqueror  -3 Erode, 1 Aunt May
+B Azorius Countersculpt (new): +1 Spell Snare, 1 Erode  -2 Jace's Machinations
+matches played: 12 (requested 12), 31 games, status: {'ok': 31}; drawn matches counted out: 0
+wall time 180s with 1 workers
+Lifegain matches          4/12     33.3%  95% CI [13.8%, 60.9%]
+  game 1                  4/12     33.3%  95% CI [13.8%, 60.9%]
+  sideboarded games       8/19     42.1%  95% CI [23.1%, 63.7%]
+  A on the play           7/17     41.2%  95% CI [21.6%, 64.0%]
+  A on the draw           5/14     35.7%  95% CI [16.3%, 61.2%]
+player on the play       16/31     51.6%  95% CI [34.8%, 68.0%]
+game 1 winner wins match    8/12     66.7%  95% CI [39.1%, 86.2%]

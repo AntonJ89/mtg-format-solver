@@ -1,0 +1,12 @@
+Jund Sacrifice  vs  Mono-Green Landfall, best of 3
+A Jund Sacrifice: +2 Fire Magic, 1 Bitter Triumph, 1 Maelstrom Pulse, 1 Guerrilla Gorilla, 1 Vicious Rivalry  -1 Tarrian's Journal, 1 The Ooze, 2 Lively Dirge, 2 Obsessive Pursuit
+B Mono-Green Landfall: +4 Meltstrider's Resolve, 2 Keen-Eyed Curator  -2 Esper Origins, 1 Sapling Nursery, 1 Earthbender Ascension, 2 Mossborn Hydra
+matches played: 12 (requested 12), 26 games, status: {'ok': 26}; drawn matches counted out: 0
+wall time 92s with 1 workers
+Jund Sacrifice matches    1/12      8.3%  95% CI [ 1.5%, 35.4%]
+  game 1                  2/12     16.7%  95% CI [ 4.7%, 44.8%]
+  sideboarded games       1/14      7.1%  95% CI [ 1.3%, 31.5%]
+  A on the play           2/18     11.1%  95% CI [ 3.1%, 32.8%]
+  A on the draw           1/8      12.5%  95% CI [ 2.2%, 47.1%]
+player on the play        9/26     34.6%  95% CI [19.4%, 53.8%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

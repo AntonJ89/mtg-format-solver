@@ -1,0 +1,12 @@
+Azorius Momo  vs  Mono-Green Landfall, best of 3
+A Azorius Momo: +3 Seam Rip, 1 Pyrrhic Strike  -1 Nurturing Pixie, 1 Guiding Hydra, 1 Springleaf Drum, 1 Daydream
+B Mono-Green Landfall: +2 Warg Tactics, 4 Meltstrider's Resolve  -2 Esper Origins, 2 Mossborn Hydra, 2 Icetill Explorer
+matches played: 12 (requested 12), 31 games, status: {'ok': 31}; drawn matches counted out: 0
+wall time 93s with 1 workers
+Azorius Momo matches      2/12     16.7%  95% CI [ 4.7%, 44.8%]
+  game 1                  7/12     58.3%  95% CI [32.0%, 80.7%]
+  sideboarded games       3/19     15.8%  95% CI [ 5.5%, 37.6%]
+  A on the play           5/17     29.4%  95% CI [13.3%, 53.1%]
+  A on the draw           5/14     35.7%  95% CI [16.3%, 61.2%]
+player on the play       14/31     45.2%  95% CI [29.2%, 62.2%]
+game 1 winner wins match    7/12     58.3%  95% CI [32.0%, 80.7%]

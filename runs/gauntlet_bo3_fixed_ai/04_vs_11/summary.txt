@@ -1,0 +1,12 @@
+Mono-Green Landfall  vs  Azorius Countersculpt (new), best of 3
+A Mono-Green Landfall: +2 Surrak, Elusive Hunter, 2 Sandman, Shifting Scoundrel, 1 Sapling Nursery  -2 Llanowar Elves, 2 Carnivorous Cultivator, 1 Esper Origins
+B Azorius Countersculpt (new): +1 Erode, 1 Captain Marvel, Earth's Protector  -2 Spell Snare
+matches played: 12 (requested 12), 29 games, status: {'ok': 29}; drawn matches counted out: 0
+wall time 128s with 1 workers
+Mono-Green Landfall matches   12/12    100.0%  95% CI [75.8%, 100.0%]
+  game 1                  9/12     75.0%  95% CI [46.8%, 91.1%]
+  sideboarded games      15/17     88.2%  95% CI [65.7%, 96.7%]
+  A on the play           9/11     81.8%  95% CI [52.3%, 94.9%]
+  A on the draw          15/18     83.3%  95% CI [60.8%, 94.2%]
+player on the play       12/29     41.4%  95% CI [25.5%, 59.3%]
+game 1 winner wins match    9/12     75.0%  95% CI [46.8%, 91.1%]

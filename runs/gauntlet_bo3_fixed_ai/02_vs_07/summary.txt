@@ -1,0 +1,12 @@
+Azorius Momo  vs  Izzet Spellementals, best of 3
+A Azorius Momo: +2 No More Lies, 1 Spell Pierce  -1 Seam Rip, 1 Nurturing Pixie, 1 Guiding Hydra
+B Izzet Spellementals: +2 Avengers Disassembled, 1 Get Out  -1 Spell Pierce, 2 Spell Snare
+matches played: 12 (requested 12), 26 games, status: {'ok': 26}; drawn matches counted out: 0
+wall time 92s with 1 workers
+Azorius Momo matches     10/12     83.3%  95% CI [55.2%, 95.3%]
+  game 1                 10/12     83.3%  95% CI [55.2%, 95.3%]
+  sideboarded games      10/14     71.4%  95% CI [45.4%, 88.3%]
+  A on the play           7/10     70.0%  95% CI [39.7%, 89.2%]
+  A on the draw          13/16     81.2%  95% CI [57.0%, 93.4%]
+player on the play       10/26     38.5%  95% CI [22.4%, 57.5%]
+game 1 winner wins match   12/12    100.0%  95% CI [75.8%, 100.0%]
