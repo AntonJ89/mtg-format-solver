@@ -1,0 +1,1937 @@
+{
+ "window": [
+  "2026-11-19",
+  "2026-12-26"
+ ],
+ "events": 53,
+ "events_with_swiss": 10,
+ "matches": 884,
+ "pairs": [
+  {
+   "a": "4c Control",
+   "b": "Azorius Momo",
+   "wins": 16.0,
+   "matches": 32.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Jund Sacrifice",
+   "wins": 11.0,
+   "matches": 28.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Jund Sacrifice",
+   "wins": 18.0,
+   "matches": 25.7
+  },
+  {
+   "a": "4c Control",
+   "b": "Mono-Green Landfall",
+   "wins": 8.0,
+   "matches": 21.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Izzet Spellementals",
+   "wins": 9.0,
+   "matches": 18.0
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Mono-Green Landfall",
+   "wins": 8.0,
+   "matches": 17.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 10.0,
+   "matches": 16.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Jund Sacrifice",
+   "wins": 9.1,
+   "matches": 15.6
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Mono-Green Landfall",
+   "wins": 5.2,
+   "matches": 15.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Izzet Spellementals",
+   "wins": 6.0,
+   "matches": 14.5
+  },
+  {
+   "a": "4c Control",
+   "b": "Dimir Midrange",
+   "wins": 9.0,
+   "matches": 14.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Jund Sacrifice",
+   "wins": 4.9,
+   "matches": 11.9
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 5.0,
+   "matches": 11.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 6.0,
+   "matches": 11.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Jund Sacrifice",
+   "wins": 5.5,
+   "matches": 11.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Lifegain",
+   "wins": 6.0,
+   "matches": 11.0
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Lifegain",
+   "wins": 8.0,
+   "matches": 10.5
+  },
+  {
+   "a": "Mono-Green Landfall",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 7.2,
+   "matches": 10.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Mono-Green Landfall",
+   "wins": 5.0,
+   "matches": 10.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Lifegain",
+   "wins": 3.0,
+   "matches": 9.2
+  },
+  {
+   "a": "Lifegain",
+   "b": "Mono-Green Landfall",
+   "wins": 5.3,
+   "matches": 9.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Reanimator",
+   "wins": 7.0,
+   "matches": 9.0
+  },
+  {
+   "a": "Lifegain",
+   "b": "Mono-Red Aggro",
+   "wins": 4.8,
+   "matches": 8.8
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 4.0,
+   "matches": 8.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 4.0,
+   "matches": 8.0
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Mono-Red Aggro",
+   "wins": 5.0,
+   "matches": 7.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Mono-Red Aggro",
+   "wins": 3.7,
+   "matches": 7.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Dimir Midrange",
+   "wins": 4.1,
+   "matches": 6.6
+  },
+  {
+   "a": "4c Control",
+   "b": "Izzet Unknown",
+   "wins": 4.0,
+   "matches": 6.0
+  },
+  {
+   "a": "Izzet Unknown",
+   "b": "Jund Sacrifice",
+   "wins": 2.0,
+   "matches": 6.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Mono-Green Landfall",
+   "wins": 3.0,
+   "matches": 6.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Lifegain",
+   "wins": 3.0,
+   "matches": 6.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Jund Sacrifice",
+   "wins": 2.0,
+   "matches": 6.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Lifegain",
+   "wins": 4.0,
+   "matches": 6.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Mono-Red Aggro",
+   "wins": 5.0,
+   "matches": 6.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Azorius Countersculpt (new)",
+   "wins": 4.0,
+   "matches": 5.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Izzet Spellementals",
+   "wins": 3.0,
+   "matches": 5.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 3.0,
+   "matches": 5.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Izzet Aggro",
+   "wins": 2.0,
+   "matches": 5.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Boros Dwarves",
+   "wins": 3.0,
+   "matches": 5.0
+  },
+  {
+   "a": "Izzet Control",
+   "b": "Izzet Spellementals",
+   "wins": 1.0,
+   "matches": 5.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Izzet Unknown",
+   "wins": 2.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Dimir Control",
+   "wins": 2.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 3.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Mono-Green Landfall",
+   "wins": 0.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Selesnya Landfall",
+   "wins": 3.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 1.8,
+   "matches": 4.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 2.0,
+   "matches": 4.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Selesnya Landfall",
+   "wins": 3.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Izzet Spellementals",
+   "wins": 1.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Mono-Red Aggro",
+   "wins": 2.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Mono-Green Landfall",
+   "b": "Rakdos Aggro",
+   "wins": 2.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Izzet Unknown",
+   "b": "Mono-Green Landfall",
+   "wins": 3.0,
+   "matches": 4.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Grixis Control",
+   "wins": 2.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Jund Aggro",
+   "wins": 2.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Mono-Green Landfall",
+   "b": "Mono-Red Aggro",
+   "wins": 1.3,
+   "matches": 4.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Mono-Green Landfall",
+   "wins": 2.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Mono-Green Landfall",
+   "b": "Reanimator",
+   "wins": 1.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Jund Aggro",
+   "b": "Jund Sacrifice",
+   "wins": 3.0,
+   "matches": 4.0
+  },
+  {
+   "a": "Grixis Control",
+   "b": "Jund Sacrifice",
+   "wins": 1.3,
+   "matches": 3.3
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Mono-Red Aggro",
+   "wins": 1.2,
+   "matches": 3.2
+  },
+  {
+   "a": "4c Control",
+   "b": "Dimir Control",
+   "wins": 2.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Izzet Unknown",
+   "wins": 1.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Jund Aggro",
+   "wins": 2.0,
+   "matches": 3.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Jund Aggro",
+   "wins": 1.0,
+   "matches": 3.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Temur Battlecrier",
+   "wins": 1.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Jund Aggro",
+   "b": "Mono-Green Landfall",
+   "wins": 3.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Izzet Unknown",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 1.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Reanimator",
+   "wins": 1.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Grixis Control",
+   "b": "Mono-Green Landfall",
+   "wins": 2.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Jeskai Momo",
+   "wins": 0.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Izzet Spellementals",
+   "wins": 2.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Mono-Red Aggro",
+   "wins": 2.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 2.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Temur Omniscience",
+   "wins": 0.0,
+   "matches": 3.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Reanimator",
+   "wins": 0.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Mono-Red Aggro",
+   "b": "Reanimator",
+   "wins": 0.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Lifegain",
+   "wins": 2.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Azorius Momo",
+   "wins": 2.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Temur Omniscience",
+   "wins": 1.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Izzet Aggro",
+   "b": "Jund Sacrifice",
+   "wins": 0.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Izzet Aggro",
+   "b": "Mono-Green Landfall",
+   "wins": 2.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Izzet Aggro",
+   "wins": 1.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Boros Aggro",
+   "b": "Mono-Red Aggro",
+   "wins": 3.0,
+   "matches": 3.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Temur Elementals",
+   "wins": 2.5,
+   "matches": 2.5
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Reanimator",
+   "wins": 2.4,
+   "matches": 2.4
+  },
+  {
+   "a": "Grixis Control",
+   "b": "Lifegain",
+   "wins": 1.3,
+   "matches": 2.3
+  },
+  {
+   "a": "Lifegain",
+   "b": "Selesnya Landfall",
+   "wins": 1.2,
+   "matches": 2.2
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Izzet Control",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Izzet Control",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Dimir Control",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Dimir Control",
+   "b": "Lifegain",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Selesnya Landfall",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Izzet Control",
+   "b": "Jund Sacrifice",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Dimir Control",
+   "b": "Izzet Spellementals",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Rakdos Discard",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Reanimator",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Rakdos Aggro",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Izzet Looting",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Jeskai Unknown",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Izzet Looting",
+   "b": "Jund Sacrifice",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Jeskai Momo",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Grixis Control",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Reanimator",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Jeskai Artifacts",
+   "b": "Mono-Green Landfall",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Selesnya Ouroboroid (new)",
+   "b": "Temur Omniscience",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Temur Battlecrier",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Rakdos Discard",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Rakdos Aggro",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Rakdos Aggro",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Izzet Unknown",
+   "b": "Lifegain",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Grixis Aggro",
+   "b": "Jund Sacrifice",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Mardu Aggro",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Grixis Unknown",
+   "b": "Izzet Spellementals",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Grixis Control",
+   "b": "Izzet Spellementals",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Boros Dwarves",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Grixis Unknown",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "5c Elementals",
+   "b": "Jund Sacrifice",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Boros Aggro",
+   "b": "Jund Sacrifice",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Grixis Aggro",
+   "b": "Lifegain",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Orzhov Aristocrats",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Mono-Green Landfall",
+   "b": "Selesnya Landfall",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Rakdos Aggro",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Dimir Control",
+   "b": "Mono-Green Landfall",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "5c Legends",
+   "b": "Azorius Momo",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Rakdos Aggro",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Jeskai Momo",
+   "b": "Mono-Red Aggro",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Jeskai Momo",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Jeskai Control",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Temur Omniscience",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Izzet Spellementals",
+   "wins": 2.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Selesnya Aggro",
+   "wins": 1.0,
+   "matches": 2.0
+  },
+  {
+   "a": "Lifegain",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 2.0
+  },
+  {
+   "a": "4c Aggro",
+   "b": "Izzet Spellementals",
+   "wins": 0.4,
+   "matches": 1.9
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Selesnya Landfall",
+   "wins": 0.8,
+   "matches": 1.8
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Control",
+   "b": "Dimir Midrange",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Control",
+   "b": "Jund Sacrifice",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Temur Battlecrier",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Golgari Midrange",
+   "b": "Temur Battlecrier",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jeskai Manufacturing",
+   "b": "Temur Battlecrier",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Control",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Control",
+   "b": "Jund Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jeskai Manufacturing",
+   "b": "Jund Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Control",
+   "b": "Selesnya Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Golgari Midrange",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Golgari Midrange",
+   "b": "Izzet Spellementals",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Golgari Midrange",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Control",
+   "b": "Izzet Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Selesnya Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Mono-Green Landfall",
+   "b": "Temur Battlecrier",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Mardu Discard",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Reanimator",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Selesnya Ouroboroid (new)",
+   "b": "Temur Landfall",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Excruciator",
+   "b": "Mono-Green Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Mono-Green Landfall",
+   "b": "Temur Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Jeskai Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Mardu Aggro",
+   "b": "Mono-Green Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Aggro",
+   "b": "Mono-Green Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Control",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Grixis Control",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Looting",
+   "b": "Mono-Green Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Excruciator",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Excruciator",
+   "b": "Mardu Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Excruciator",
+   "b": "Jeskai Momo",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Excruciator",
+   "b": "Jund Sacrifice",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Mardu Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Mardu Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Mardu Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Looting",
+   "b": "Jeskai Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Looting",
+   "b": "Lifegain",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Jeskai Unknown",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Aggro",
+   "b": "Jeskai Unknown",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Jeskai Momo",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Temur Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jeskai Unknown",
+   "b": "Mono-Green Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jeskai Artifacts",
+   "b": "Jund Sacrifice",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Grixis Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Aggro",
+   "b": "Jund Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Jeskai Artifacts",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Jeskai Artifacts",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Rakdos Aggro",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Rakdos Discard",
+   "b": "Temur Omniscience",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Temur Omniscience",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Lifegain",
+   "b": "Rakdos Discard",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Mono-Red Aggro",
+   "b": "Rakdos Discard",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Izzet Looting",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Rakdos Aggro",
+   "b": "Rakdos Discard",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Temur Battlecrier",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Control",
+   "b": "Izzet Unknown",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Izzet Looting",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Looting",
+   "b": "Rakdos Discard",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Mardu Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Unknown",
+   "b": "Jund Sacrifice",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Mardu Aggro",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Aggro",
+   "b": "Mardu Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Unknown",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Aggro",
+   "b": "Mono-Green Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Grixis Unknown",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Unknown",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Unknown",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Mono-Red Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Jeskai Lessons",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jeskai Lessons",
+   "b": "Mono-Red Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Unknown",
+   "b": "Mono-Green Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Aggro",
+   "b": "Izzet Spellementals",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Lifegain",
+   "b": "Reanimator",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Unknown",
+   "b": "Jund Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Jeskai Artifacts",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "5c Elementals",
+   "b": "Izzet Spellementals",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Unknown",
+   "b": "Reanimator",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Jund Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Unknown",
+   "b": "Lifegain",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jund Aggro",
+   "b": "Lifegain",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Control",
+   "b": "Jeskai Lessons",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Orzhov Aristocrats",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Mono-Green Landfall",
+   "b": "Orzhov Aristocrats",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Orzhov Aristocrats",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Aggro",
+   "b": "Izzet Looting",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Izzet Looting",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Looting",
+   "b": "Mono-Red Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Orzhov Aristocrats",
+   "b": "Selesnya Landfall",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Orzhov Aristocrats",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Lifegain",
+   "b": "Rakdos Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Bant AirbendingCombo",
+   "b": "Rakdos Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Control",
+   "b": "Rakdos Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Bant AirbendingCombo",
+   "b": "Lifegain",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Control",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Bant AirbendingCombo",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Bant AirbendingCombo",
+   "b": "Izzet Spellementals",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Bant AirbendingCombo",
+   "b": "Jund Sacrifice",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Rakdos Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Selesnya Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "5c Legends",
+   "b": "Mono-Green Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Control",
+   "b": "5c Legends",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "5c Legends",
+   "b": "Jund Sacrifice",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Bant AirbendingCombo",
+   "b": "Mono-Green Landfall",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Bant AirbendingCombo",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Mono-Red Aggro",
+   "b": "Selesnya Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Izzet Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jeskai Momo",
+   "b": "Lifegain",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jeskai Momo",
+   "b": "Mono-Green Landfall",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Artifacts",
+   "b": "Azorius Momo",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Artifacts",
+   "b": "Dimir Midrange",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Artifacts",
+   "b": "Jund Sacrifice",
+   "wins": 0.2,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Unknown",
+   "b": "Jund Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Unknown",
+   "b": "Jeskai Control",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Artifacts",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 0.8,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Jund Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Artifacts",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Mono-Red Aggro",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Unknown",
+   "b": "Izzet Spellementals",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Selesnya Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Control",
+   "b": "Mono-Red Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Uldaros Theorix (new)",
+   "b": "Selesnya Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Lifegain",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Aggro",
+   "b": "Selesnya Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Aggro",
+   "b": "Grixis Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Aggro",
+   "b": "Sultai Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Lifegain",
+   "b": "Selesnya Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Mono-Red Aggro",
+   "b": "Selesnya Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Looting",
+   "b": "Lifegain",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Looting",
+   "b": "Jund Sacrifice",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Sultai Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Looting",
+   "b": "Mono-Red Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Dimir Looting",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Aggro",
+   "b": "Selesnya Landfall",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Looting",
+   "b": "Selesnya Landfall",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Aggro",
+   "b": "Boros Dwarves",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Selesnya Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Unknown",
+   "b": "Izzet Unknown",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Unknown",
+   "b": "Orzhov Unknown",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Unknown",
+   "b": "Orzhov Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Grixis Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Aggro",
+   "b": "Izzet Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Grixis Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Grixis Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Aggro",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Spellementals",
+   "b": "Temur Battlecrier",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Momo",
+   "b": "Boros Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Aggro",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Boros Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Mono-Green Landfall",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Reanimator",
+   "b": "Temur Battlecrier",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Temur Battlecrier",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Momo",
+   "b": "Temur Battlecrier",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Jund Sacrifice",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Boros Momo",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dragons",
+   "b": "Jund Sacrifice",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Boros Dragons",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Boros Dragons",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jeskai Artifact Aggro",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Unknown",
+   "b": "Jeskai Momo",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Izzet Unknown",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Unknown",
+   "b": "Mono-Red Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Izzet Control",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Control",
+   "b": "Mono-Green Landfall",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Control",
+   "b": "Lifegain",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jeskai Momo",
+   "b": "Jund Sacrifice",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Jeskai Momo",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Grixis Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Jeskai Artifact Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Dimir Midrange",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Control",
+   "b": "Mono-Red Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Dimir Control",
+   "b": "Izzet Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Dimir Control",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Izzet Unknown",
+   "b": "Mono-Red Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Grixis Unknown",
+   "b": "Izzet Unknown",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Boros Dwarves",
+   "b": "Grixis Unknown",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Control",
+   "b": "Jeskai Artifact Aggro",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Azorius Countersculpt (new)",
+   "b": "Jund Aggro",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Orzhov Aristocrats",
+   "b": "Selesnya Ouroboroid (new)",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jund Aggro",
+   "b": "Temur Omniscience",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Orzhov Aristocrats",
+   "wins": 0.0,
+   "matches": 1.0
+  },
+  {
+   "a": "Orzhov Aristocrats",
+   "b": "Temur Omniscience",
+   "wins": 1.0,
+   "matches": 1.0
+  },
+  {
+   "a": "4c Aggro",
+   "b": "Dimir Uldaros Theorix (new)",
+   "wins": 0.0,
+   "matches": 0.6
+  },
+  {
+   "a": "4c Aggro",
+   "b": "Reanimator",
+   "wins": 0.6,
+   "matches": 0.6
+  },
+  {
+   "a": "Jund Sacrifice",
+   "b": "Temur Elementals",
+   "wins": 0.5,
+   "matches": 0.5
+  },
+  {
+   "a": "Dimir Midrange",
+   "b": "Grixis Control",
+   "wins": 0.0,
+   "matches": 0.4
+  }
+ ]
+}

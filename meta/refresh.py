@@ -8,7 +8,7 @@ Steps, all against the committed files in meta/standard/:
  1. fetch the last 37 days of lists (mirror + mtgo.com; the mirror alone if mtgo.com is down)
  2. count shares over the last 21 days and update the gauntlet. A deck joins at 3% and leaves below 2%; a deck that
     stays keeps its list until that is no longer typical, so results stay comparable from week to week
- 3. rebuild the real match records that the calibration score uses
+ 3. rebuild the real match records and head-to-head results that calibration/ uses
  4. build the engine if needed, play a small best-of-3 round robin, and audit which cards the AI casts
  5. write meta/standard/weekly/: REPORT.md, AUDIT.md, flags.json (open card flags), share_history.csv
 
@@ -27,6 +27,7 @@ META = "meta/standard"
 WEEKLY = f"{META}/weekly"
 DECKS = "data/standard_decks.jsonl"
 EVENTS = "data/standard_events.jsonl"
+LABELS = "data/standard_labels.jsonl"  # every list in DECKS; META/labels.jsonl covers the share window only
 WINDOW, SHARE_WINDOW = 37, 21          # days of lists fetched, and counted for the shares
 ENTER, LEAVE, TOP = 0.03, 0.02, 14     # gauntlet membership; 14 decks are already 91 pairings
 KEEP_LISTS = 0.95
@@ -71,13 +72,16 @@ def fetch(until, notes):
         raise SystemExit(f"the newest list is from {newest}: nothing new to refresh from")
 
 
-def calibrate(since, notes):
-    fetched = sh(sys.executable, "calibration/fetch_events.py", DECKS, "--since", since, "-o", EVENTS, check=False)
+def calibrate(notes):
+    fetched = sh(sys.executable, "calibration/fetch_events.py", DECKS, "-o", EVENTS, check=False)
     ok = (sh(sys.executable, "calibration/real_records.py", check=False) == 0 and
           sh(sys.executable, "calibration/score.py", "--report", check=False) == 0)
     if fetched or not ok:
         notes.append("The real match records for the calibration score " +
                      ("are missing some events." if ok else "could not be rebuilt."))
+    if (sh(sys.executable, "calibration/pairings.py", check=False) or  # needs numpy and ortools
+            sh(sys.executable, "calibration/matchups.py", check=False)):
+        notes.append("The real head-to-head results could not be rebuilt.")
 
 
 def play_and_audit(out, n, jobs):
@@ -212,9 +216,9 @@ def main():
     sh("git", "checkout", "HEAD", "--", f"{META}/gauntlet", f"{META}/labels.jsonl")
 
     sh(sys.executable, "meta/archetypes.py", DECKS, "--forge-res", "run/res", "--share-since", since, "--top", str(TOP),
-       "--enter-share", str(ENTER), "--leave-share", str(LEAVE), "--keep-lists", str(KEEP_LISTS), "--out", META)
+       "--enter-share", str(ENTER), "--leave-share", str(LEAVE), "--keep-lists", str(KEEP_LISTS), "--labels-out", LABELS, "--out", META)
     if not a.skip_calibration:
-        calibrate(since, notes)
+        calibrate(notes)
 
     path = lambda p: os.path.join(ROOT, p)
     shares = read_shares(open(path(f"{META}/meta_share.csv"), encoding="utf-8").read())
