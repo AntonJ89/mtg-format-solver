@@ -19,6 +19,7 @@ import forge.game.player.RegisteredPlayer;
 import forge.gui.GuiBase;
 import forge.model.FModel;
 import forge.player.GamePlayerUtil;
+import forge.util.GameScope;
 import forge.util.MyRandom;
 import forge.view.TimeLimitedCodeBlock;
 
@@ -29,11 +30,27 @@ import forge.view.TimeLimitedCodeBlock;
  * Args: deckA.dck deckB.dck games firstIndex seed timeoutSec out.jsonl [mc:on|off]
  */
 public class MatchupRunner {
+    /** Where this thread's games write their full logs; null or empty = nowhere. */
+    static final ThreadLocal<String> TRACE_DIR = ThreadLocal.withInitial(() -> System.getenv("MTGSIM_TRACE"));
+
     public static void main(String[] args) throws Exception {
         if (args.length < 7) {
             System.err.println("usage: deckA deckB games firstIndex seed timeoutSec out.jsonl [on|off]");
             System.exit(2);
         }
+        init();
+        run(args);
+        System.exit(0);
+    }
+
+    /** Loads Forge; once per process, before any run. */
+    static void init() {
+        GuiBase.setInterface(new GuiDesktop());
+        FModel.initialize(null, null);
+    }
+
+    /** One worker's games. Forge must be initialized; several runs may go on in different threads (see SimServer). */
+    static void run(String[] args) throws Exception {
         File fa = new File(args[0]), fb = new File(args[1]);
         int games = Integer.parseInt(args[2]);
         int firstIndex = Integer.parseInt(args[3]);
@@ -42,8 +59,6 @@ public class MatchupRunner {
         String out = args[6];
         Boolean mc = args.length > 7 ? "on".equals(args[7]) : null;
 
-        GuiBase.setInterface(new GuiDesktop());
-        FModel.initialize(null, null);
         MyRandom.setRandom(new Random(seed));
 
         Deck da = DeckSerializer.fromFile(fa), db = DeckSerializer.fromFile(fb);
@@ -57,7 +72,6 @@ public class MatchupRunner {
                 pw.flush();
             }
         }
-        System.exit(0);
     }
 
     static void setAi(Player p, String mode) {
@@ -77,6 +91,7 @@ public class MatchupRunner {
     }
 
     static String playOne(Deck da, Deck db, boolean aOnPlay, int timeout, Boolean mc, int gi) {
+        GameScope.isolate(); // the game must not depend on games before it or next to it
         GameRules rules = new GameRules(GameType.Constructed);
         rules.setAppliedVariants(EnumSet.of(GameType.Constructed));
         rules.setGamesPerMatch(1);
@@ -116,7 +131,7 @@ public class MatchupRunner {
         long ms = (System.nanoTime() - t0) / 1_000_000;
 
         // Optional trace: MTGSIM_TRACE=<dir> writes each game's full log (oldest first) to <dir>/game_<i>.log
-        String traceDir = System.getenv("MTGSIM_TRACE");
+        String traceDir = TRACE_DIR.get();
         if (traceDir != null && !traceDir.isEmpty()) {
             try (PrintWriter tw = new PrintWriter(new FileWriter(new File(traceDir, "game_" + gi + ".log")))) {
                 List<GameLogEntry> entries = g.getGameLog().getLogEntries(null);
