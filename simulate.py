@@ -28,8 +28,13 @@ def run_worker(args, idx, first, count, out):
            str(count), str(first), str(args.seed * 1000 + idx), str(args.timeout), out]
     if args.mc:
         cmd.append(args.mc)
-    with open(out + ".log", "w") as log:
-        subprocess.run(cmd, cwd=RUNDIR, stdout=log, stderr=subprocess.STDOUT)
+    for _ in range(2):  # on a fresh machine parallel workers can collide creating ~/.forge; one retry fixes it
+        if os.path.exists(out):
+            os.remove(out)
+        with open(out + ".log", "w") as log:
+            subprocess.run(cmd, cwd=RUNDIR, stdout=log, stderr=subprocess.STDOUT)
+        if os.path.exists(out) and sum(1 for _ in open(out)) >= count:
+            break
 
 
 def fmt(label, k, n):

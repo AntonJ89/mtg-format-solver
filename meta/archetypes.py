@@ -14,7 +14,7 @@ Representative list per archetype = its medoid: the real decklist with the highe
 to the other lists of that archetype (ties broken by best finish). It is a real, registered 75, not an average.
 
 usage: archetypes.py data/standard_decks.jsonl --rules MTGOFormatData/Formats/Standard --forge-res run/res
-                     [--top 8] [--min-share 0.03] --out meta/standard
+                     [--top 8] [--min-share 0.03] [--share-since YYYY-MM-DD] --out meta/standard
 """
 import argparse, collections, datetime as dt, glob, json, math, os, re, sys
 
@@ -198,6 +198,8 @@ def main():
     ap.add_argument("--forge-res", required=True, help="Forge res dir (for colours and name checks)")
     ap.add_argument("--top", type=int, default=8, help="export this many archetypes as gauntlet decks")
     ap.add_argument("--min-share", type=float, default=0.03, help="smallest cluster share to report as a new archetype")
+    ap.add_argument("--share-since", metavar="YYYY-MM-DD",
+                    help="count shares and pick gauntlet lists only from this date on; older lists still help the clustering")
     ap.add_argument("--cluster-threshold", type=float, default=0.55)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -231,6 +233,14 @@ def main():
         labels.append(f"{cn} {name}" if color and not prefixed else name)
         how.append(src)
 
+    # Names given to clusters by the previous run in --out, so a refresh keeps calling the same deck the same thing
+    prev, prev_path = {}, os.path.join(a.out, "labels.jsonl")
+    if os.path.exists(prev_path):
+        for line in open(prev_path, encoding="utf-8"):
+            p = json.loads(line)
+            if p["labelled_by"] == "cluster":
+                prev[p["event"], p["date"], p["player"]] = p["archetype"]
+
     # Cluster the decks rules could not name
     pool = [i for i, h in enumerate(how) if h in ("fallback", "none")]
     vecs_nl = [vec(d, True, nonland) for d in decks]
@@ -251,9 +261,21 @@ def main():
             sig = max(cnt, key=lambda card: cnt[card] / len(members) - outside[card] / max(1, len(decks) - len(members)))
             cols = collections.Counter(carddb.color_name(deck_colors(decks[i], db)) for i in members).most_common(1)[0][0]
             nm = f"{cols} {sig} (new)"
+            old = collections.Counter(prev.get((decks[i]["event"], decks[i]["date"], decks[i]["player"])) for i in members)
+            old.pop(None, None)
+            if old:
+                cand, k = old.most_common(1)[0]
+                if k > sum(v == cand for v in prev.values()) / 2 and cand not in {x[0] for x in new_archetypes}:
+                    nm = cand
             new_archetypes.append((nm, len(members), dict(cnt.most_common(8))))
             for i in members:
                 labels[i], how[i] = nm, "cluster"
+
+    if a.share_since:
+        keep = [i for i, d in enumerate(decks) if d["date"] >= a.share_since]
+        if not keep:
+            sys.exit(f"no decks on or after {a.share_since}")
+        decks, labels, how, vecs_nl = ([x[i] for i in keep] for x in (decks, labels, how, vecs_nl))
 
     # Meta table
     by = collections.defaultdict(list)
