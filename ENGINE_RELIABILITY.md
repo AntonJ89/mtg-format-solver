@@ -49,10 +49,8 @@ Patches: `patches/forge-ai-meta-cards.patch` (Java, forge-ai) and `patches/forge
 
 | Card | Status | What we see |
 |---|---|---|
-| Mightform Harmonizer (Monte Carlo AI) | **unreliable** | Under Monte Carlo only a third of Harmonizer triggers happen before combat (0.20 of 0.61 per game); the MC AI often plays its land in main phase 2, wasting the double-power. The default AI is fine (~54% before combat, target attacks 78–85%). |
-| Ba Sing Se | partly fixed | Earthbend now waits for development, but the land choice (`getBestLandToAnimate`) spreads counters over new lands instead of growing one, exposing more lands to removal and wraths. Earthbent lands attack about once a game. Not checked against expert play. |
-| Defend the Rider | weak | 83% of casts take the 1/1 Pilot mode (105 of 127); the AI rarely holds it to protect a creature from removal (Erode). |
-| Fetchlands + Icetill Explorer | unverified | The AI does replay lands from the graveyard, but how well it loops fetchlands with Icetill was not measured. |
+| Defend the Rider | fixed, one gap | See the second pass below. The AI does not yet leave a mana open for it when casting creatures, only when paying for Ba Sing Se. |
+| Ba Sing Se | fixed, unrated | See the second pass below. Not checked against expert play. |
 | Springleaf Drum | works, unrated | Now cast and used; the AI may tap a creature it wanted to attack or block with. |
 | Practiced Offense | works, unrated | Cast on itself every time; the choice of double strike vs lifelink uses generic logic; may be cast with only one creature out. |
 | Low-life tap-outs | not addressed | General AI behaviour (README), not card-specific. |
@@ -62,10 +60,43 @@ Starfield Shepherd, Daydream, Erode, Seam Rip, The Wondrous Wasp, Guiding Hydra,
 Sazh's Chocobo, Carnivorous Cultivator / Enroot, Mossborn Hydra, Earthbender Ascension, Sapling Nursery, Keen-Eyed Curator,
 Surrak, Lumbering Worldwagon (crewed and attacked 25 times in 400 games), Demolition Field (casts and targets look sensible; play quality not judged move by move).
 
+## Second pass: the landfall cards (2026-12-26)
+
+Patch: `patches/forge-landfall-ai.patch`, applied after the other two. It includes `LandfallDeckAiTest` (13 tests, 11 fail
+without the patch). "Before" is the first pass above: 100 default and 60 Monte Carlo traced games; "after" is 400 and 200.
+
+| Card | Cause | Fix | Before -> after (default / Monte Carlo) |
+|---|---|---|---|
+| Mightform Harmonizer | Both AIs cast every creature after combat unless told otherwise, so its lands came too late; Monte Carlo also held the fetchlands until it was cast. It was often warped in after combat, for nothing | With an attacker and a land still to come: cast it first, then the land, then crack fetchlands before combat. With no attacker, fetchlands wait. No warp without a pump to use | pumps before combat per game: 1.20 -> 2.07 / 0.43 -> 1.95 |
+| Ba Sing Se | Two problems: counters always went on a new land, and the AI often tapped that same land to pay the cost, so its haste was wasted | The animated land pays last. Spread while a 2/2 can attack safely, otherwise grow the land that already has counters. Its own lost mana is counted | target tapped for the cost: 73 of 99 -> 23 of 181 / 27 of 50 -> 15 of 93 |
+| Defend the Rider | The token mode was always acceptable, so the card was gone before a removal spell came | Token only to chump when life is in danger, or at the opponent's end step when the card is spare | casts that protect something: 4 of 32 -> 55 of 72 / 9 of 25 -> 25 of 40 |
+| Icetill Explorer | The loop already worked: the extra land drop was used on nearly every turn. It came down after combat, and often replayed a Forest over a fetchland | Cast before the lands; play fetchlands first and from the graveyard first; stop with 6 cards left in the library | fetchland cracks per game: 2.34 -> 3.25 / 2.38 -> 3.13 |
+
+The Harmonizer counts here include the last turn of each game, which `audit_logs.py` used to leave out, so they are not
+comparable with the first pass's 0.20 per game.
+
+Spreading Ba Sing Se's counters is less risky than the first pass assumed: an earthbent land that dies or is exiled comes back.
+
+### Effect on results
+
+| Momo's win rate vs Landfall | first pass | second pass |
+|---|---|---|
+| default AI, 400 games | 50.0% [45.1, 54.9] | **27.3%** [23.1, 31.8] |
+| Monte Carlo AI, 200 games | 51.0% [44.1, 57.8] | **30.0%** [24.1, 36.7] |
+
+Against the other seven gauntlet decks as of PR 2 (24 games each, default AI), Landfall went from 113 of 168 wins (67%) to
+144 of 168 (86%). **Do not read this as Landfall's real strength.** It is now the only deck whose cards have had two rounds of
+fixes, so its opponents are probably still played worse than it is. `meta/standard/MATRIX.md` predates this patch.
+
+Some of the gain applies to any deck with landfall permanents; other decks' plays are not meant to change.
+
+Forge's own AI tests (`forge.ai.**`, 2,989): 2 fail, with or without this patch. Both assert that Springleaf Drum is marked
+`AI:RemoveDeck:All`, the flag the first pass removes on purpose.
+
 ## How to reproduce
 
     cd forge && git checkout 33d18006
-    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch
+    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch
     # build as in README, then:
     MTGSIM_TRACE=/tmp/trace python3 simulate.py decks/azorius_momo.dck decks/mono_green_landfall.dck -n 400 -w 4 --seed 7
     python3 tools/audit_logs.py /tmp/trace                      # per-card behaviour counts
@@ -77,5 +108,5 @@ Forge checkout that `run/res` points at.
 ## Next steps for reliability
 
 1. Send the mulligan, `KWChoice` and `Double` fixes upstream to Card-Forge; they are general bugs, not deck-specific.
-2. Make MC play lands before combat when a landfall payoff is out.
+2. Hold a mana open for Defend the Rider when casting creatures.
 3. Add the audit to every new matchup: run 40 traced games, flag any main-deck card that is never cast or never activated.

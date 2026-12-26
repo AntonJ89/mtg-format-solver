@@ -15,6 +15,12 @@ def card(s):
     return re.sub(r" \(\d+\)", "", s).strip()
 
 
+def count_harmonizer(targets, attackers, st):
+    for tgt, _ in targets:
+        st["harm_trig_precombat"] += 1
+        st["harm_trig_precombat_target_attacked"] += tgt in attackers
+
+
 def audit(path, st):
     turn, active, turn_of = 0, None, {}
     bf = {"A": collections.Counter(), "B": collections.Counter()}  # rough: creatures/enchantments cast & alive
@@ -22,23 +28,26 @@ def audit(path, st):
     attackers_this_turn = set()
     harm_targets = []
     precombat = False
+    paid = []  # lands and creatures tapped for mana since the last phase change
     st["games"] += 1
     for line in open(path, encoding="utf-8", errors="replace"):
         typ, _, msg = line.rstrip("\n").partition("\t")
         if typ == "TURN":
             m = re.match(r"Turn (\d+) \((\w+)\)", msg)
             if m:
-                # resolve Harmonizer targets from the previous turn
-                for tgt, t in harm_targets:
-                    st["harm_trig_precombat"] += 1
-                    if tgt in attackers_this_turn:
-                        st["harm_trig_precombat_target_attacked"] += 1
+                count_harmonizer(harm_targets, attackers_this_turn, st)  # those of the previous turn
                 harm_targets, attackers_this_turn = [], set()
                 turn, active = int(m.group(1)), m.group(2)
                 turn_of.setdefault(active, 0)
                 turn_of[active] += 1
             continue
+        if typ == "MANA":
+            paid.append(msg.split(" - ", 1)[0])
+        if typ == "STACK_RESOLVE" and msg.startswith("Defend the Rider"):
+            st["defend_token" if "Create a 1/1" in msg else "defend_protects"] += 1
+            continue
         if typ == "PHASE":
+            paid = []
             precombat = msg.endswith("Main phase, precombat") or msg.endswith("Upkeep step") or msg.endswith("Draw step")
             continue
         if typ == "MULLIGAN":
@@ -64,6 +73,7 @@ def audit(path, st):
         m = re.match(r"B activated Ba Sing Se targeting \[(.+)\]", msg)
         if typ == "STACK_ADD" and m:
             st["basingse_earthbend"] += 1
+            st["basingse_target_tapped_for_cost"] += m.group(1) in paid[-5:]
             if card(m.group(1)) == "Ba Sing Se":
                 st["basingse_targets_self"] += 1
             continue
@@ -73,6 +83,7 @@ def audit(path, st):
                 harm_targets.append((card(m.group(1)), turn))
             else:
                 st["harm_trig_not_precombat"] += 1
+                st["harm_trig_opponents_turn"] += active != "B"
             continue
         if typ == "COMBAT" and "assigned" in msg and "to attack" in msg:
             who = msg.split()[0]
@@ -85,6 +96,7 @@ def audit(path, st):
             continue
         if typ == "MANA" and "Springleaf Drum" in msg:
             st["drum_mana"] += 1
+    count_harmonizer(harm_targets, attackers_this_turn, st)  # the last turn of the game, often the lethal one
 
 
 def main():

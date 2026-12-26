@@ -16,6 +16,8 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 - `sideboard.py`, `sideboards/standard.json` : the sideboard plans, and tools to view and check them.
 - `tools/plan_value.py` : measures whether each sideboard plan raises the win rate.
 - `tests/` : `python3 -m unittest discover tests`.
+- `patches/forge-landfall-ai.patch` : second pass for the landfall deck (Harmonizer, Ba Sing Se, Defend the Rider, Icetill Explorer),
+  applied after the two above.
 - `tools/audit_logs.py` : counts per-card AI behaviour (casts, earthbends, fetch cracks, Harmonizer targets, mulligans)
   from game logs written with `MTGSIM_TRACE=<dir>`.
 - `runner/src/mtgsim/MulliganProbe.java` : asks the AI to keep or mulligan random opening hands and prints the keep rate by land count.
@@ -26,7 +28,7 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 
 ## Setup (Linux, JDK 17+, Maven)
     git clone --depth 1 https://github.com/Card-Forge/forge.git && cd forge
-    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch
+    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch
     mvn -B -q -T 4 -pl forge-gui-desktop -am -DskipTests -Dcheckstyle.skip package     # ~3 min first time
     cp forge-gui-desktop/target/forge-gui-desktop-*-jar-with-dependencies.jar ../mtgsim/forge.jar
     cd ../mtgsim && mkdir -p run && ln -sfn ../forge/forge-gui/res run/res

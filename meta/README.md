@@ -3,10 +3,10 @@
 Turns recent tournament decklists into a meta share table and a set of Forge `.dck` files, one per top
 archetype, to simulate candidate decks against.
 
-    # 1. fetch (mtgo.com directly; or --source cache where mtgo.com is unreachable)
-    python3 meta/fetch_decklists.py --format standard --since 2026-11-17 -o data/standard_decks.jsonl
+    # 1. fetch (the GitHub mirror, then mtgo.com for the events it doesn't have yet)
+    python3 meta/fetch_decklists.py --format standard --source both --since 2026-11-19 -o data/standard_decks.jsonl
     # 2. label, cluster, write META.md / meta_share.csv / gauntlet/*.dck
-    python3 meta/archetypes.py data/standard_decks.jsonl --forge-res run/res --top 8 --out meta/standard
+    python3 meta/archetypes.py data/standard_decks.jsonl --forge-res run/res --top 11 --share-since 2026-12-05 --out meta/standard
     # 3. round robin the gauntlet with traced games, then audit every card
     python3 meta/run_gauntlet.py meta/standard/gauntlet -n 24 -w 4 --out runs/gauntlet_rr
     python3 tools/card_audit.py runs/gauntlet_rr --gauntlet meta/standard/gauntlet --forge-res run/res --out meta/standard/AUDIT.md
@@ -16,8 +16,9 @@ Everything is standard-library Python 3.9+ plus git. `run/res` is the Forge reso
 ## Sources
 | Source | What | Notes |
 |---|---|---|
-| `mtgo` (default) | www.mtgo.com/decklists event pages; each embeds `window.MTGO.decklists.data` JSON | Official Wizards/Daybreak publication. No robots.txt restrictions (checked 2026-12-20). The fetcher sleeps 1 s between pages and sends an identifying User-Agent. |
+| `mtgo` (default) | www.mtgo.com/decklists event pages; each embeds `window.MTGO.decklists.data` JSON | Official Wizards/Daybreak publication. No robots.txt restrictions (checked 2026-12-20). Requests are sequential, 1 s apart, with an identifying User-Agent. The site is slow at times and then answers with an empty event list or redirects an event to the index page; the fetcher retries those, keeps good pages in `~/.cache/mtgo-decklists`, and exits non-zero naming any event it could not get. |
 | `cache` | [Jiliac/MTGODecklistCache](https://github.com/Jiliac/MTGODecklistCache), a daily public mirror of the same mtgo.com pages plus melee.gg and topdeck.gg events | For sandboxes that can reach GitHub but not mtgo.com. Lags a few days. Adds paper events (RCQs, NRG, etc.). |
+| `both` | the mirror, plus mtgo.com for events the mirror lacks | Recommended for a refresh: few requests to mtgo.com, and current to the day. |
 
 Not used: MTGGoldfish and mtgdecks.net (robots.txt disallows automated fetching).
 MTGO 5-0 league lists are skipped by default (`--leagues` to include): MTGO publishes only a small curated sample of them.
@@ -31,6 +32,10 @@ MTGO 5-0 league lists are skipped by default (`--leagues` to include): MTGO publ
    threshold 0.55). A cluster with ≥3% of all lists is reported as `<Colours> <signature card> (new)`, where the
    signature card is the spell most over-represented in the cluster. This catches decks the rule files have not caught up with.
 
+Cluster names are kept from the previous run (`labels.jsonl` in `--out`) when most of the same lists are in the cluster,
+so a refresh doesn't rename a deck. `--share-since` counts shares and picks lists from a recent window only, while
+older lists still help the clustering.
+
 The representative list of each archetype is its **medoid**: the real 75 with the highest mean cosine similarity to the
 other lists of the archetype (ties: better finish), preferring lists whose main deck exists in Forge. Real lists, not
 averaged ones, so card counts stay legal and coherent.
@@ -42,7 +47,27 @@ averaged ones, so card counts stay legal and coherent.
 - Forge may not have scripts for the newest cards (see "Cards not found in Forge" in META.md). Lists with them
   cannot be simulated as registered; the medoid step avoids them where it can.
 
-## First run: Standard, 2026-11-19 to 2026-12-13 (`meta/standard/`)
+## Current run: Standard, 2026-12-05 to 2026-12-25 (`meta/standard/`)
+
+Data: 1,877 lists from 64 events since Nov 19 (mirror up to Dec 20, mtgo.com directly for Dec 21 to 25). Shares count only
+the 874 lists from Dec 5 on, so they show the current field. mtgo.com has the bracket but no decklists for the
+Dec 21 Challenge 32, so that event is missing. The direct parser and the mirror gave identical decks, ranks and records
+on the two events checked in both (58 lists).
+
+- [META.md](standard/META.md): 4c Control 11.2%, Azorius Momo 10.9%, Jund Sacrifice 10.5%, Mono-Green Landfall 7.1%,
+  Dimir Uldaros Theorix 6.9%, Mono-Red Aggro 5.4%, Izzet Spellementals 4.8%, Lifegain 4.2%, Dimir Midrange 3.8%,
+  Selesnya Ouroboroid 3.2%, Azorius Countersculpt 3.0%.
+- The gauntlet has 11 decks: Mono-Red Aggro, Izzet Spellementals and Lifegain joined the first run's eight.
+- The Azorius Momo list has one sideboard card Forge lacks (Detect Intrusion); it only matters for Bo3.
+- [AUDIT_2026-12-26.md](standard/AUDIT_2026-12-26.md): 216 games (8 per pair) of the three new decks against each other and the
+  rest, default AI, before the control-card fixes. All 11 decks load and every game finished. In the new decks the only
+  never-cast card is Salt Vampire (2 in Lifegain). Mono-Red won 53/80, Lifegain 47/80, Izzet Spellementals 28/80; Izzet has the best
+  real match record of the 11 (62%), so its result here is probably AI play, which has not been investigated.
+- MATRIX.md and AUDIT.md still show the first run's 8 decks. Re-run the full round robin (55 pairs) after the AI fixes land.
+
+## First run: Standard, 2026-11-19 to 2026-12-13
+
+The tables of this run are in git history (commit 698bcb7); links below point to the current files.
 
 Data: 1,393 lists from 48 events (MTGO Challenges, Last Chance and Showcase events, plus 167 paper lists from
 melee.gg), fetched through the MTGODecklistCache mirror because this run's sandbox could not reach mtgo.com.
