@@ -1,0 +1,12 @@
+Azorius Momo  vs  Dimir Uldaros Theorix (new), best of 3
+A Azorius Momo: +2 No More Lies, 1 The Theorist, Jace Beleren, 1 Sphinx of False Conclusions  -1 Seam Rip, 1 Nurturing Pixie, 2 Practiced Offense
+B Dimir Uldaros Theorix (new): +1 M.O.D.O.K.  -1 Three Steps Ahead
+matches played: 12 (requested 12), 28 games, status: {'ok': 28}; drawn matches counted out: 0
+wall time 96s with 1 workers
+Azorius Momo matches     10/12     83.3%  95% CI [55.2%, 95.3%]
+  game 1                 10/12     83.3%  95% CI [55.2%, 95.3%]
+  sideboarded games      11/16     68.8%  95% CI [44.4%, 85.8%]
+  A on the play           7/11     63.6%  95% CI [35.4%, 84.8%]
+  A on the draw          14/17     82.4%  95% CI [59.0%, 93.8%]
+player on the play       10/28     35.7%  95% CI [20.7%, 54.2%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

@@ -1,0 +1,12 @@
+Dimir Uldaros Theorix (new)  vs  Izzet Spellementals, best of 3
+A Dimir Uldaros Theorix (new): +2 Duress, 1 Disdainful Stroke, 1 Ghost Vacuum, 1 Negate, 2 Flashfreeze  -4 Requiting Hex, 1 Deadly Cover-Up, 2 The Theorist, Jace Beleren
+B Izzet Spellementals: +1 Disdainful Stroke, 1 Ghost Vacuum, 1 Negate, 3 Colorstorm Stallion  -2 Impractical Joke, 3 Burst Lightning, 1 Anthropological Mission
+matches played: 12 (requested 12), 32 games, status: {'ok': 32}; drawn matches counted out: 0
+wall time 170s with 1 workers
+Dimir Uldaros Theorix (new) matches    6/12     50.0%  95% CI [25.4%, 74.6%]
+  game 1                  6/12     50.0%  95% CI [25.4%, 74.6%]
+  sideboarded games      10/20     50.0%  95% CI [29.9%, 70.1%]
+  A on the play           8/16     50.0%  95% CI [28.0%, 72.0%]
+  A on the draw           8/16     50.0%  95% CI [28.0%, 72.0%]
+player on the play       16/32     50.0%  95% CI [33.6%, 66.4%]
+game 1 winner wins match    6/12     50.0%  95% CI [25.4%, 74.6%]

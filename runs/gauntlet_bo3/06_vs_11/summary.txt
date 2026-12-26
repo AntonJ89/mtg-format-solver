@@ -1,0 +1,12 @@
+Mono-Red Aggro  vs  Azorius Countersculpt (new), best of 3
+A Mono-Red Aggro: +2 The Legend of Roku, 2 Hexing Squelcher  -4 Burst Lightning
+B Azorius Countersculpt (new): +1 Erode, 1 Spell Snare, 1 Captain Marvel, Earth's Protector, 1 Settle the Wreckage  -3 Jace's Machinations, 1 Consult the Star Charts
+matches played: 12 (requested 12), 28 games, status: {'ok': 28}; drawn matches counted out: 0
+wall time 121s with 1 workers
+Mono-Red Aggro matches   11/12     91.7%  95% CI [64.6%, 98.5%]
+  game 1                 11/12     91.7%  95% CI [64.6%, 98.5%]
+  sideboarded games      12/16     75.0%  95% CI [50.5%, 89.8%]
+  A on the play           8/10     80.0%  95% CI [49.0%, 94.3%]
+  A on the draw          15/18     83.3%  95% CI [60.8%, 94.2%]
+player on the play       11/28     39.3%  95% CI [23.6%, 57.6%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

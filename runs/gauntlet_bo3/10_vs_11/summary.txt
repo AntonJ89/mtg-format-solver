@@ -1,0 +1,12 @@
+Selesnya Ouroboroid (new)  vs  Azorius Countersculpt (new), best of 3
+A Selesnya Ouroboroid (new): +3 Storm, Windrider, 1 Jennifer Walters, 1 Get Lost  -1 Meltstrider's Resolve, 1 Seam Rip, 1 Guiding Hydra, 1 Lavaspur Boots, 1 Gene Pollinator
+B Azorius Countersculpt (new): +1 Erode, 1 Spell Snare, 1 Settle the Wreckage, 1 Captain Marvel, Earth's Protector  -3 Jace's Machinations, 1 Consult the Star Charts
+matches played: 12 (requested 12), 30 games, status: {'ok': 30}; drawn matches counted out: 0
+wall time 103s with 1 workers
+Selesnya Ouroboroid (new) matches    9/12     75.0%  95% CI [46.8%, 91.1%]
+  game 1                 11/12     91.7%  95% CI [64.6%, 98.5%]
+  sideboarded games       9/18     50.0%  95% CI [29.0%, 71.0%]
+  A on the play          10/13     76.9%  95% CI [49.7%, 91.8%]
+  A on the draw          10/17     58.8%  95% CI [36.0%, 78.4%]
+player on the play       17/30     56.7%  95% CI [39.2%, 72.6%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

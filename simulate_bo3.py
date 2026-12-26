@@ -49,8 +49,14 @@ def run_worker(args, first, count, out, specs):
     cmd = ["java", "-Xmx3g", "-Djava.awt.headless=true", "-cp", f"{CLASSES}:{JAR}", "mtgsim.MatchRunner",
            os.path.abspath(args.deckA), os.path.abspath(args.deckB), str(count), str(first), str(args.seed),
            str(args.timeout), out, args.mc or "default"] + specs
-    with open(out + ".log", "w") as log:
-        return subprocess.run(cmd, cwd=RUNDIR, stdout=log, stderr=subprocess.STDOUT).returncode
+    for _ in range(2):  # parallel workers can collide creating ~/.forge on a fresh machine (see simulate.py)
+        if os.path.exists(out):
+            os.remove(out)
+        with open(out + ".log", "w") as log:
+            code = subprocess.run(cmd, cwd=RUNDIR, stdout=log, stderr=subprocess.STDOUT).returncode
+        if code == 0:
+            break
+    return code
 
 
 def report(matches, a, b):
@@ -99,8 +105,6 @@ def main():
         for i, count in enumerate(per):
             if count:
                 part = f"{out}.part{i}"
-                if os.path.exists(part):
-                    os.remove(part)
                 jobs.append((part, ex.submit(run_worker, args, first, count, part, specs)))
                 first += count
     wall = time.time() - t0
@@ -112,8 +116,9 @@ def main():
                 print(f"WARNING: a worker failed, see {part}.log", file=sys.stderr)
             if os.path.exists(part):
                 for line in open(part):
-                    matches.append(json.loads(line))
-                    f.write(line)
+                    m = {"deck_a": os.path.basename(args.deckA), "deck_b": os.path.basename(args.deckB), **json.loads(line)}
+                    matches.append(m)
+                    f.write(json.dumps(m) + "\n")
     games = [g for m in matches for g in m["games"]]
     status = dict(collections.Counter(g["status"] for g in games))
     print(f"matches played: {len(matches)} (requested {args.n}), {len(games)} games, status: {status}; "

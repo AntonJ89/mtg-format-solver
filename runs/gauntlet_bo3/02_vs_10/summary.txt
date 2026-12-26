@@ -1,0 +1,12 @@
+Azorius Momo  vs  Selesnya Ouroboroid (new), best of 3
+A Azorius Momo: +3 Seam Rip, 1 Pyrrhic Strike  -1 Nurturing Pixie, 1 Guiding Hydra, 1 Daydream, 1 Springleaf Drum
+B Selesnya Ouroboroid (new): +3 Storm, Windrider, 1 Erode, 1 Get Lost, 2 Sheltered by Ghosts  -1 Guiding Hydra, 1 Lavaspur Boots, 2 Surrak, Elusive Hunter, 1 Gene Pollinator, 2 Leatherhead, Swamp Stalker
+matches played: 12 (requested 12), 30 games, status: {'ok': 30}; drawn matches counted out: 0
+wall time 73s with 1 workers
+Azorius Momo matches      5/12     41.7%  95% CI [19.3%, 68.0%]
+  game 1                  8/12     66.7%  95% CI [39.1%, 86.2%]
+  sideboarded games       5/18     27.8%  95% CI [12.5%, 50.9%]
+  A on the play           7/16     43.8%  95% CI [23.1%, 66.8%]
+  A on the draw           6/14     42.9%  95% CI [21.4%, 67.4%]
+player on the play       15/30     50.0%  95% CI [33.2%, 66.8%]
+game 1 winner wins match    9/12     75.0%  95% CI [46.8%, 91.1%]

@@ -1,0 +1,12 @@
+Mono-Red Aggro  vs  Selesnya Ouroboroid (new), best of 3
+A Mono-Red Aggro: +2 Torch the Tower, 1 Sear, 1 Impractical Joke  -2 Manifold Mouse, 2 Emberheart Challenger
+B Selesnya Ouroboroid (new): +1 Erode, 1 Seam Rip, 1 Get Lost, 2 Sheltered by Ghosts  -1 Guiding Hydra, 1 Lavaspur Boots, 2 Leatherhead, Swamp Stalker, 1 Brightglass Gearhulk
+matches played: 12 (requested 12), 32 games, status: {'ok': 32}; drawn matches counted out: 0
+wall time 118s with 1 workers
+Mono-Red Aggro matches    4/12     33.3%  95% CI [13.8%, 60.9%]
+  game 1                  4/12     33.3%  95% CI [13.8%, 60.9%]
+  sideboarded games       8/20     40.0%  95% CI [21.9%, 61.3%]
+  A on the play           8/18     44.4%  95% CI [24.6%, 66.3%]
+  A on the draw           4/14     28.6%  95% CI [11.7%, 54.6%]
+player on the play       18/32     56.2%  95% CI [39.3%, 71.8%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

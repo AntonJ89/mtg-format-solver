@@ -1,0 +1,12 @@
+Jund Sacrifice  vs  Selesnya Ouroboroid (new), best of 3
+A Jund Sacrifice: +2 Fire Magic, 1 Bitter Triumph  -1 Tarrian's Journal, 1 The Ooze, 1 Lively Dirge
+B Selesnya Ouroboroid (new): +1 Seam Rip, 1 Erode, 1 Get Lost, 2 Sheltered by Ghosts  -1 Guiding Hydra, 1 Lavaspur Boots, 1 Gene Pollinator, 2 Surrak, Elusive Hunter
+matches played: 12 (requested 12), 28 games, status: {'ok': 28}; drawn matches counted out: 0
+wall time 90s with 1 workers
+Jund Sacrifice matches    1/12      8.3%  95% CI [ 1.5%, 35.4%]
+  game 1                  2/12     16.7%  95% CI [ 4.7%, 44.8%]
+  sideboarded games       3/16     18.8%  95% CI [ 6.6%, 43.0%]
+  A on the play           3/18     16.7%  95% CI [ 5.8%, 39.2%]
+  A on the draw           2/10     20.0%  95% CI [ 5.7%, 51.0%]
+player on the play       11/28     39.3%  95% CI [23.6%, 57.6%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

@@ -1,0 +1,12 @@
+Mono-Red Aggro  vs  Dimir Midrange, best of 3
+A Mono-Red Aggro: +2 Torch the Tower, 1 Sear, 1 Impractical Joke  -2 Manifold Mouse, 2 Emberheart Challenger
+B Dimir Midrange: +1 Flashfreeze, 1 Requiting Hex, 1 Shoot the Sheriff, 1 Spell Snare, 1 Strategic Betrayal  -1 Wan Shi Tong, Librarian, 1 The Wondrous Wasp, 2 Kaito, Bane of Nightmares, 1 Enduring Curiosity
+matches played: 12 (requested 12), 27 games, status: {'ok': 27}; drawn matches counted out: 0
+wall time 118s with 1 workers
+Mono-Red Aggro matches   12/12    100.0%  95% CI [75.8%, 100.0%]
+  game 1                  9/12     75.0%  95% CI [46.8%, 91.1%]
+  sideboarded games      15/15    100.0%  95% CI [79.6%, 100.0%]
+  A on the play           7/9      77.8%  95% CI [45.3%, 93.7%]
+  A on the draw          17/18     94.4%  95% CI [74.2%, 99.0%]
+player on the play        8/27     29.6%  95% CI [15.9%, 48.5%]
+game 1 winner wins match    9/12     75.0%  95% CI [46.8%, 91.1%]
