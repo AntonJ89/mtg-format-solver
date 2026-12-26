@@ -151,14 +151,17 @@ def report(history, real_doc, names):
         md.append(f"| {names.get(d, d)} | {pct(r['sim'])}% | {pct(r['real'])}% | {pts(r['sim'] - r['real'])} | "
                   f"+/-{pct(Z * math.hypot(r['sim_se'], r['real_se']))} | {verdict(r)} |")
     md += ["", "## History", "",
-           "Every row uses today's real records. The change is measured only over decks that a run shares with the "
-           "previous one of the same kind (best-of-1 or best-of-3). A range that spans 0 means no measurable change.", "",
+           "Every row uses today's real records. The change is against the previous run of the same kind (best-of-1 or "
+           "best-of-3), and only when both played the same decks, because a win rate depends on the opponents. "
+           "A range that spans 0 means no measurable change.", "",
            "| Date | Run | Decks | Average gap | Noise floor | Correlation | Change (95% range) |", "|---|---|---|---|---|---|---|"]
     prev = {}
     for h in history:
         k = with_real(h, real)
         t, c = summary(k), "-"
-        if h["bo3"] in prev:
+        if h["bo3"] in prev and set(prev[h["bo3"]]) != set(k):
+            c = "different decks"
+        elif h["bo3"] in prev:
             p, lo, hi, n = change(prev[h["bo3"]], k)
             c = f"{pts(p)} ({pts(lo)} to {pts(hi)}, {n} decks)"
         prev[h["bo3"]] = k

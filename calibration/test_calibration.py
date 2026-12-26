@@ -73,6 +73,14 @@ class Score(unittest.TestCase):
         p, lo, hi, n = score.change(run(0.1), run(0.1))
         self.assertTrue(p == 0 and lo < 0 < hi)
 
+    def test_runs_with_different_decks_are_not_compared(self):
+        real = dict(window=["a", "b"], archetypes={d: dict(real=0.5, se=0.05) for d in "xyz"})
+        run = lambda label, decks: dict(date="d", label=label, bo3=False, source="s", total=1,
+                                        decks={d: dict(sim=s, se=0.02, games=9) for d, s in zip(decks, (0.4, 0.5, 0.6))})
+        rows = score.report([run("r1", "xy"), run("r2", "xyz"), run("r3", "xyz")], real, {}).splitlines()
+        self.assertIn("different decks", next(r for r in rows if "| r2 |" in r))
+        self.assertIn("3 decks", next(r for r in rows if "| r3 |" in r))
+
 
 if __name__ == "__main__":
     unittest.main()
