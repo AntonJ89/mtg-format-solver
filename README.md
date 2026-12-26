@@ -18,6 +18,8 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
   Seasoned Cryomancer, Meltstrider's Resolve), applied last. See `CONTROL_CARDS.md`.
 - `tools/audit_logs.py` : counts per-card AI behaviour (casts, earthbends, fetch cracks, Harmonizer targets, mulligans)
   from game logs written with `MTGSIM_TRACE=<dir>`.
+- `calibration/` : scores simulated win rates against real MTGO match records and tracks the gap after every change.
+  Latest score: `calibration/REPORT.md`.
 - `runner/src/mtgsim/MulliganProbe.java` : asks the AI to keep or mulligan random opening hands and prints the keep rate by land count.
 - `forge-forced-starting-player.patch` : 16-line patch to Forge (GameRules + GameAction) adding
   `setForcedStartingPlayer(i)`, needed because Forge's AI always chooses to play first after a random coin flip.
