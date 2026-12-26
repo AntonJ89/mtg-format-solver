@@ -38,7 +38,7 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 Forge commit tested: 080a311d (2026-12-18) for the first table below; 33d18006 (2026-12-19) for the reliability audit.
 
 ## Best of 3
-    python3 simulate_bo3.py meta/standard/gauntlet/03_azorius_momo.dck meta/standard/gauntlet/05_mono_green_landfall.dck -n 100
+    python3 simulate_bo3.py meta/standard/gauntlet/02_azorius_momo.dck meta/standard/gauntlet/04_mono_green_landfall.dck -n 100
     python3 meta/run_gauntlet.py meta/standard/gauntlet --bo3 -n 16 -j 4 -w 1 --out runs/gauntlet_bo3
     python3 sideboard.py show deck.dck opponent.dck        # the swaps for one matchup
     python3 sideboard.py check meta/standard/gauntlet --forge-res run/res
