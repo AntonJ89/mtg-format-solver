@@ -30,6 +30,8 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
   and `misplays.py` counts blocks, races, discards and unspent mana that were plainly worse than another play.
 - `MTGSIM_AI_A`, `MTGSIM_AI_B` : pick each side's AI for `simulate.py`: `off` (heuristics), `mc`, `max` (Monte Carlo at full strength),
   `hybrid` or `full` (Forge's simulation AIs). Unset leaves Forge's default.
+- `patches/forge-ai-held-main-deck-cards.patch` : Nurturing Pixie, Jeskai Revelation, Together as One and Settle the Wreckage; applied last.
+  See `HELD_CARDS.md`.
 - `tools/audit_logs.py` : counts per-card AI behaviour (casts, earthbends, fetch cracks, Harmonizer targets, mulligans)
   from game logs written with `MTGSIM_TRACE=<dir>`.
 - `calibration/` : scores simulated win rates against real MTGO match records and tracks the gap after every change.
@@ -45,7 +47,7 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 order in `patches/series`; add new patches there. By hand:
 
     git clone --depth 1 https://github.com/Card-Forge/forge.git && cd forge
-    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch ../mtgsim/patches/forge-ai-control-cards.patch ../mtgsim/patches/forge-sideboard-cards-ai.patch ../mtgsim/patches/forge-ai-wasted-cards.patch ../mtgsim/patches/forge-speed.patch
+    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch ../mtgsim/patches/forge-ai-control-cards.patch ../mtgsim/patches/forge-sideboard-cards-ai.patch ../mtgsim/patches/forge-ai-wasted-cards.patch ../mtgsim/patches/forge-speed.patch ../mtgsim/patches/forge-ai-held-main-deck-cards.patch
     mvn -B -q -T 4 -pl forge-gui-desktop -am -DskipTests -Dcheckstyle.skip package     # ~3 min first time
     cp forge-gui-desktop/target/forge-gui-desktop-*-jar-with-dependencies.jar ../mtgsim/forge.jar
     cd ../mtgsim && mkdir -p run && ln -sfn ../forge/forge-gui/res run/res
