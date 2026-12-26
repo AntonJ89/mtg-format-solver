@@ -1,0 +1,566 @@
+diff --git a/forge-ai/src/main/java/forge/ai/SpellApiToAi.java b/forge-ai/src/main/java/forge/ai/SpellApiToAi.java
+index b3c62605..d0b32c58 100644
+--- a/forge-ai/src/main/java/forge/ai/SpellApiToAi.java
++++ b/forge-ai/src/main/java/forge/ai/SpellApiToAi.java
+@@ -92,6 +92,7 @@ public enum SpellApiToAi {
+             .put(ApiType.Earthbend, EarthbendAi.class)
+             .put(ApiType.Effect, EffectAi.class)
+             .put(ApiType.Encode, EncodeAi.class)
++            .put(ApiType.Empower, EmpowerAi.class)
+             .put(ApiType.Endure, EndureAi.class)
+             .put(ApiType.EndCombatPhase, EndTurnAi.class)
+             .put(ApiType.EndTurn, EndTurnAi.class)
+diff --git a/forge-ai/src/main/java/forge/ai/ability/AttachAi.java b/forge-ai/src/main/java/forge/ai/ability/AttachAi.java
+index 99cc2609..ece62ead 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/AttachAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/AttachAi.java
+@@ -1143,7 +1143,7 @@ public class AttachAi extends SpellAbilityAi {
+      */
+     // stCheck is EnchantedBy or EquippedBy; a static on the attached card
+     // says so through AffectedDefined$ or through the Affected$ text
+-    private static boolean affectsAttached(final StaticAbility stAb, final String stCheck) {
++    static boolean affectsAttached(final StaticAbility stAb, final String stCheck) {
+         final String defined = stAb.getParam("AffectedDefined");
+         if (defined != null) {
+             return defined.equals("EnchantedBy".equals(stCheck) ? "Enchanted" : "Equipped") || defined.startsWith("AttachedBy");
+@@ -1186,6 +1186,43 @@ public class AttachAi extends SpellAbilityAi {
+         return best;
+     }
+ 
++    /**
++     * For an Aura whose enters trigger makes the enchanted creature fight (Meltstrider's Resolve): the creature that wins the
++     * most valuable fight, or null if the Aura has no such trigger or no creature wins one.
++     */
++    private static Card bestAuraFighter(final Player ai, final List<Card> list, final Card aura) {
++        Card best = null;
++        int bestValue = 0;
++        for (final Trigger t : aura.getTriggers()) {
++            if (t.getMode() != TriggerType.ChangesZone || !"Card.Self".equals(t.getParam("ValidCard"))
++                    || !"Battlefield".equals(t.getParam("Destination"))) {
++                continue;
++            }
++            final SpellAbility fight = t.ensureAbility();
++            if (fight == null || fight.getApi() != ApiType.Fight || !"Enchanted".equals(fight.getParam("Defined"))) {
++                continue;
++            }
++            final SpellAbility check = fight.copy(ai);
++            final List<Card> victims = CardLists.getTargetableCards(ai.getOpponents().getCreaturesInPlay(), check);
++            for (final Card c : list) {
++                if (!c.isCreature() || !c.getController().equals(ai)) {
++                    continue;
++                }
++                final Card victim = FightAi.bestAuraFightVictim(c, aura, victims);
++                if (victim == null) {
++                    continue;
++                }
++                // the victim decides; between equal victims the better creature keeps the Aura
++                final int value = ComputerUtilCard.evaluateCreature(victim) * 1000 + ComputerUtilCard.evaluateCreature(c);
++                if (best == null || value > bestValue) {
++                    best = c;
++                    bestValue = value;
++                }
++            }
++        }
++        return best;
++    }
++
+     private static Card attachAIPumpPreference(final Player ai, final SpellAbility sa, final List<Card> list, final boolean mandatory, final Card attachSource) {
+         if ("SplinterTwin".equals(attachSource.getSVar("AttachAIPick"))) {
+             return attachAICopyEnabler(ai, list);
+@@ -1239,6 +1276,13 @@ public class AttachAi extends SpellAbilityAi {
+         }
+         list.removeAll(toRemove);
+ 
++        if (attachSource.isAura() && sa.isSpell()) {
++            final Card fighter = bestAuraFighter(ai, list, attachSource);
++            if (fighter != null) {
++                return fighter;
++            }
++        }
++
+         if (magnetList != null) {
+             // Look for Heroic triggers
+             if (magnetList.isEmpty() && sa.isSpell()) {
+diff --git a/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java b/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
+index 68fdeab2..2ddc0225 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
+@@ -608,7 +608,7 @@ public class ChangeZoneAi extends SpellAbilityAi {
+             } else {
+                 if (sa.canTarget(ai)) {
+                     sa.getTargets().add(ai);
+-                } else if (mandatory && sa.canTarget(opp)) {
++                } else if ((mandatory || takesFromOpponentsHand(ai, sa, origin)) && sa.canTarget(opp)) {
+                     sa.getTargets().add(opp);
+                 }
+             }
+@@ -641,12 +641,26 @@ public class ChangeZoneAi extends SpellAbilityAi {
+             }
+ 
+             if (list.isEmpty()) {
++                if (p != ai && sa.isTrigger() && sa.getHostCard().isCreature() && takesFromOpponentsHand(ai, sa, origin)) {
++                    continue; // nothing to take, but nothing lost either: the creature is still worth casting
++                }
+                 return new AiAbilityDecision(0, AiPlayDecision.MissingNeededCards);
+             }
+         }
+         return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+     }
+ 
++    /**
++     * "Look at target opponent's hand, you choose a card from it, exile it" (Salt Vampire): good for the AI even when the
++     * script doesn't say IsCurse$.
++     */
++    private static boolean takesFromOpponentsHand(final Player ai, final SpellAbility sa, final List<ZoneType> origin) {
++        return origin.size() == 1 && origin.contains(ZoneType.Hand) && "You".equals(sa.getParam("Chooser"))
++                && ai.equals(sa.getActivatingPlayer())
++                && sa.getTargetRestrictions() != null && sa.getTargetRestrictions().canOnlyTgtOpponent()
++                && !"Battlefield".equals(sa.getParam("Destination"));
++    }
++
+     // *********** Utility functions for Hidden ********************
+     /**
+      * <p>
+diff --git a/forge-ai/src/main/java/forge/ai/ability/EffectAi.java b/forge-ai/src/main/java/forge/ai/ability/EffectAi.java
+index 09eaa96d..234fc58f 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/EffectAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/EffectAi.java
+@@ -171,7 +171,7 @@ public class EffectAi extends SpellAbilityAi {
+                 AiController aic = ((PlayerControllerAi) ai.getController()).getAi();
+                 SpellAbility saCreature = aic.predictSpellToCastInMain2(ApiType.PermanentNoncreature);
+                 randomReturn = saCreature != null;
+-            } else if (logic.equals("Always")) {
++            } else if (logic.equals("Always") || logic.equals("AtOppEOT")) { // AtOppEOT is timed by checkPhaseRestrictions
+                 randomReturn = true;
+             } else if (logic.equals("CombatDamageToughness")) {
+                 // The Kingpin of Crime: pay life when the attackers that deal damage equal to their toughness add real damage (#10922)
+diff --git a/forge-ai/src/main/java/forge/ai/ability/EmpowerAi.java b/forge-ai/src/main/java/forge/ai/ability/EmpowerAi.java
+new file mode 100644
+index 00000000..455063a1
+--- /dev/null
++++ b/forge-ai/src/main/java/forge/ai/ability/EmpowerAi.java
+@@ -0,0 +1,69 @@
++package forge.ai.ability;
++
++import java.util.Map;
++
++import forge.ai.AiAbilityDecision;
++import forge.ai.AiPlayDecision;
++import forge.ai.SpellAbilityAi;
++import forge.game.card.Card;
++import forge.game.card.CardCollection;
++import forge.game.card.CardLists;
++import forge.game.card.CardPredicates;
++import forge.game.card.CounterEnumType;
++import forge.game.phase.PhaseHandler;
++import forge.game.phase.PhaseType;
++import forge.game.player.Player;
++import forge.game.spellability.SpellAbility;
++import forge.game.zone.ZoneType;
++
++/**
++ * Empower [type] N: loyalty counters on a planeswalker token of that type, which is created first when there is none.
++ * It has no target and no downside, so it is always worth having.
++ */
++public class EmpowerAi extends SpellAbilityAi {
++
++    @Override
++    protected AiAbilityDecision checkApiLogic(final Player ai, final SpellAbility sa) {
++        final CardCollection tokens = CardLists.filter(ai.getCardsIn(ZoneType.Battlefield),
++                CardPredicates.isType(sa.getParam("Type")).and(CardPredicates.TOKEN));
++        // without a token a new one is made; with tokens that can't get loyalty counters nothing happens
++        if (tokens.isEmpty() || tokens.anyMatch(CardPredicates.canReceiveCounters(CounterEnumType.LOYALTY))) {
++            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
++        }
++        return new AiAbilityDecision(0, AiPlayDecision.DoesntImpactGame);
++    }
++
++    /**
++     * Theorist's Sanctum ({2}{U}, {T}): at the end of the opponent's turn, with the mana nothing else needed, never in the
++     * AI's own upkeep or main phase, where it would take the mana for the spells in hand.
++     */
++    @Override
++    protected boolean checkPhaseRestrictions(final Player ai, final SpellAbility sa, final PhaseHandler ph) {
++        if (isSorcerySpeed(sa, ai)) {
++            return !sa.isActivatedAbility() || ph.is(PhaseType.MAIN2, ai);
++        }
++        return ph.isPlayerNextTurn(ai) && ph.is(PhaseType.END_OF_TURN);
++    }
++
++    @Override
++    protected AiAbilityDecision doTriggerNoCost(final Player ai, final SpellAbility sa, final boolean mandatory) {
++        if (mandatory) {
++            return new AiAbilityDecision(50, AiPlayDecision.MandatoryPlay);
++        }
++        return checkApiLogic(ai, sa); // a trigger has no timing to choose
++    }
++
++    /** One planeswalker with a lot of loyalty survives attacks and reaches its better ability sooner than two small ones. */
++    @Override
++    protected Card chooseSingleCard(final Player ai, final SpellAbility sa, final Iterable<Card> options, final boolean isOptional,
++            final Player targetedPlayer, final Map<String, Object> params) {
++        final CardCollection able = CardLists.filter(options, CardPredicates.canReceiveCounters(CounterEnumType.LOYALTY));
++        Card best = null;
++        for (final Card c : able.isEmpty() ? options : able) {
++            if (best == null || c.getCounters(CounterEnumType.LOYALTY) > best.getCounters(CounterEnumType.LOYALTY)) {
++                best = c;
++            }
++        }
++        return best;
++    }
++}
+diff --git a/forge-ai/src/main/java/forge/ai/ability/FightAi.java b/forge-ai/src/main/java/forge/ai/ability/FightAi.java
+index 1cb5703d..65d58614 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/FightAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/FightAi.java
+@@ -10,6 +10,8 @@ import forge.game.card.CardLists;
+ import forge.game.player.Player;
+ import forge.game.spellability.AbilitySub;
+ import forge.game.spellability.SpellAbility;
++import forge.game.staticability.StaticAbility;
++import forge.game.staticability.StaticAbilityMode;
+ import forge.game.staticability.StaticAbilityMustTarget;
+ import forge.game.trigger.Trigger;
+ import forge.game.trigger.TriggerType;
+@@ -51,6 +53,19 @@ public class FightAi extends SpellAbilityAi {
+                     fighter1List.add(sa.getRootAbility().getTargetCard());
+                 }
+             }
++            if (fighter1List.isEmpty() && "Enchanted".equals(sa.getParam("Defined"))) {
++                // the Aura is still being cast (Meltstrider's Resolve): the creature it is aimed at will fight
++                final Card enchantTarget = source.getCastSA() == null ? null : source.getCastSA().getTargetCard();
++                if (enchantTarget == null) {
++                    return new AiAbilityDecision(0, AiPlayDecision.MissingNeededCards);
++                }
++                final Card victim = bestAuraFightVictim(enchantTarget, source, humCreatures);
++                if (victim == null) {
++                    return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
++                }
++                sa.getTargets().add(victim);
++                return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
++            }
+             if (fighter1List.isEmpty()) {
+                 return new AiAbilityDecision(0, AiPlayDecision.MissingNeededCards);
+             }
+@@ -168,6 +183,28 @@ public class FightAi extends SpellAbilityAi {
+         return new AiAbilityDecision(50, AiPlayDecision.MandatoryPlay);
+     }
+     
++    /**
++     * The best creature that {@code fighter} kills and survives once it wears {@code aura}, or null. The power and
++     * toughness the Aura gives count, because it is attached before its enters trigger resolves.
++     */
++    static Card bestAuraFightVictim(final Card fighter, final Card aura, final Iterable<Card> victims) {
++        int power = 0;
++        int toughness = 0;
++        for (final StaticAbility st : aura.getStaticAbilities()) {
++            if (st.checkMode(StaticAbilityMode.Continuous) && AttachAi.affectsAttached(st, "EnchantedBy")) {
++                power += AbilityUtils.calculateAmount(aura, st.getParam("AddPower"), st);
++                toughness += AbilityUtils.calculateAmount(aura, st.getParam("AddToughness"), st);
++            }
++        }
++        final CardCollection good = new CardCollection();
++        for (final Card victim : victims) {
++            if (canKill(fighter, victim, power) && !canKill(victim, fighter, -toughness)) {
++                good.add(victim);
++            }
++        }
++        return ComputerUtilCard.getBestCreatureAI(good);
++    }
++
+     /**
+      * Logic for evaluating fight effects
+      * @param ai controlling player
+diff --git a/forge-ai/src/main/java/forge/ai/ability/SurveilAi.java b/forge-ai/src/main/java/forge/ai/ability/SurveilAi.java
+index a3f3b358..799ed836 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/SurveilAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/SurveilAi.java
+@@ -1,8 +1,10 @@
+ package forge.ai.ability;
+ 
+ import forge.ai.*;
++import forge.game.ability.ApiType;
+ import forge.game.cost.Cost;
+ import forge.game.cost.CostPayLife;
++import forge.game.cost.CostRemoveCounter;
+ import forge.game.phase.PhaseHandler;
+ import forge.game.phase.PhaseType;
+ import forge.game.player.Player;
+@@ -67,6 +69,10 @@ public class SurveilAi extends SpellAbilityAi {
+             return new AiAbilityDecision(0, AiPlayDecision.MissingNeededCards);
+         }
+ 
++        if (loyaltyIsForDrawing(ai, sa)) {
++            return new AiAbilityDecision(0, AiPlayDecision.AnotherTime);
++        }
++
+         // Only Surveil for life when at decent amount of life remaining
+         final Cost cost = sa.getPayCosts();
+         if (cost != null && cost.hasSpecificCostType(CostPayLife.class)) {
+@@ -96,6 +102,26 @@ public class SurveilAi extends SpellAbilityAi {
+         return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+     }
+ 
++    /**
++     * An empowered Jace token has "[-1]: Surveil 1" and "[-3]: Draw a card". Draws wait for the second main phase, so the
++     * surveil would always come first and spend the loyalty the draw needs.
++     */
++    private static boolean loyaltyIsForDrawing(final Player ai, final SpellAbility sa) {
++        if (!sa.isPwAbility() || !sa.getPayCosts().hasSpecificCostType(CostRemoveCounter.class)
++                || !ai.canDraw() || ai.getCardsIn(ZoneType.Library).size() <= 4) { // DrawAi leaves the last cards alone
++            return false;
++        }
++        for (final SpellAbility other : sa.getHostCard().getSpellAbilities()) {
++            if (other.isPwAbility() && other.getApi() == ApiType.Draw && !other.usesTargeting()) {
++                other.setActivatingPlayer(ai);
++                if (other.canPlay()) {
++                    return true;
++                }
++            }
++        }
++        return false;
++    }
++
+     @Override
+     public boolean confirmAction(Player player, SpellAbility sa, PlayerActionConfirmMode mode, String message, Map<String, Object> params) {
+         return true;
+diff --git a/forge-gui-desktop/src/test/java/forge/ai/NeverCastCardsTest.java b/forge-gui-desktop/src/test/java/forge/ai/NeverCastCardsTest.java
+new file mode 100644
+index 00000000..d5d31b1d
+--- /dev/null
++++ b/forge-gui-desktop/src/test/java/forge/ai/NeverCastCardsTest.java
+@@ -0,0 +1,208 @@
++package forge.ai;
++
++import java.util.List;
++
++import org.testng.AssertJUnit;
++import org.testng.annotations.Test;
++
++import forge.game.Game;
++import forge.game.card.Card;
++import forge.game.card.CounterEnumType;
++import forge.game.phase.PhaseType;
++import forge.game.player.Player;
++import forge.game.spellability.SpellAbility;
++import forge.game.zone.ZoneType;
++
++/**
++ * Cards of Standard meta decks that the AI drew hundreds of times and never cast: Countersculpt, Jace's Machinations,
++ * Salt Vampire, Seasoned Cryomancer and Meltstrider's Resolve.
++ */
++public class NeverCastCardsTest extends AITest {
++
++    private Game game;
++    private Player ai;
++    private Player opp;
++
++    private void newGame() {
++        game = initAndCreateGame();
++        ai = game.getPlayers().get(1);
++        ai.setTeam(0);
++        opp = game.getPlayers().get(0);
++        opp.setTeam(1);
++        fillLibrary(ai, 10);
++        fillLibrary(opp, 10);
++    }
++
++    private void startAt(PhaseType phase, Player turn) {
++        game.getPhaseHandler().devModeSet(phase, turn);
++        game.getAction().checkStateEffects(true);
++    }
++
++    /** The name of the card the AI plays with priority now, or null. */
++    private String aiPlays() {
++        final List<SpellAbility> chosen = ((PlayerControllerAi) ai.getController()).getAi().chooseSpellAbilityToPlay();
++        return chosen == null || chosen.isEmpty() ? null : chosen.get(0).getHostCard().getName();
++    }
++
++    private int inZone(String name, ZoneType zone) {
++        return countCardsWithName(game, name, zone);
++    }
++
++    /** A five-drop: whether the AI counters a cheap spell is a dice roll of its profile. */
++    private void opponentCastsAngel() {
++        startAt(PhaseType.MAIN1, opp);
++        addCards("Plains", 5, opp);
++        final Card spell = addCardToZone("Serra Angel", opp, ZoneType.Hand);
++        final SpellAbility sa = spell.getFirstSpellAbility();
++        sa.setActivatingPlayer(opp);
++        AssertJUnit.assertTrue(ComputerUtil.handlePlayingSpellAbility(opp, sa, null));
++        AssertJUnit.assertFalse(game.getStack().isEmpty());
++    }
++
++    @Test
++    public void countersculptBeholdsAJaceInHand() {
++        newGame();
++        addCards("Island", 2, ai);
++        addCardToZone("Countersculpt", ai, ZoneType.Hand);
++        addCardToZone("The Theorist, Jace Beleren", ai, ZoneType.Hand);
++        opponentCastsAngel();
++        AssertJUnit.assertEquals("Countersculpt", aiPlays());
++    }
++
++    @Test
++    public void countersculptPaysOneWithoutAJace() {
++        newGame();
++        addCards("Island", 3, ai);
++        addCardToZone("Countersculpt", ai, ZoneType.Hand);
++        opponentCastsAngel();
++        AssertJUnit.assertEquals("Countersculpt", aiPlays());
++    }
++
++    @Test
++    public void countersculptNeedsTheAdditionalCost() {
++        newGame();
++        addCards("Island", 2, ai);
++        addCardToZone("Countersculpt", ai, ZoneType.Hand);
++        opponentCastsAngel();
++        AssertJUnit.assertNull(aiPlays());
++    }
++
++    @Test
++    public void jacesMachinationsAtTheEndOfTheOpponentsTurn() {
++        newGame();
++        addCards("Island", 3, ai);
++        addCardToZone("Jace's Machinations", ai, ZoneType.Hand);
++        startAt(PhaseType.END_OF_TURN, opp);
++        AssertJUnit.assertEquals("Jace's Machinations", aiPlays());
++        startAt(PhaseType.UPKEEP, opp);
++        AssertJUnit.assertNull(aiPlays());
++    }
++
++    @Test
++    public void theoristsSanctumEmpowersOnlyWithSpareMana() {
++        newGame();
++        addCards("Island", 3, ai);
++        addCard("Theorist's Sanctum", ai);
++        startAt(PhaseType.UPKEEP, ai);
++        AssertJUnit.assertNull(aiPlays());
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertNull(aiPlays());
++        startAt(PhaseType.END_OF_TURN, opp);
++        AssertJUnit.assertEquals("Theorist's Sanctum", aiPlays());
++    }
++
++    /** Four loyalty is a card now and a surveil later, not four turns of surveil. */
++    @Test
++    public void empoweredJaceDrawsWhileItCan() {
++        newGame();
++        final Card jace = addToken("u_empower_jace", ai);
++        jace.setCounters(CounterEnumType.LOYALTY, 4);
++        startAt(PhaseType.MAIN1, ai);
++        AssertJUnit.assertNull("wait for the draw in the second main phase", aiPlays());
++        startAt(PhaseType.MAIN2, ai);
++        gameLoopUntilNextPhase(game);
++        AssertJUnit.assertEquals(1, ai.getCardsIn(ZoneType.Hand).size());
++        AssertJUnit.assertEquals(1, jace.getCounters(CounterEnumType.LOYALTY));
++    }
++
++    @Test
++    public void empoweredJaceSurveilsWhenItCantDraw() {
++        newGame();
++        addToken("u_empower_jace", ai).setCounters(CounterEnumType.LOYALTY, 2);
++        startAt(PhaseType.MAIN1, ai);
++        String played = null;
++        for (int i = 0; i < 50 && played == null; i++) { // surveil at sorcery speed is a dice roll
++            played = aiPlays();
++        }
++        AssertJUnit.assertEquals("Jace Token", played);
++    }
++
++    @Test
++    public void saltVampireTakesACard() {
++        newGame();
++        addCards("Swamp", 2, ai);
++        addCardToZone("Salt Vampire", ai, ZoneType.Hand);
++        addCardToZone("Serra Angel", opp, ZoneType.Hand);
++        startAt(PhaseType.MAIN2, ai);
++        gameLoopUntilNextPhase(game);
++        AssertJUnit.assertEquals(1, inZone("Salt Vampire", ZoneType.Battlefield));
++        AssertJUnit.assertEquals(1, inZone("Serra Angel", ZoneType.Exile));
++        AssertJUnit.assertEquals("the opponent draws for the exiled card", 1, opp.getCardsIn(ZoneType.Hand).size());
++    }
++
++    @Test
++    public void saltVampireIsCastIntoAnEmptyHand() {
++        newGame();
++        addCards("Swamp", 2, ai);
++        addCardToZone("Salt Vampire", ai, ZoneType.Hand);
++        startAt(PhaseType.MAIN2, ai);
++        gameLoopUntilNextPhase(game);
++        AssertJUnit.assertEquals(1, inZone("Salt Vampire", ZoneType.Battlefield));
++    }
++
++    /** With as many targets as discarded nonland cards, and with fewer. */
++    @Test
++    public void seasonedCryomancerStunsWhatItCan() {
++        for (int creatures = 0; creatures <= 2; creatures++) {
++            newGame();
++            addCards("Island", 3, ai);
++            addCardToZone("Seasoned Cryomancer", ai, ZoneType.Hand);
++            final List<Card> bears = addCards("Grizzly Bears", creatures, opp);
++            startAt(PhaseType.MAIN2, ai);
++            gameLoopUntilNextPhase(game);
++            AssertJUnit.assertEquals(1, inZone("Seasoned Cryomancer", ZoneType.Battlefield));
++            for (final Card bear : bears) {
++                AssertJUnit.assertTrue(creatures + " creatures: tapped", bear.isTapped());
++                AssertJUnit.assertEquals(creatures + " creatures: stunned", 1, bear.getCounters(CounterEnumType.STUN));
++            }
++        }
++    }
++
++    @Test
++    public void meltstridersResolveWinsAFight() {
++        newGame();
++        addCards("Forest", 1, ai);
++        addCard("Llanowar Elves", ai);
++        addCard("Grizzly Bears", ai);
++        addCard("Hill Giant", ai); // 3/3: the only one that kills the 3/3 and lives
++        addCard("Centaur Courser", opp);
++        addCardToZone("Meltstrider's Resolve", ai, ZoneType.Hand);
++        startAt(PhaseType.MAIN2, ai);
++        gameLoopUntilNextPhase(game);
++        AssertJUnit.assertEquals(1, inZone("Meltstrider's Resolve", ZoneType.Battlefield));
++        AssertJUnit.assertEquals("Hill Giant", findCardWithName(game, "Meltstrider's Resolve").getEnchantingCard().getName());
++        AssertJUnit.assertEquals(0, inZone("Centaur Courser", ZoneType.Battlefield));
++    }
++
++    @Test
++    public void meltstridersResolveWaitsForAFightItWins() {
++        newGame();
++        addCards("Forest", 1, ai);
++        addCard("Grizzly Bears", ai);
++        addCard("Serra Angel", opp);
++        addCardToZone("Meltstrider's Resolve", ai, ZoneType.Hand);
++        startAt(PhaseType.MAIN2, ai);
++        gameLoopUntilNextPhase(game);
++        AssertJUnit.assertEquals(1, inZone("Meltstrider's Resolve", ZoneType.Hand));
++    }
++}
+diff --git a/forge-gui/res/cardsfolder/j/jaces_machinations.txt b/forge-gui/res/cardsfolder/j/jaces_machinations.txt
+index 2b7643bd..9930e8e8 100644
+--- a/forge-gui/res/cardsfolder/j/jaces_machinations.txt
++++ b/forge-gui/res/cardsfolder/j/jaces_machinations.txt
+@@ -1,7 +1,7 @@
+ Name:Jace's Machinations
+ ManaCost:2 U
+ Types:Instant
+-A:SP$ Effect | StaticAbilities$ InstantJace | SubAbility$ DBEmpower | SpellDescription$ Until end of turn, you may activate loyalty abilities of Jace planeswalkers you control on any player's turn any time you could cast an instant.
++A:SP$ Effect | AILogic$ AtOppEOT | StaticAbilities$ InstantJace | SubAbility$ DBEmpower | SpellDescription$ Until end of turn, you may activate loyalty abilities of Jace planeswalkers you control on any player's turn any time you could cast an instant.
+ SVar:InstantJace:Mode$ CastWithFlash | ValidCard$ Planeswalker.Jace+YouCtrl | ValidSA$ Activated.Loyalty | Caster$ You | Description$ You may activate loyalty abilities of Jace planeswalkers you control on any player's turn any time you could cast an instant.
+ SVar:DBEmpower:DB$ Empower | Type$ Jace | Num$ 8 | SpellDescription$ Empower Jace 8. (Put eight loyalty counters on a Jace token you control. If you don't control one, first create a blue Jace planeswalker token with "[-1]: Surveil 1" and "[-3]: Draw a card.")
+ DeckHints:Type$Jace
+diff --git a/forge-gui/res/cardsfolder/s/seasoned_cryomancer.txt b/forge-gui/res/cardsfolder/s/seasoned_cryomancer.txt
+index fa093559..82ad7556 100644
+--- a/forge-gui/res/cardsfolder/s/seasoned_cryomancer.txt
++++ b/forge-gui/res/cardsfolder/s/seasoned_cryomancer.txt
+@@ -5,7 +5,7 @@ PT:2/2
+ T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ When this creature enters, draw two cards, then discard two cards. When you discard one or more nonland cards this way, tap up to that many target creatures and put a stun counter on each of them.
+ SVar:TrigDraw:DB$ Draw | NumCards$ 2 | SubAbility$ DBDiscard
+ SVar:DBDiscard:DB$ Discard | NumCards$ 2 | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBImmediateTrig
+-SVar:DBImmediateTrig:DB$ ImmediateTrigger | ConditionDefined$ Remembered | RememberObjects$ RememberedCard | ConditionPresent$ Card.nonLand | Execute$ TrigTap | SubAbility$ DBCleanup| TriggerDescription$ When you discard one or more nonland cards this way, tap up to that many target creatures and put a stun counter on each of them.
++SVar:DBImmediateTrig:DB$ ImmediateTrigger | AILogic$ Always | ConditionDefined$ Remembered | RememberObjects$ RememberedCard | ConditionPresent$ Card.nonLand | Execute$ TrigTap | SubAbility$ DBCleanup| TriggerDescription$ When you discard one or more nonland cards this way, tap up to that many target creatures and put a stun counter on each of them.
+ SVar:TrigTap:DB$ Tap | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ X | SubAbility$ DBPutCounter
+ SVar:DBPutCounter:DB$ PutCounter | Defined$ Targeted | CounterType$ STUN | CounterNum$ 1
+ SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True

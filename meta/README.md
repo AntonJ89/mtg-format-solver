@@ -97,5 +97,7 @@ changed nothing in Standard. The mirror stops at Dec 13; re-run with `--source m
 | Wolverine, Fierce Fighter | Jund Sacrifice | 83 | 17 | not investigated |
 | Demolition Field | Mono-Green Landfall | 48 | 0 (5 activations) | script flagged `AI:RemoveDeck:Random` by Forge's authors |
 
+**Update 2026-12-26:** the first five are fixed (`../CONTROL_CARDS.md`), and the real causes differ from the guesses above.
+
 So the Azorius Countersculpt list plays with 7 dead cards, Dimir Uldaros Theorix with 6 and Dimir Midrange with 2. Their win rates in
 MATRIX.md are lower bounds until these are fixed; treat the control-vs-aggro gap as unreliable.
