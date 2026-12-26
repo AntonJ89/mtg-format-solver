@@ -58,7 +58,7 @@ on the two events checked in both (58 lists).
   Dimir Uldaros Theorix 6.9%, Mono-Red Aggro 5.4%, Izzet Spellementals 4.8%, Lifegain 4.2%, Dimir Midrange 3.8%,
   Selesnya Ouroboroid 3.2%, Azorius Countersculpt 3.0%.
 - The gauntlet has 11 decks: Mono-Red Aggro, Izzet Spellementals and Lifegain joined the first run's eight.
-- The 4c Control list has one sideboard card Forge lacks (Detect Intrusion).
+- The Azorius Momo list has one sideboard card Forge lacks (Detect Intrusion); it only matters for Bo3.
 
 ## First run: Standard, 2026-11-19 to 2026-12-13
 
