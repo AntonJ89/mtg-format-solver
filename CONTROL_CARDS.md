@@ -58,6 +58,29 @@ this patch. No crashes or timeouts.
 
 Raw games, matrix and audit: `results/control_cards/pr2_gauntlet*`. These predate the landfall fixes and the 11-deck gauntlet.
 
+## Results on the 11-deck gauntlet, all fixes combined
+
+1,320 games (24 per pair, 240 per deck, default AI), no crashes or timeouts. All five cards are cast in every deck that plays
+them, 58% to 99% of the copies seen. Each win rate is about ±6 points.
+
+| Deck | Games won |
+|---|---|
+| Mono-Green Landfall | 75% |
+| Lifegain | 62% |
+| Mono-Red Aggro | 62% |
+| Azorius Momo | 60% |
+| Selesnya Ouroboroid | 60% |
+| Azorius Countersculpt | 52% |
+| Dimir Midrange | 45% |
+| 4c Control | 37% |
+| Dimir Uldaros Theorix | 35% |
+| Izzet Spellementals | 32% |
+| Jund Sacrifice | 30% |
+
+There is no 11-deck run without this patch, so this shows where the decks stand now, not what the patch changed. The run was built
+without `forge-sideboard-cards-ai.patch`, which doesn't affect any main-deck card here. Matrix and audit: `meta/standard/MATRIX.md`
+and `meta/standard/AUDIT.md`. Per-game results: `results/control_cards/combined_11deck.jsonl`.
+
 ## Tests
 
 `NeverCastCardsTest` (in the patch, under `forge-gui-desktop/src/test`) has 12 tests covering each card and both side effects.

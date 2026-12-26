@@ -1,0 +1,12 @@
+Lifegain  vs  Dimir Midrange, best of 3
+A Lifegain: +3 Seam Rip, 1 Lunar Convocation  -1 Aunt May, 2 Liliana the Faultless, 1 Professor Dellian Fel
+B Dimir Midrange: +1 Requiting Hex, 1 Shoot the Sheriff, 1 Spell Snare, 2 Day of Black Sun  -1 Wan Shi Tong, Librarian, 2 We Say Thee Nay!, 2 Enduring Curiosity
+matches played: 12 (requested 12), 31 games, status: {'ok': 31}; drawn matches counted out: 0
+wall time 121s with 1 workers
+Lifegain matches          7/12     58.3%  95% CI [32.0%, 80.7%]
+  game 1                  7/12     58.3%  95% CI [32.0%, 80.7%]
+  sideboarded games      11/19     57.9%  95% CI [36.3%, 76.9%]
+  A on the play           6/14     42.9%  95% CI [21.4%, 67.4%]
+  A on the draw          12/17     70.6%  95% CI [46.9%, 86.7%]
+player on the play       11/31     35.5%  95% CI [21.1%, 53.1%]
+game 1 winner wins match    8/12     66.7%  95% CI [39.1%, 86.2%]

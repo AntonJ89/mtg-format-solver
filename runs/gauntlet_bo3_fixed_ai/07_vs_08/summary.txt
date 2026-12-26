@@ -1,0 +1,12 @@
+Izzet Spellementals  vs  Lifegain, best of 3
+A Izzet Spellementals: +2 Avengers Disassembled, 1 Spell Snare, 2 Sunspine Lynx  -1 Spell Pierce, 1 Anthropological Mission, 1 Stock Up, 2 Get Out
+B Lifegain: +2 Duress, 2 Pyrrhic Strike, 1 Lunar Convocation, 1 Crystal Barricade  -1 Aunt May, 2 Liliana the Faultless, 2 Hinterland Sanctifier, 1 Starscape Cleric
+matches played: 12 (requested 12), 30 games, status: {'ok': 30}; drawn matches counted out: 0
+wall time 103s with 1 workers
+Izzet Spellementals matches    4/12     33.3%  95% CI [13.8%, 60.9%]
+  game 1                  4/12     33.3%  95% CI [13.8%, 60.9%]
+  sideboarded games       8/18     44.4%  95% CI [24.6%, 66.3%]
+  A on the play           7/16     43.8%  95% CI [23.1%, 66.8%]
+  A on the draw           5/14     35.7%  95% CI [16.3%, 61.2%]
+player on the play       16/30     53.3%  95% CI [36.1%, 69.8%]
+game 1 winner wins match    8/12     66.7%  95% CI [39.1%, 86.2%]

@@ -1,0 +1,12 @@
+4c Control  vs  Lifegain, best of 3
+A 4c Control: +1 Day of Judgment, 1 Fire Magic, 1 Pinnacle Starcage, 1 Spell Snare  -2 Together as One, 1 Twinned Vision, 1 Stock Up
+B Lifegain: +2 Duress, 1 Lunar Convocation, 1 Clarion Conqueror, 2 Salt Vampire  -3 Erode, 1 Aunt May, 2 Hinterland Sanctifier
+matches played: 12 (requested 12), 29 games, status: {'ok': 29}; drawn matches counted out: 0
+wall time 120s with 1 workers
+4c Control matches        0/12      0.0%  95% CI [ 0.0%, 24.2%]
+  game 1                  2/12     16.7%  95% CI [ 4.7%, 44.8%]
+  sideboarded games       3/17     17.6%  95% CI [ 6.2%, 41.0%]
+  A on the play           4/18     22.2%  95% CI [ 9.0%, 45.2%]
+  A on the draw           1/11      9.1%  95% CI [ 1.6%, 37.7%]
+player on the play       14/29     48.3%  95% CI [31.4%, 65.6%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

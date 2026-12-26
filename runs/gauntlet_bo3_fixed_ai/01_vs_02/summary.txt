@@ -1,0 +1,12 @@
+4c Control  vs  Azorius Momo, best of 3
+A 4c Control: +1 Day of Judgment, 1 Fire Magic, 1 Pinnacle Starcage, 2 Strategic Betrayal  -2 Spell Snare, 2 Together as One, 1 Twinned Vision
+B Azorius Momo: +2 No More Lies, 1 Spell Pierce, 1 The Theorist, Jace Beleren, 1 Sphinx of False Conclusions  -1 Seam Rip, 1 Erode, 1 Get Lost, 1 Nurturing Pixie, 1 Practiced Offense
+matches played: 12 (requested 12), 29 games, status: {'ok': 29}; drawn matches counted out: 0
+wall time 165s with 1 workers
+4c Control matches        5/12     41.7%  95% CI [19.3%, 68.0%]
+  game 1                  6/12     50.0%  95% CI [25.4%, 74.6%]
+  sideboarded games       7/17     41.2%  95% CI [21.6%, 64.0%]
+  A on the play           6/15     40.0%  95% CI [19.8%, 64.3%]
+  A on the draw           7/14     50.0%  95% CI [26.8%, 73.2%]
+player on the play       13/29     44.8%  95% CI [28.4%, 62.5%]
+game 1 winner wins match    9/12     75.0%  95% CI [46.8%, 91.1%]

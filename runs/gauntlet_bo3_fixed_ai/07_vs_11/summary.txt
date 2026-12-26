@@ -1,0 +1,12 @@
+Izzet Spellementals  vs  Azorius Countersculpt (new), best of 3
+A Izzet Spellementals: +1 Negate, 1 Spell Pierce, 1 Disdainful Stroke, 3 Colorstorm Stallion  -2 Impractical Joke, 3 Burst Lightning, 1 Get Out
+B Azorius Countersculpt (new): +1 Negate, 1 Erode, 1 Three Steps Ahead, 1 Emeritus of Ideation, 1 Wan Shi Tong, Librarian  -4 Seam Rip, 1 Pinnacle Starcage
+matches played: 12 (requested 12), 26 games, status: {'ok': 26}; drawn matches counted out: 0
+wall time 124s with 1 workers
+Izzet Spellementals matches    1/12      8.3%  95% CI [ 1.5%, 35.4%]
+  game 1                  0/12      0.0%  95% CI [ 0.0%, 24.2%]
+  sideboarded games       3/14     21.4%  95% CI [ 7.6%, 47.6%]
+  A on the play           2/18     11.1%  95% CI [ 3.1%, 32.8%]
+  A on the draw           1/8      12.5%  95% CI [ 2.2%, 47.1%]
+player on the play        9/26     34.6%  95% CI [19.4%, 53.8%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

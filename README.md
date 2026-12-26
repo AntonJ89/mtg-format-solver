@@ -66,12 +66,13 @@ Forge commit tested: 080a311d (2026-12-18) for the first table below; 33d18006 (
 - Output: one JSON line per match with `winner`, `wins_a`, `wins_b` and the full `games`, so tools that read
   `winner` from single-game results also work on match results.
 
-**First results (2026-12-26, default AI, Forge 33d18006 with the patches above).**
-- Best-of-3 round robin of the 11-deck gauntlet, 12 matches per pair (660 matches, 1,590 games, no errors or timeouts):
-  [matrix](runs/gauntlet_bo3/matrix.md), [card audit](runs/gauntlet_bo3/AUDIT.md), raw matches in
-  `runs/gauntlet_bo3/<pair>/results.jsonl` (`deck_a`, `deck_b`, `winner`). Meta-weighted match win rates run from
-  Mono-Green Landfall 84%, Selesnya Ouroboroid 74% and Mono-Red Aggro 72% down to Jund Sacrifice 27%. The control and
-  Dimir decks are still held down by cards the AI never casts (Countersculpt, Jace's Machinations, Salt Vampire).
+**Results (2026-12-26, default AI, Forge 33d18006 with all six patches).**
+- Best-of-3 round robin of the 11-deck gauntlet, 12 matches per pair (660 matches, 1,608 games, no errors or timeouts):
+  [matrix](runs/gauntlet_bo3_fixed_ai/matrix.md), [card audit](runs/gauntlet_bo3_fixed_ai/AUDIT.md), raw matches in
+  `runs/gauntlet_bo3_fixed_ai/<pair>/results.jsonl` (`deck_a`, `deck_b`, `winner`). Meta-weighted match win rates run
+  from Mono-Green Landfall 88%, Selesnya Ouroboroid 70% and Mono-Red Aggro 68% down to 4c Control 32% and Jund Sacrifice 26%.
+- `runs/gauntlet_bo3` is the same run before `forge-ai-control-cards.patch` and `forge-sideboard-cards-ai.patch`. The clear
+  change is Azorius Countersculpt: 32 of 120 matches won before, 56 of 120 after.
 - Do the plans help? Measured one deck at a time against unsideboarded opponents with `tools/plan_value.py`, on the earlier
   8-deck gauntlet: +5.4 points per game on average (95% interval +/- 3.1), from -1 (Landfall) to +12 (Azorius Momo).
   Details in `results/bo3/`. The lists, plans and AI have changed since; re-run it to judge the current plans.

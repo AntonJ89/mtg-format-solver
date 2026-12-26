@@ -1,0 +1,12 @@
+Mono-Green Landfall  vs  Dimir Midrange, best of 3
+A Mono-Green Landfall: +2 Surrak, Elusive Hunter, 4 Meltstrider's Resolve  -2 Esper Origins, 2 Earthbender Ascension, 1 Mossborn Hydra, 1 Sapling Nursery
+B Dimir Midrange: +1 Flashfreeze, 1 Requiting Hex, 1 Shoot the Sheriff, 2 Day of Black Sun, 1 Strategic Betrayal  -2 Salt Vampire, 2 Spell Snare, 2 Kaito, Bane of Nightmares
+matches played: 12 (requested 12), 30 games, status: {'ok': 30}; drawn matches counted out: 0
+wall time 102s with 1 workers
+Mono-Green Landfall matches   12/12    100.0%  95% CI [75.8%, 100.0%]
+  game 1                  7/12     58.3%  95% CI [32.0%, 80.7%]
+  sideboarded games      17/18     94.4%  95% CI [74.2%, 99.0%]
+  A on the play           9/12     75.0%  95% CI [46.8%, 91.1%]
+  A on the draw          15/18     83.3%  95% CI [60.8%, 94.2%]
+player on the play       12/30     40.0%  95% CI [24.6%, 57.7%]
+game 1 winner wins match    7/12     58.3%  95% CI [32.0%, 80.7%]

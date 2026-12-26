@@ -1,0 +1,12 @@
+Azorius Momo  vs  Dimir Midrange, best of 3
+A Azorius Momo: +3 Seam Rip  -1 Nurturing Pixie, 1 Guiding Hydra, 1 Springleaf Drum
+B Dimir Midrange: +2 Day of Black Sun, 1 Shoot the Sheriff, 1 Requiting Hex, 1 Strategic Betrayal  -2 Spell Snare, 1 Wan Shi Tong, Librarian, 2 We Say Thee Nay!
+matches played: 12 (requested 12), 26 games, status: {'ok': 26}; drawn matches counted out: 0
+wall time 111s with 1 workers
+Azorius Momo matches     10/12     83.3%  95% CI [55.2%, 95.3%]
+  game 1                 11/12     91.7%  95% CI [64.6%, 98.5%]
+  sideboarded games      10/14     71.4%  95% CI [45.4%, 88.3%]
+  A on the play           6/9      66.7%  95% CI [35.4%, 87.9%]
+  A on the draw          15/17     88.2%  95% CI [65.7%, 96.7%]
+player on the play        8/26     30.8%  95% CI [16.5%, 50.0%]
+game 1 winner wins match   11/12     91.7%  95% CI [64.6%, 98.5%]

@@ -1,0 +1,12 @@
+Jund Sacrifice  vs  Lifegain, best of 3
+A Jund Sacrifice: +2 Fire Magic, 1 Bitter Triumph, 1 Test of Courage, 1 Maelstrom Pulse  -1 Tarrian's Journal, 1 The Ooze, 2 Lively Dirge, 1 Obsessive Pursuit
+B Lifegain: +1 Clarion Conqueror, 2 Shattered Acolyte, 3 Seam Rip  -1 Professor Dellian Fel, 2 Liliana the Faultless, 1 Aunt May, 2 Starscape Cleric
+matches played: 12 (requested 12), 29 games, status: {'ok': 29}; drawn matches counted out: 0
+wall time 104s with 1 workers
+Jund Sacrifice matches    1/12      8.3%  95% CI [ 1.5%, 35.4%]
+  game 1                  4/12     33.3%  95% CI [13.8%, 60.9%]
+  sideboarded games       2/17     11.8%  95% CI [ 3.3%, 34.3%]
+  A on the play           3/18     16.7%  95% CI [ 5.8%, 39.2%]
+  A on the draw           3/11     27.3%  95% CI [ 9.7%, 56.6%]
+player on the play       11/29     37.9%  95% CI [22.7%, 56.0%]
+game 1 winner wins match    9/12     75.0%  95% CI [46.8%, 91.1%]

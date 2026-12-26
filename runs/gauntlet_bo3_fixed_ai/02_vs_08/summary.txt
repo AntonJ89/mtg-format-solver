@@ -1,0 +1,12 @@
+Azorius Momo  vs  Lifegain, best of 3
+A Azorius Momo: +3 Seam Rip, 1 Pyrrhic Strike, 2 Clarion Conqueror  -1 Nurturing Pixie, 1 Guiding Hydra, 2 Springleaf Drum, 2 Daydream
+B Lifegain: +3 Seam Rip, 2 Pyrrhic Strike, 1 Clarion Conqueror  -2 Starscape Cleric, 1 Aunt May, 2 Liliana the Faultless, 1 Professor Dellian Fel
+matches played: 12 (requested 12), 31 games, status: {'ok': 31}; drawn matches counted out: 0
+wall time 130s with 1 workers
+Azorius Momo matches      5/12     41.7%  95% CI [19.3%, 68.0%]
+  game 1                  7/12     58.3%  95% CI [32.0%, 80.7%]
+  sideboarded games       7/19     36.8%  95% CI [19.1%, 59.0%]
+  A on the play          10/16     62.5%  95% CI [38.6%, 81.5%]
+  A on the draw           4/15     26.7%  95% CI [10.9%, 52.0%]
+player on the play       21/31     67.7%  95% CI [50.1%, 81.4%]
+game 1 winner wins match   10/12     83.3%  95% CI [55.2%, 95.3%]

@@ -82,7 +82,8 @@ on the two events checked in both (58 lists).
   rest, default AI, before the control-card fixes. All 11 decks load and every game finished. In the new decks the only
   never-cast card is Salt Vampire (2 in Lifegain). Mono-Red won 53/80, Lifegain 47/80, Izzet Spellementals 28/80; Izzet has the best
   real match record of the 11 (62%), so its result here is probably AI play, which has not been investigated.
-- MATRIX.md and AUDIT.md still show the first run's 8 decks. Re-run the full round robin (55 pairs) after the AI fixes land.
+- MATRIX.md and AUDIT.md now show the full 11-deck round robin (1,320 games) with the landfall and control-card fixes, see
+  `../CONTROL_CARDS.md`. The first run's 8-deck versions, described below, are in git history (PR 2).
 
 ## First run: Standard, 2026-11-19 to 2026-12-13
 

@@ -1,0 +1,277 @@
+[
+ {
+  "dir": "01_vs_02",
+  "A": "01_4c_control.dck",
+  "B": "02_azorius_momo.dck"
+ },
+ {
+  "dir": "01_vs_03",
+  "A": "01_4c_control.dck",
+  "B": "03_jund_sacrifice.dck"
+ },
+ {
+  "dir": "01_vs_04",
+  "A": "01_4c_control.dck",
+  "B": "04_mono_green_landfall.dck"
+ },
+ {
+  "dir": "01_vs_05",
+  "A": "01_4c_control.dck",
+  "B": "05_dimir_uldaros_theorix_new.dck"
+ },
+ {
+  "dir": "01_vs_06",
+  "A": "01_4c_control.dck",
+  "B": "06_mono_red_aggro.dck"
+ },
+ {
+  "dir": "01_vs_07",
+  "A": "01_4c_control.dck",
+  "B": "07_izzet_spellementals.dck"
+ },
+ {
+  "dir": "01_vs_08",
+  "A": "01_4c_control.dck",
+  "B": "08_lifegain.dck"
+ },
+ {
+  "dir": "01_vs_09",
+  "A": "01_4c_control.dck",
+  "B": "09_dimir_midrange.dck"
+ },
+ {
+  "dir": "01_vs_10",
+  "A": "01_4c_control.dck",
+  "B": "10_selesnya_ouroboroid_new.dck"
+ },
+ {
+  "dir": "01_vs_11",
+  "A": "01_4c_control.dck",
+  "B": "11_azorius_countersculpt_new.dck"
+ },
+ {
+  "dir": "02_vs_03",
+  "A": "02_azorius_momo.dck",
+  "B": "03_jund_sacrifice.dck"
+ },
+ {
+  "dir": "02_vs_04",
+  "A": "02_azorius_momo.dck",
+  "B": "04_mono_green_landfall.dck"
+ },
+ {
+  "dir": "02_vs_05",
+  "A": "02_azorius_momo.dck",
+  "B": "05_dimir_uldaros_theorix_new.dck"
+ },
+ {
+  "dir": "02_vs_06",
+  "A": "02_azorius_momo.dck",
+  "B": "06_mono_red_aggro.dck"
+ },
+ {
+  "dir": "02_vs_07",
+  "A": "02_azorius_momo.dck",
+  "B": "07_izzet_spellementals.dck"
+ },
+ {
+  "dir": "02_vs_08",
+  "A": "02_azorius_momo.dck",
+  "B": "08_lifegain.dck"
+ },
+ {
+  "dir": "02_vs_09",
+  "A": "02_azorius_momo.dck",
+  "B": "09_dimir_midrange.dck"
+ },
+ {
+  "dir": "02_vs_10",
+  "A": "02_azorius_momo.dck",
+  "B": "10_selesnya_ouroboroid_new.dck"
+ },
+ {
+  "dir": "02_vs_11",
+  "A": "02_azorius_momo.dck",
+  "B": "11_azorius_countersculpt_new.dck"
+ },
+ {
+  "dir": "03_vs_04",
+  "A": "03_jund_sacrifice.dck",
+  "B": "04_mono_green_landfall.dck"
+ },
+ {
+  "dir": "03_vs_05",
+  "A": "03_jund_sacrifice.dck",
+  "B": "05_dimir_uldaros_theorix_new.dck"
+ },
+ {
+  "dir": "03_vs_06",
+  "A": "03_jund_sacrifice.dck",
+  "B": "06_mono_red_aggro.dck"
+ },
+ {
+  "dir": "03_vs_07",
+  "A": "03_jund_sacrifice.dck",
+  "B": "07_izzet_spellementals.dck"
+ },
+ {
+  "dir": "03_vs_08",
+  "A": "03_jund_sacrifice.dck",
+  "B": "08_lifegain.dck"
+ },
+ {
+  "dir": "03_vs_09",
+  "A": "03_jund_sacrifice.dck",
+  "B": "09_dimir_midrange.dck"
+ },
+ {
+  "dir": "03_vs_10",
+  "A": "03_jund_sacrifice.dck",
+  "B": "10_selesnya_ouroboroid_new.dck"
+ },
+ {
+  "dir": "03_vs_11",
+  "A": "03_jund_sacrifice.dck",
+  "B": "11_azorius_countersculpt_new.dck"
+ },
+ {
+  "dir": "04_vs_05",
+  "A": "04_mono_green_landfall.dck",
+  "B": "05_dimir_uldaros_theorix_new.dck"
+ },
+ {
+  "dir": "04_vs_06",
+  "A": "04_mono_green_landfall.dck",
+  "B": "06_mono_red_aggro.dck"
+ },
+ {
+  "dir": "04_vs_07",
+  "A": "04_mono_green_landfall.dck",
+  "B": "07_izzet_spellementals.dck"
+ },
+ {
+  "dir": "04_vs_08",
+  "A": "04_mono_green_landfall.dck",
+  "B": "08_lifegain.dck"
+ },
+ {
+  "dir": "04_vs_09",
+  "A": "04_mono_green_landfall.dck",
+  "B": "09_dimir_midrange.dck"
+ },
+ {
+  "dir": "04_vs_10",
+  "A": "04_mono_green_landfall.dck",
+  "B": "10_selesnya_ouroboroid_new.dck"
+ },
+ {
+  "dir": "04_vs_11",
+  "A": "04_mono_green_landfall.dck",
+  "B": "11_azorius_countersculpt_new.dck"
+ },
+ {
+  "dir": "05_vs_06",
+  "A": "05_dimir_uldaros_theorix_new.dck",
+  "B": "06_mono_red_aggro.dck"
+ },
+ {
+  "dir": "05_vs_07",
+  "A": "05_dimir_uldaros_theorix_new.dck",
+  "B": "07_izzet_spellementals.dck"
+ },
+ {
+  "dir": "05_vs_08",
+  "A": "05_dimir_uldaros_theorix_new.dck",
+  "B": "08_lifegain.dck"
+ },
+ {
+  "dir": "05_vs_09",
+  "A": "05_dimir_uldaros_theorix_new.dck",
+  "B": "09_dimir_midrange.dck"
+ },
+ {
+  "dir": "05_vs_10",
+  "A": "05_dimir_uldaros_theorix_new.dck",
+  "B": "10_selesnya_ouroboroid_new.dck"
+ },
+ {
+  "dir": "05_vs_11",
+  "A": "05_dimir_uldaros_theorix_new.dck",
+  "B": "11_azorius_countersculpt_new.dck"
+ },
+ {
+  "dir": "06_vs_07",
+  "A": "06_mono_red_aggro.dck",
+  "B": "07_izzet_spellementals.dck"
+ },
+ {
+  "dir": "06_vs_08",
+  "A": "06_mono_red_aggro.dck",
+  "B": "08_lifegain.dck"
+ },
+ {
+  "dir": "06_vs_09",
+  "A": "06_mono_red_aggro.dck",
+  "B": "09_dimir_midrange.dck"
+ },
+ {
+  "dir": "06_vs_10",
+  "A": "06_mono_red_aggro.dck",
+  "B": "10_selesnya_ouroboroid_new.dck"
+ },
+ {
+  "dir": "06_vs_11",
+  "A": "06_mono_red_aggro.dck",
+  "B": "11_azorius_countersculpt_new.dck"
+ },
+ {
+  "dir": "07_vs_08",
+  "A": "07_izzet_spellementals.dck",
+  "B": "08_lifegain.dck"
+ },
+ {
+  "dir": "07_vs_09",
+  "A": "07_izzet_spellementals.dck",
+  "B": "09_dimir_midrange.dck"
+ },
+ {
+  "dir": "07_vs_10",
+  "A": "07_izzet_spellementals.dck",
+  "B": "10_selesnya_ouroboroid_new.dck"
+ },
+ {
+  "dir": "07_vs_11",
+  "A": "07_izzet_spellementals.dck",
+  "B": "11_azorius_countersculpt_new.dck"
+ },
+ {
+  "dir": "08_vs_09",
+  "A": "08_lifegain.dck",
+  "B": "09_dimir_midrange.dck"
+ },
+ {
+  "dir": "08_vs_10",
+  "A": "08_lifegain.dck",
+  "B": "10_selesnya_ouroboroid_new.dck"
+ },
+ {
+  "dir": "08_vs_11",
+  "A": "08_lifegain.dck",
+  "B": "11_azorius_countersculpt_new.dck"
+ },
+ {
+  "dir": "09_vs_10",
+  "A": "09_dimir_midrange.dck",
+  "B": "10_selesnya_ouroboroid_new.dck"
+ },
+ {
+  "dir": "09_vs_11",
+  "A": "09_dimir_midrange.dck",
+  "B": "11_azorius_countersculpt_new.dck"
+ },
+ {
+  "dir": "10_vs_11",
+  "A": "10_selesnya_ouroboroid_new.dck",
+  "B": "11_azorius_countersculpt_new.dck"
+ }
+]

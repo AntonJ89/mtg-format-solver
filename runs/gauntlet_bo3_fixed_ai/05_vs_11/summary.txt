@@ -1,0 +1,12 @@
+Dimir Uldaros Theorix (new)  vs  Azorius Countersculpt (new), best of 3
+A Dimir Uldaros Theorix (new): +2 Duress, 1 Negate, 1 Disdainful Stroke, 2 Spell Snare  -4 Requiting Hex, 2 Deadly Cover-Up
+B Azorius Countersculpt (new): +1 Negate, 1 Emeritus of Ideation, 3 Sphinx of False Conclusions, 1 Wan Shi Tong, Librarian, 1 Three Steps Ahead  -4 Seam Rip, 3 Day of Judgment
+matches played: 12 (requested 12), 32 games, status: {'ok': 32}; drawn matches counted out: 0
+wall time 169s with 1 workers
+Dimir Uldaros Theorix (new) matches    5/12     41.7%  95% CI [19.3%, 68.0%]
+  game 1                  7/12     58.3%  95% CI [32.0%, 80.7%]
+  sideboarded games       8/20     40.0%  95% CI [21.9%, 61.3%]
+  A on the play           9/16     56.2%  95% CI [33.2%, 76.9%]
+  A on the draw           6/16     37.5%  95% CI [18.5%, 61.4%]
+player on the play       19/32     59.4%  95% CI [42.3%, 74.5%]
+game 1 winner wins match    8/12     66.7%  95% CI [39.1%, 86.2%]
