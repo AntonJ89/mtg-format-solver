@@ -1,0 +1,447 @@
+diff --git a/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java b/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
+index bf7e1d498e..243a3dc520 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java
+@@ -1029,6 +1029,94 @@ public class ChangeZoneAi extends SpellAbilityAi {
+         return true;
+     }
+ 
++    /**
++     * Jeskai Revelation: the bounce is the smallest part of the spell, so unlike a plain bounce it is not kept for a target
++     * that is worth a card. It answers an expensive spell or an attack, and otherwise is cast when the mana is free: in the
++     * second main phase or the opponent's end step.
++     */
++    private static AiAbilityDecision bounceWithRiders(final Player ai, final SpellAbility sa) {
++        final Game game = ai.getGame();
++        final PhaseHandler ph = game.getPhaseHandler();
++        sa.resetTargets();
++        if (!game.getStack().isEmpty()) {
++            final SpellAbility top = game.getStack().peekAbility();
++            if (top.isSpell() && top.getActivatingPlayer().isOpponentOf(ai) && top.getHostCard().getCMC() >= 4
++                    && sa.canTarget(top)) {
++                sa.getTargets().add(top);
++                if (!targetsSpellItsOwnerCanRecast(sa)) {
++                    return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
++                }
++                sa.resetTargets();
++            }
++            return isPreferredTarget(ai, sa, false, false) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
++                    : new AiAbilityDecision(0, AiPlayDecision.AnotherTime);
++        }
++        final boolean attacked = ph.is(PhaseType.COMBAT_DECLARE_ATTACKERS) && !ph.isPlayerTurn(ai)
++                && game.getCombat() != null && !game.getCombat().getAttackersOf(ai).isEmpty();
++        final boolean manaIsFree = ph.is(PhaseType.MAIN2, ai) || ph.is(PhaseType.END_OF_TURN) && !ph.isPlayerTurn(ai);
++        if (!attacked && !manaIsFree) {
++            return isPreferredTarget(ai, sa, false, false) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
++                    : new AiAbilityDecision(0, AiPlayDecision.AnotherTime);
++        }
++        if (isPreferredTarget(ai, sa, false, true)) {
++            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
++        }
++        // nothing is worth a bounce by itself: a permanent that gives them no second enter trigger, a land if need be
++        sa.resetTargets();
++        final CardCollection theirs = CardLists.filter(CardLists.getTargetableCards(
++                ai.getOpponents().getCardsIn(ZoneType.Battlefield), sa), c -> BounceValue.worthBouncing(ai, c));
++        if (theirs.isEmpty()) {
++            return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
++        }
++        final CardCollection nonLands = CardLists.getNotType(theirs, "Land");
++        sa.getTargets().add(ComputerUtilCard.getBestRemovalTargetAI(ai, nonLands.isEmpty() ? theirs : nonLands));
++        return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
++    }
++
++    /** "Return up to one target permanent you control": the opponent has nothing to do with it, and no target is a choice too. */
++    private static boolean returnsUpToOneOfItsOwn(final SpellAbility sa) {
++        return sa.isTrigger() && sa.getMinTargets() == 0 && sa.getMaxTargets() == 1
++                && "Battlefield".equals(sa.getParam("Origin")) && "Hand".equals(sa.getParam("Destination"))
++                && Arrays.stream(sa.getTargetRestrictions().getValidTgts()).allMatch(v -> v.contains("YouCtrl"));
++    }
++
++    /**
++     * Nurturing Pixie: picks the permanent that is worth casting again, or none when each is better where it is. The creature
++     * that brings the trigger is cast either way.
++     */
++    private static void chooseOwnPermanentToReturn(final Player ai, final SpellAbility sa) {
++        sa.resetTargets();
++        final CardCollection own = CardLists.filter(CardLists.getTargetableCards(ai.getCardsIn(ZoneType.Battlefield), sa),
++                c -> !c.isToken() && ai.equals(c.getOwner()) && !c.equals(sa.getHostCard()) && !hasValuableCounters(c)
++                        && c.getEnchantedBy().isEmpty() && !c.isEquipped());
++        // about to be lost anyway: a creature the stack or combat kills, or one that was warped in and is exiled this turn
++        Card choice = canBouncePermanent(ai, sa, own);
++        if (choice == null) {
++            choice = ComputerUtilCard.getBestAI(CardLists.filter(own,
++                    c -> c.getCastSA() != null && c.getCastSA().isWarp()));
++        }
++        if (choice == null) {
++            // cheap enough to come back without losing a turn, and it does something when it does
++            choice = ComputerUtilCard.getBestAI(CardLists.filter(own, c -> c.getCMC() <= 3
++                    && c.getCMC() <= ai.getLandsInPlay().size() && !c.hasSVar("OblivionRing")
++                    && hasEnabledEtbTrigger(ai, c) && (drawsOnEntering(ai, c) || !hasHarmfulEtb(ai, c))));
++        }
++        if (choice == null && sa.getSubAbility() != null) {
++            // Springleaf Drum that has made its mana: one mana for what the trigger gives besides
++            choice = ComputerUtilCard.getBestAI(CardLists.filter(own,
++                    c -> !c.isCreature() && c.isTapped() && c.getCMC() <= 1 && !c.getManaAbilities().isEmpty()));
++        }
++        if (choice != null) {
++            sa.getTargets().add(choice);
++        }
++    }
++
++    /** Draws cards when it enters; a discard after that is part of the bargain (Steamcore Scholar). */
++    private static boolean drawsOnEntering(final Player ai, final Card card) {
++        return enabledEtbTriggers(ai, card).stream().map(Trigger::ensureAbility)
++                .anyMatch(e -> e.getApi() == ApiType.Draw && !e.usesTargeting() && "You".equals(e.getParamOrDefault("Defined", "You")));
++    }
++
+     private static AiAbilityDecision knownOriginCanPlayAI(final Player ai, final SpellAbility sa) {
+         // Retrieve either this card, or target Cards in Graveyard
+ 
+@@ -1041,6 +1129,10 @@ public class ChangeZoneAi extends SpellAbilityAi {
+ 
+         final ZoneType destination = ZoneType.smartValueOf(sa.getParam("Destination"));
+ 
++        if ("BounceWithRiders".equals(sa.getParam("AILogic"))) {
++            return bounceWithRiders(ai, sa);
++        }
++
+         if (sa.usesTargeting()) {
+             if (!isPreferredTarget(ai, sa, false, false)) {
+                 return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
+@@ -2187,6 +2279,8 @@ public class ChangeZoneAi extends SpellAbilityAi {
+                     return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+                 }
+             }
++        } else if (returnsUpToOneOfItsOwn(sa) && logic.isEmpty()) {
++            chooseOwnPermanentToReturn(ai, sa);
+         } else if (isPreferredTarget(ai, sa, mandatory, true)) {
+             // do nothing
+         } else {
+diff --git a/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAllAi.java b/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAllAi.java
+index 555d9816ba..d55ee09eb2 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAllAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/ChangeZoneAllAi.java
+@@ -159,13 +159,8 @@ public class ChangeZoneAllAi extends SpellAbilityAi {
+                 if (oppList.isEmpty()) {
+                     return new AiAbilityDecision(0, AiPlayDecision.CantPlaySa);
+                 }
+-                Player oppTarget = oppList.max(PlayerPredicates.compareByZoneSize(origin));
+-                if (oppTarget.getCardsIn(ZoneType.Graveyard).isEmpty()) {
+-                    sa.resetTargets();
+-                    sa.getTargets().add(oppTarget);
+-                } else {
+-                    return new AiAbilityDecision(0, AiPlayDecision.CantPlaySa);
+-                }
++                sa.resetTargets();
++                sa.getTargets().add(oppList.max(PlayerPredicates.compareByZoneSize(origin)));
+                 computerType = new CardCollection();
+             }
+ 
+@@ -190,6 +185,11 @@ public class ChangeZoneAllAi extends SpellAbilityAi {
+                         return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+                     }
+                 }
++                if (sa.getParam("ChangeType").contains("attacking") && oppType.size() == 1
++                        && ComputerUtilCard.evaluateCreature(oppType.getFirst()) < 250) {
++                    // Settle the Wreckage: a single small attacker is not worth a sweeper
++                    return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
++                }
+                 if ((ComputerUtilCard.evaluateCreatureList(computerType) + creatureEvalThreshold) >= ComputerUtilCard
+                         .evaluateCreatureList(oppType)) {
+                     return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+diff --git a/forge-ai/src/main/java/forge/ai/ability/DamageDealAi.java b/forge-ai/src/main/java/forge/ai/ability/DamageDealAi.java
+index ac3db76d53..d43f137fcd 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/DamageDealAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/DamageDealAi.java
+@@ -474,6 +474,12 @@ public class DamageDealAi extends DamageAiBase {
+                 hPlay.remove(o);
+             }
+         }
++        // an earlier part of the same spell takes it off the battlefield first (Jeskai Revelation)
++        for (SpellAbility parent = sa.getParent(); parent != null; parent = parent.getParent()) {
++            if (parent.usesTargeting() && (parent.getApi() == ApiType.ChangeZone || parent.getApi() == ApiType.Destroy)) {
++                parent.getTargets().getTargetCards().forEach(hPlay::remove);
++            }
++        }
+         hPlay = CardLists.getTargetableCards(hPlay, sa);
+         return hPlay;
+     }
+@@ -1139,6 +1145,11 @@ public class DamageDealAi extends DamageAiBase {
+         if(sa.hasParam("AIExpectAmount"))
+             return AbilityUtils.calculateAmount(source, sa.getParam("AIExpectAmount"), sa);
+ 
++        // no mana is spent yet while the AI thinks about casting it, so the count itself says 0 (Together as One)
++        if ("Count$Converge".equals(sa.getSVar(damage)) && sa.getRootAbility().isSpell() && !source.isInZone(ZoneType.Stack)) {
++            return ComputerUtilMana.getConvergeCount(sa.getRootAbility(), sa.getActivatingPlayer());
++        }
++
+         return AbilityUtils.calculateAmount(source, damage, sa);
+     }
+ 
+diff --git a/forge-ai/src/main/java/forge/ai/ability/DrawAi.java b/forge-ai/src/main/java/forge/ai/ability/DrawAi.java
+index 4e83ca114c..1006191f63 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/DrawAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/DrawAi.java
+@@ -394,7 +394,7 @@ public class DrawAi extends SpellAbilityAi {
+         final SpellAbility getPoison = sa.findSubAbilityByType(ApiType.Poison);
+ 
+         //if a spell is used don't count the card
+-        if (sa.isSpell() && source.isInZone(ZoneType.Hand)) {
++        if (root.isSpell() && source.isInZone(ZoneType.Hand)) {
+             computerHandSize -= 1;
+         }
+ 
+@@ -593,7 +593,8 @@ public class DrawAi extends SpellAbilityAi {
+                         root.setXManaCostPaid(numCards);
+                     } else {
+                         // Don't draw too many cards and then risk discarding cards at EOT
+-                        if (!drawback && !mandatory) {
++                        // (unless it also deals damage: that part is not lost with the discarded cards, Together as One)
++                        if (!drawback && !mandatory && sa.findSubAbilityByType(ApiType.DealDamage) == null) {
+                             return false;
+                         }
+                     }
+diff --git a/forge-gui-desktop/src/test/java/forge/ai/HeldMainDeckCardsAiTest.java b/forge-gui-desktop/src/test/java/forge/ai/HeldMainDeckCardsAiTest.java
+new file mode 100644
+index 0000000000..def5f9f0cc
+--- /dev/null
++++ b/forge-gui-desktop/src/test/java/forge/ai/HeldMainDeckCardsAiTest.java
+@@ -0,0 +1,225 @@
++package forge.ai;
++
++import java.util.List;
++
++import org.testng.AssertJUnit;
++import org.testng.annotations.Test;
++
++import forge.game.Game;
++import forge.game.card.Card;
++import forge.game.combat.Combat;
++import forge.game.phase.PhaseType;
++import forge.game.player.Player;
++import forge.game.spellability.SpellAbility;
++import forge.game.zone.ZoneType;
++
++/** Nurturing Pixie, Jeskai Revelation, Together as One and Settle the Wreckage: held with the mana to cast them. */
++public class HeldMainDeckCardsAiTest extends AITest {
++
++    private Game game;
++    private Player ai;
++    private Player opp;
++    private SpellAbility chosen;
++
++    private void newGame() {
++        game = initAndCreateGame();
++        ai = game.getPlayers().get(1);
++        ai.setTeam(0);
++        opp = game.getPlayers().get(0);
++        opp.setTeam(1);
++        fillLibrary(ai, 20);
++        fillLibrary(opp, 20);
++    }
++
++    private void startAt(PhaseType phase, Player turn) {
++        game.getPhaseHandler().devModeSet(phase, turn);
++        game.getAction().checkStateEffects(true);
++    }
++
++    /** The name of the card the AI plays with priority now, or null. */
++    private String aiPlays() {
++        final List<SpellAbility> list = ((PlayerControllerAi) ai.getController()).getAi().chooseSpellAbilityToPlay();
++        chosen = list == null || list.isEmpty() ? null : list.get(0);
++        return chosen == null ? null : chosen.getHostCard().getName();
++    }
++
++    private void castAndResolve() {
++        AssertJUnit.assertTrue(ComputerUtil.handlePlayingSpellAbility(ai, chosen, null));
++        playUntilStackClear(game);
++        game.getAction().checkStateEffects(true);
++        game.getTriggerHandler().runWaitingTriggers(); // the enter trigger
++        playUntilStackClear(game);
++    }
++
++    private Card ready(String name, Player p) {
++        final Card c = addCard(name, p);
++        c.setSickness(false);
++        return c;
++    }
++
++    private void revelationMana() {
++        addCards("Island", 3, ai);
++        addCards("Mountain", 2, ai);
++        addCards("Plains", 2, ai);
++    }
++
++    private void attackWith(Card... attackers) {
++        startAt(PhaseType.COMBAT_DECLARE_ATTACKERS, opp);
++        final Combat combat = new Combat(opp);
++        for (final Card c : attackers) {
++            combat.addAttacker(c, ai);
++        }
++        game.getPhaseHandler().setCombat(combat);
++    }
++
++    @Test
++    public void pixieIsCastOnAnEmptyBoard() {
++        newGame();
++        addCard("Plains", ai);
++        addCardToZone("Nurturing Pixie", ai, ZoneType.Hand);
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertEquals("Nurturing Pixie", aiPlays());
++        castAndResolve();
++        AssertJUnit.assertEquals(1, findCardWithName(game, "Nurturing Pixie").getNetPower());
++    }
++
++    @Test
++    public void pixieReturnsTheCreatureWithAnEnterTrigger() {
++        newGame();
++        final Card land = addCard("Plains", ai);
++        addCards("Island", 2, ai).forEach(c -> c.setTapped(true));
++        ready("Steamcore Scholar", ai);
++        ready("Serra Angel", ai);
++        addCardToZone("Nurturing Pixie", ai, ZoneType.Hand);
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertFalse(land.isTapped());
++        AssertJUnit.assertEquals("Nurturing Pixie", aiPlays());
++        castAndResolve();
++        AssertJUnit.assertEquals(1, countCardsWithName(game, "Steamcore Scholar", ZoneType.Hand));
++        AssertJUnit.assertEquals(1, countCardsWithName(game, "Serra Angel", ZoneType.Battlefield));
++        AssertJUnit.assertEquals(2, findCardWithName(game, "Nurturing Pixie").getNetPower());
++    }
++
++    @Test
++    public void pixieLeavesAPlainCreatureAndARemovalEnchantmentAlone() {
++        newGame();
++        addCard("Plains", ai);
++        ready("Serra Angel", ai);
++        addCard("Seam Rip", ai);
++        addCardToZone("Nurturing Pixie", ai, ZoneType.Hand);
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertEquals("Nurturing Pixie", aiPlays());
++        castAndResolve();
++        AssertJUnit.assertEquals(0, ai.getCardsIn(ZoneType.Hand).size());
++    }
++
++    @Test
++    public void revelationIsCastInTheirEndStep() {
++        newGame();
++        revelationMana();
++        addCardToZone("Jeskai Revelation", ai, ZoneType.Hand);
++        addCard("Forest", opp);
++        startAt(PhaseType.END_OF_TURN, opp);
++        AssertJUnit.assertEquals("Jeskai Revelation", aiPlays());
++    }
++
++    @Test
++    public void revelationWaitsInTheFirstMainPhase() {
++        newGame();
++        revelationMana();
++        addCardToZone("Jeskai Revelation", ai, ZoneType.Hand);
++        addCard("Forest", opp);
++        startAt(PhaseType.MAIN1, ai);
++        AssertJUnit.assertNull(aiPlays());
++    }
++
++    @Test
++    public void revelationIsCastWithAFullHand() {
++        newGame();
++        revelationMana();
++        addCardToZone("Jeskai Revelation", ai, ZoneType.Hand);
++        for (int i = 0; i < 7; i++) {
++            addCardToZone("Colossal Dreadmaw", ai, ZoneType.Hand);
++        }
++        ready("Serra Angel", opp);
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertEquals("Jeskai Revelation", aiPlays());
++    }
++
++    @Test
++    public void revelationHitsTwoDifferentCreatures() {
++        newGame();
++        revelationMana();
++        addCardToZone("Jeskai Revelation", ai, ZoneType.Hand);
++        final Card angel = ready("Serra Angel", opp);
++        final Card courser = ready("Centaur Courser", opp);
++        attackWith(angel, courser);
++        AssertJUnit.assertEquals("Jeskai Revelation", aiPlays());
++        final Card bounced = chosen.getTargetCard();
++        final SpellAbility damage = chosen.getSubAbility();
++        AssertJUnit.assertEquals(angel, bounced);
++        AssertJUnit.assertEquals(courser, damage.getTargetCard());
++    }
++
++    private void togetherAsOneMana() {
++        addCard("Plains", ai);
++        addCard("Island", ai);
++        addCard("Swamp", ai);
++        addCards("Mountain", 3, ai);
++        addCardToZone("Together as One", ai, ZoneType.Hand);
++    }
++
++    @Test
++    public void togetherAsOneKillsWhatItsDamageCanKill() {
++        newGame();
++        togetherAsOneMana();
++        final Card angel = ready("Serra Angel", opp);
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertEquals("Together as One", aiPlays());
++        AssertJUnit.assertEquals(angel, chosen.getSubAbility().getTargetCard());
++        castAndResolve();
++        AssertJUnit.assertEquals(0, countCardsWithName(game, "Serra Angel", ZoneType.Battlefield));
++        AssertJUnit.assertEquals(24, ai.getLife());
++    }
++
++    @Test
++    public void togetherAsOneIsCastWithManyCardsInHand() {
++        newGame();
++        togetherAsOneMana();
++        for (int i = 0; i < 5; i++) {
++            addCardToZone("Nicol Bolas, Planeswalker", ai, ZoneType.Hand);
++        }
++        ready("Serra Angel", opp);
++        startAt(PhaseType.MAIN2, ai);
++        AssertJUnit.assertEquals("Together as One", aiPlays());
++    }
++
++    @Test
++    public void settleTheWreckageDoesNotNeedAnEmptyGraveyard() {
++        newGame();
++        addCards("Plains", 4, ai);
++        addCardToZone("Settle the Wreckage", ai, ZoneType.Hand);
++        addCardToZone("Grizzly Bears", opp, ZoneType.Graveyard);
++        final Card one = ready("Serra Angel", opp);
++        final Card two = ready("Centaur Courser", opp);
++        attackWith(one, two);
++        // the AI only plays mass bounce and exile four times in five
++        String played = null;
++        for (int i = 0; i < 20 && played == null; i++) {
++            played = aiPlays();
++        }
++        AssertJUnit.assertEquals("Settle the Wreckage", played);
++        AssertJUnit.assertTrue(chosen.getTargets().contains(opp));
++    }
++
++    @Test
++    public void settleTheWreckageIsNotSpentOnOneSmallAttacker() {
++        newGame();
++        addCards("Plains", 4, ai);
++        addCardToZone("Settle the Wreckage", ai, ZoneType.Hand);
++        attackWith(ready("Nurturing Pixie", opp));
++        for (int i = 0; i < 20; i++) {
++            AssertJUnit.assertNull(aiPlays());
++        }
++    }
++}
+diff --git a/forge-gui/res/cardsfolder/j/jeskai_revelation.txt b/forge-gui/res/cardsfolder/j/jeskai_revelation.txt
+index 601ebe2268..3bf0f98bff 100644
+--- a/forge-gui/res/cardsfolder/j/jeskai_revelation.txt
++++ b/forge-gui/res/cardsfolder/j/jeskai_revelation.txt
+@@ -1,7 +1,7 @@
+ Name:Jeskai Revelation
+ ManaCost:4 U R W
+ Types:Instant
+-A:SP$ ChangeZone | ValidTgts$ Permanent,Card.inZoneStack | TgtZone$ Stack,Battlefield | TgtPrompt$ Select target spell or permanent | Origin$ Battlefield,Stack | Destination$ Hand | SubAbility$ DBDealDmg | SpellDescription$ Return target spell or permanent to its owner's hand.
++A:SP$ ChangeZone | ValidTgts$ Permanent,Card.inZoneStack | TgtZone$ Stack,Battlefield | TgtPrompt$ Select target spell or permanent | Origin$ Battlefield,Stack | Destination$ Hand | AILogic$ BounceWithRiders | SubAbility$ DBDealDmg | SpellDescription$ Return target spell or permanent to its owner's hand.
+ SVar:DBDealDmg:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 4 | SubAbility$ DBToken | SpellDescription$ CARDNAME deals 4 damage to any target.
+ SVar:DBToken:DB$ Token | TokenAmount$ 2 | TokenScript$ w_1_1_monk_prowess | TokenOwner$ You | SubAbility$ DBDraw | SpellDescription$ Create two 1/1 white Monk creature tokens with prowess.
+ SVar:DBDraw:DB$ Draw | NumCards$ 2 | SubAbility$ DBGainLife | SpellDescription$ Draw two cards.

@@ -7,7 +7,6 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import forge.GuiDesktop;
 import forge.ai.SideboardAdvisor;
 import forge.deck.CardPool;
 import forge.deck.Deck;
@@ -16,9 +15,7 @@ import forge.deck.io.DeckSerializer;
 import forge.game.*;
 import forge.game.player.Player;
 import forge.game.player.RegisteredPlayer;
-import forge.gui.GuiBase;
 import forge.item.PaperCard;
-import forge.model.FModel;
 import forge.player.GamePlayerUtil;
 import forge.util.MyRandom;
 
@@ -61,14 +58,18 @@ public class MatchRunner {
                     + " postA_play postA_draw postB_play postB_draw choiceA choiceB   (post: file.dck, - or auto; choice: play|draw)");
             System.exit(2);
         }
+        MatchupRunner.init();
+        run(args);
+        System.exit(0);
+    }
+
+    /** One worker's matches. Forge must be initialized; several runs may go on in different threads (see SimServer). */
+    static void run(String[] args) throws Exception {
         int matches = Integer.parseInt(args[2]);
         int firstIndex = Integer.parseInt(args[3]);
         long seed = Long.parseLong(args[4]);
         int timeout = Integer.parseInt(args[5]);
         Boolean mc = "default".equals(args[7]) ? null : (Boolean) "on".equals(args[7]);
-
-        GuiBase.setInterface(new GuiDesktop());
-        FModel.initialize(null, null);
 
         Deck da = load(args[0]), db = load(args[1]);
         Side a = new Side(da, post(args[8], da, db, "A"), post(args[9], da, db, "A"), "play".equals(args[12]));
@@ -83,7 +84,6 @@ public class MatchRunner {
                 pw.flush();
             }
         }
-        System.exit(0);
     }
 
     static Deck load(String path) {

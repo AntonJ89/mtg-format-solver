@@ -2,11 +2,11 @@ forge.jar
 run/
 runner/classes/
 results/*.part*
-runs/**/game_*.log
+runs/**/*.log
+results*.jsonl.log
 runs/**/*.part*
 __pycache__/
 runs/**/*.dck
 runs/**/games.jsonl
-runs/**/worker*.log
 runs/**/decks/
 runs/weekly/

@@ -93,6 +93,6 @@ Springleaf Drum is marked `AI:RemoveDeck:All`, the flag the first reliability pa
 
 ## Still open
 
-- **Nurturing Pixie** (Azorius Momo): seen 66 times, cast 0. Not part of this pass.
+- **Nurturing Pixie** (Azorius Momo): seen 66 times, cast 0. Not part of this pass; fixed later, see `HELD_CARDS.md`.
 - Not checked: whether Countersculpt is spent on the right spells, or whether Machinations at the end of turn beats casting it on
   your own turn. The Monte Carlo AI was not measured with these fixes.

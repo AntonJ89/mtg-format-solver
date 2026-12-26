@@ -1,0 +1,700 @@
+diff --git a/forge-ai/src/main/java/forge/ai/AiAttackController.java b/forge-ai/src/main/java/forge/ai/AiAttackController.java
+index 74ae4cef3f..e770e45434 100644
+--- a/forge-ai/src/main/java/forge/ai/AiAttackController.java
++++ b/forge-ai/src/main/java/forge/ai/AiAttackController.java
+@@ -65,7 +65,6 @@ import org.apache.commons.lang3.tuple.Pair;
+ 
+ import java.util.*;
+ import java.util.concurrent.*;
+-import java.util.concurrent.atomic.AtomicBoolean;
+ import java.util.function.Predicate;
+ import java.util.concurrent.atomic.AtomicInteger;
+ 
+@@ -1390,16 +1389,8 @@ public class AiAttackController {
+             // nextTurn is now only used by effect from Oracle en-Vec, which can skip check must attack,
+             // because creatures not chosen can't attack.
+             if (!nextTurn) {
+-                ExecutorService executor = Executors.newFixedThreadPool(
+-                    Runtime.getRuntime().availableProcessors(), r -> {
+-                        Thread t = Executors.defaultThreadFactory().newThread(r);
+-                        t.setDaemon(true);
+-                        return t;
+-                    }
+-                );
+                 List<Callable<Integer>> tasks = new ArrayList<>();
+                 final long deadline = AITimeoutTracker.deadlineNanos(id, timeoutNanos);
+-                final AtomicBoolean combatClosed = new AtomicBoolean(false);
+ 
+                 for (final Card attacker : this.attackers) {
+                     final GameEntity finalDefender = defender;
+@@ -1451,31 +1442,25 @@ public class AiAttackController {
+                             }
+                         }
+                         if (mustAttackDef != null) {
+-                            // combat is shared across these parallel futures and its attacker
+-                            // multimap is not thread-safe; unsynchronized addAttacker calls
+-                            // collide (ConcurrentModificationException, dropped attackers)
+-                            synchronized (combat) {
+-                                if (combatClosed.get()) {
+-                                    return 0; // timed out: the caller already moved on, never touch combat after that
+-                                }
+-                                combat.addAttacker(attacker, mustAttackDef);
+-                                attackersLeft.remove(attacker);
+-                                numForcedAttackers.incrementAndGet();
+-                            }
++                            combat.addAttacker(attacker, mustAttackDef);
++                            attackersLeft.remove(attacker);
++                            numForcedAttackers.incrementAndGet();
+                         }
+                         return 0;
+                     }));
+                 }
+ 
+-                try {
+-                    executor.invokeAll(tasks, Math.max(1L, AITimeoutTracker.remainingNanos(id, timeoutNanos)), TimeUnit.NANOSECONDS);
+-                } catch (InterruptedException e) {
+-                    Thread.currentThread().interrupt();
+-                } finally {
+-                    synchronized (combat) {
+-                        combatClosed.set(true); // late workers must not add attackers after we move on
++                // One after another: starting a thread pool for these small checks took longer than the checks, and the
++                // order in which the threads finished decided the order of the attackers.
++                for (final Callable<Integer> task : tasks) {
++                    if (System.nanoTime() - deadline >= 0) {
++                        break;
++                    }
++                    try {
++                        task.call();
++                    } catch (Exception e) {
++                        // this attacker is not forced to attack
+                     }
+-                    executor.shutdownNow();
+                 }
+ 
+                 if (attackersLeft.isEmpty()) {
+diff --git a/forge-ai/src/main/java/forge/ai/AiCache.java b/forge-ai/src/main/java/forge/ai/AiCache.java
+index b98f7defca..327bb90b78 100644
+--- a/forge-ai/src/main/java/forge/ai/AiCache.java
++++ b/forge-ai/src/main/java/forge/ai/AiCache.java
+@@ -5,6 +5,8 @@ import com.google.common.collect.Lists;
+ import com.google.common.collect.Multimap;
+ import com.google.common.collect.Multimaps;
+ 
++import forge.util.GameScope;
++
+ import java.util.Arrays;
+ import java.util.List;
+ import java.util.function.BiFunction;
+@@ -13,17 +15,21 @@ import java.util.function.Supplier;
+ public class AiCache {
+ 
+     // stores result + args as vector
+-    private final static Multimap<String, List<Object>> dataMap = Multimaps.synchronizedMultimap(ArrayListMultimap.create());
++    // one per game scope: cards and players compare by id, so a game must not find the results of another one
++    private static Multimap<String, List<Object>> dataMap() {
++        return GameScope.get(AiCache.class, () -> Multimaps.synchronizedMultimap(ArrayListMultimap.create()));
++    }
+ 
+     public static boolean identity(Object a, Object b) {
+         return a == b;
+     }
+ 
+-    // the cache is global for calculations that can be shared between games
++    // the cache can be shared between games (see GameScope),
+     // but that also means unwanted collisions need to be considered:
+     // for that you can pass Functions that compare the args
+     public static <T> T getCached(String key, Supplier<T> func, List<BiFunction<Object, Object, Boolean>> argsCheck, Object... args) {
+         // TODO would like a good strategy to derive default key, but there's no clean way to obtain the method name
++        final Multimap<String, List<Object>> dataMap = dataMap();
+         for (List<Object> cached : Lists.newArrayList(dataMap.get(key))) {
+             boolean hit = true;
+             for (int i = 0; i < args.length; i++) {
+@@ -46,7 +52,7 @@ public class AiCache {
+ 
+     // TODO add different scopes + staleness indicator
+     public static void clear() {
+-        dataMap.clear();
++        dataMap().clear();
+     }
+ 
+ }
+diff --git a/forge-core/src/main/java/forge/card/CardType.java b/forge-core/src/main/java/forge/card/CardType.java
+index 139e066c35..874cbe3732 100644
+--- a/forge-core/src/main/java/forge/card/CardType.java
++++ b/forge-core/src/main/java/forge/card/CardType.java
+@@ -397,10 +397,11 @@ public final class CardType implements Comparable<CardType>, CardTypeView {
+ 
+     @Override
+     public boolean hasSubtype(final String subtype) {
+-        if (hasCreatureType(subtype)) {
++        // the plain lookup first: it settles nearly every call, and the order makes no difference to the answer
++        if (subtypes.contains(subtype)) {
+             return true;
+         }
+-        return subtypes.contains(subtype);
++        return (allCreatureTypes || !subtypes.isEmpty()) && hasCreatureType(subtype);
+     }
+ 
+     @Override
+diff --git a/forge-core/src/main/java/forge/util/FileSection.java b/forge-core/src/main/java/forge/util/FileSection.java
+index 9d604881c1..05e9febb06 100644
+--- a/forge-core/src/main/java/forge/util/FileSection.java
++++ b/forge-core/src/main/java/forge/util/FileSection.java
+@@ -17,13 +17,12 @@
+  */
+ package forge.util;
+ 
+-import com.google.common.collect.HashBasedTable;
+-import com.google.common.collect.Table;
+ import org.apache.commons.lang3.StringUtils;
+ 
+ import java.text.NumberFormat;
+ import java.text.ParseException;
+ import java.util.*;
++import java.util.concurrent.ConcurrentHashMap;
+ import java.util.regex.Pattern;
+ 
+ /**
+@@ -48,7 +47,8 @@ public class FileSection {
+     public static final Pattern COLON_KV_SEPARATOR = Pattern.compile(Pattern.quote(":"));
+     private static final String BAR_PAIR_SPLITTER = Pattern.quote("|");
+ 
+-    private static final Table<String, Pattern, Map<String, String>> parseToMapCache = HashBasedTable.create();
++    // games may run in several threads
++    private static final Map<Pattern, Map<String, Map<String, String>>> parseToMapCache = new ConcurrentHashMap<>();
+ 
+     /**
+      * Parses the key=value text line and return a HashMap
+@@ -58,7 +58,8 @@ public class FileSection {
+      * @return a HashMap
+      */
+     public static Map<String, String> parseToMap(final String line, final Pattern kvSeparator) {
+-        Map<String, String> cached = parseToMapCache.get(line, kvSeparator);
++        final Map<String, Map<String, String>> cache = parseToMapCache.computeIfAbsent(kvSeparator, k -> new ConcurrentHashMap<>());
++        Map<String, String> cached = cache.get(line);
+         if (cached != null) {
+             return cached;
+         }
+@@ -71,7 +72,7 @@ public class FileSection {
+             }
+         }
+         cached = Collections.unmodifiableMap(result);
+-        parseToMapCache.put(line, kvSeparator, cached);
++        cache.put(line, cached);
+         return cached;
+     }
+ 
+diff --git a/forge-core/src/main/java/forge/util/GameScope.java b/forge-core/src/main/java/forge/util/GameScope.java
+new file mode 100644
+index 0000000000..b46ab9cea5
+--- /dev/null
++++ b/forge-core/src/main/java/forge/util/GameScope.java
+@@ -0,0 +1,53 @@
++package forge.util;
++
++import java.util.Map;
++import java.util.concurrent.ConcurrentHashMap;
++import java.util.concurrent.atomic.AtomicInteger;
++import java.util.function.Supplier;
++
++/**
++ * State that is static in Forge but belongs to one game: id counters, and caches keyed by objects that compare by id.
++ *
++ * <p>By default the whole process has one scope. A thread that plays a headless game next to others calls
++ * {@link #isolate()} first: it, and every thread started from it, then works in a scope of its own. Games no longer
++ * see each other's ids and cached results, so the same seed plays the same game whatever else is running.</p>
++ */
++public final class GameScope {
++    private static final GameScope SHARED = new GameScope();
++    /** Null in threads that use the shared scope. Inherited, like the stream of MyRandom. */
++    private static final ThreadLocal<GameScope> ISOLATED = new InheritableThreadLocal<>();
++
++    private final Map<Object, Object> values = new ConcurrentHashMap<>();
++
++    private GameScope() {
++    }
++
++    /** Gives the current thread, and the threads it starts from now on, a fresh scope. */
++    public static void isolate() {
++        ISOLATED.set(new GameScope());
++    }
++
++    /** The value that belongs to {@code owner} in the current scope, created on first use. */
++    @SuppressWarnings("unchecked")
++    public static <T> T get(final Object owner, final Supplier<T> create) {
++        final GameScope own = ISOLATED.get();
++        final Map<Object, Object> values = (own == null ? SHARED : own).values;
++        final Object found = values.get(owner);
++        return (T) (found != null ? found : values.computeIfAbsent(owner, o -> create.get()));
++    }
++
++    /** Hands out the ids of one kind of object (abilities, triggers, ...). */
++    public static final class Ids {
++        private AtomicInteger counter() {
++            return get(this, AtomicInteger::new);
++        }
++
++        public int next() {
++            return counter().incrementAndGet();
++        }
++
++        public void set(final int value) {
++            counter().set(value);
++        }
++    }
++}
+diff --git a/forge-core/src/main/java/forge/util/collect/FCollection.java b/forge-core/src/main/java/forge/util/collect/FCollection.java
+index dbba7fcff6..39a0030168 100644
+--- a/forge-core/src/main/java/forge/util/collect/FCollection.java
++++ b/forge-core/src/main/java/forge/util/collect/FCollection.java
+@@ -541,6 +541,16 @@ public class FCollection<T> implements List<T>, RandomAccess, FCollectionView<T>
+         return changed;
+     }
+ 
++    /** {@link #addAllUnique(Collection)} for one element. */
++    public final boolean addUnique(final T element) {
++        ownList();
++        if (!appendUnchecked(element)) {
++            return false;
++        }
++        modCount++;
++        return true;
++    }
++
+     private boolean appendUnchecked(final T element) {
+         if (element == null) {
+             return false;
+diff --git a/forge-game/src/main/java/forge/game/Game.java b/forge-game/src/main/java/forge/game/Game.java
+index 240bc2a5e1..f36ddc7c9a 100644
+--- a/forge-game/src/main/java/forge/game/Game.java
++++ b/forge-game/src/main/java/forge/game/Game.java
+@@ -65,8 +65,8 @@ public class Game {
+ 
+     private static final TaggedLogger netLog = Logger.tag("NETWORK");
+ 
+-    private static int maxId = 0;
+-    private static int nextId() { return ++maxId; }
++    private static final java.util.concurrent.atomic.AtomicInteger MAX_ID = new java.util.concurrent.atomic.AtomicInteger();
++    private static int nextId() { return MAX_ID.incrementAndGet(); }
+ 
+     private boolean noGUIUser;
+ 
+diff --git a/forge-game/src/main/java/forge/game/card/Card.java b/forge-game/src/main/java/forge/game/card/Card.java
+index 97d10e7c44..d5be68ab7f 100644
+--- a/forge-game/src/main/java/forge/game/card/Card.java
++++ b/forge-game/src/main/java/forge/game/card/Card.java
+@@ -531,6 +531,12 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
+         return clStates.get(state);
+     }
+ 
++    /** Whether there is any state besides one: without that, no need to ask for the split halves. */
++    public boolean hasSeveralStates() {
++        final CardCloneStates clStates = getLastClonedState();
++        return clStates == null ? states.size() > 1 : clStates.size() > 1;
++    }
++
+     public boolean hasState(final CardStateName state) {
+         if (state == CardStateName.FaceDown || state == CardStateName.EmptyRoom) {
+             return true;
+@@ -3418,10 +3424,14 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
+         return currentState.hasSpellAbility(id);
+     }
+ 
++    // asked for every card several times per check, so it is worked out once per change of changedCardTypes (updateTypeCache)
++    private boolean removeIntrinsic = false;
++
+     public boolean hasRemoveIntrinsic() {
+-        if (changedCardTypes.isEmpty()) {
+-            return false;
+-        }
++        return removeIntrinsic;
++    }
++
++    private boolean computeRemoveIntrinsic() {
+         // CR 305.7 only Layer 4 are affected, and it's never intrinsic
+         for (ICardChangedType t : changedCardTypes.values()) {
+             if (t.isRemoveLandTypes()) {
+@@ -4148,6 +4158,7 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
+     }
+ 
+     public final void updateTypeCache() {
++        removeIntrinsic = computeRemoveIntrinsic();
+         this.getCurrentState().updateTypes();
+     }
+ 
+@@ -7607,7 +7618,7 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
+         return CardFactory.getCard(pc, owner, owner == null ? null : owner.getGame());
+     }
+ 
+-    private static final Map<PaperCard, Card> cp2card = Maps.newHashMap();
++    private static final Map<PaperCard, Card> cp2card = Collections.synchronizedMap(Maps.newHashMap());
+     public static Card getCardForUi(IPaperCard pc) {
+         if (pc instanceof PaperCard) {
+             Card res = cp2card.get(pc);
+diff --git a/forge-game/src/main/java/forge/game/card/CardLists.java b/forge-game/src/main/java/forge/game/card/CardLists.java
+index 30abe93f2e..f546d9de12 100644
+--- a/forge-game/src/main/java/forge/game/card/CardLists.java
++++ b/forge-game/src/main/java/forge/game/card/CardLists.java
+@@ -28,6 +28,7 @@ import forge.game.staticability.StaticAbilityTapPowerValue;
+ import forge.util.IterableUtil;
+ import forge.util.MyRandom;
+ import forge.util.StreamUtil;
++import forge.util.collect.FCollection;
+ import forge.util.collect.FCollectionView;
+ 
+ import java.util.ArrayList;
+@@ -328,6 +329,16 @@ public class CardLists {
+      *         criteria; may be empty, but never null.
+      */
+     public static CardCollection filter(Iterable<Card> cardList, Predicate<Card> filt) {
++        if (cardList instanceof FCollection<?>) {
++            // its elements are unique already, so the result needs no duplicate check
++            final CardCollection result = new CardCollection();
++            for (final Card c : cardList) {
++                if (filt.test(c)) {
++                    result.addUnique(c);
++                }
++            }
++            return result;
++        }
+         return new CardCollection(IterableUtil.filter(cardList, filt));
+     }
+ 
+diff --git a/forge-game/src/main/java/forge/game/card/CardState.java b/forge-game/src/main/java/forge/game/card/CardState.java
+index d4fe5ae085..7477b36ac3 100644
+--- a/forge-game/src/main/java/forge/game/card/CardState.java
++++ b/forge-game/src/main/java/forge/game/card/CardState.java
+@@ -65,6 +65,9 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
+     private String name = "";
+     private CardType type = new CardType(false);
+     private CardTypeView changedType = null;
++    private static final int RULES_HOST_ADVENTURE = 16;
++    private static final int RULES_HOST_OMEN = 32;
++    private int typeFlags = 0;
+     private ManaCost manaCost = ManaCost.NO_COST;
+     // Track mana cost after adjustments from perpetual cost-changing effects for display
+     private ManaCost perpetualAdjustedManaCost = null;
+@@ -165,6 +168,19 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
+ 
+     public void updateTypes() {
+         this.changedType = getType().getTypeWithChanges(card.getChangedCardTypes());
++        updateTypeFlags();
++    }
++
++    /** The bits of replacementFlags() that come from the types. The types only change together with a call of this. */
++    private void updateTypeFlags() {
++        final CardTypeView typeWithChanges = getTypeWithChanges(); // LandTraitChanges
++        int flags = 0;
++        if (typeWithChanges.isPlaneswalker()) flags |= 2;
++        if (typeWithChanges.isBattle()) flags |= 4;
++        if (typeWithChanges.isSaga()) flags |= 8;
++        if (type.hasSubtype("Adventure")) flags |= RULES_HOST_ADVENTURE;
++        if (type.hasSubtype("Omen")) flags |= RULES_HOST_OMEN;
++        typeFlags = flags;
+     }
+     public void updateTypesForView() {
+         view.updateType(this);
+@@ -729,6 +745,7 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
+      * this state's own list (and the split halves' lists for the Original state), the card's trait
+      * change tables (Layer 3 by text, Layer 6), whether a Layer 4 effect removes intrinsic abilities
+      * (land type changes), and the keyword collection.
++     * The result is the cached list itself: read it, never cast it to something that can be changed.
+      */
+     public final FCollectionView<StaticAbility> getStaticAbilities() {
+         final Object traits = FSnapshotTable.versionOf(card.getChangedCardTraits());
+@@ -739,7 +756,7 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
+ 
+         CardState left = null;
+         CardState right = null;
+-        if (getStateName().equals(CardStateName.Original)) {
++        if (getStateName().equals(CardStateName.Original) && getCard().hasSeveralStates()) {
+             if (getCard().hasState(CardStateName.LeftSplit))
+                 left = getCard().getState(CardStateName.LeftSplit);
+             if (getCard().hasState(CardStateName.RightSplit))
+@@ -756,14 +773,14 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
+                 && cache.keywords == keywords && cache.removeIntrinsic == removeIntrinsic
+                 && cache.ownVersion == ownVersion
+                 && cache.leftVersion == leftVersion && cache.rightVersion == rightVersion) {
+-            return cache.value.shareCopy();
++            return cache.value;
+         }
+ 
+         // the stamps above were taken before building, so a change during the build is caught on the next read
+         final FCollection<StaticAbility> result = buildStaticAbilities();
+         staticCache = new StaticAbilitiesCache(result, traits, traitsByText, keywords, removeIntrinsic,
+                 ownVersion, leftVersion, rightVersion);
+-        return result.shareCopy();
++        return result;
+     }
+ 
+     /**
+@@ -826,6 +843,7 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
+     /**
+      * Cached and re-validated on every read, like getStaticAbilities. Besides the stamps used there, the
+      * hidden inputs (type flags, counters, ...) are evaluated on every read as a small bitmask and compared.
++     * The result is the cached list itself: read it, never cast it to something that can be changed.
+      */
+     public FCollectionView<ReplacementEffect> getReplacementEffects(boolean rulesHost) {
+         final Object traits = FSnapshotTable.versionOf(card.getChangedCardTraits());
+@@ -836,7 +854,7 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
+ 
+         CardState left = null;
+         CardState right = null;
+-        if (getStateName().equals(CardStateName.Original)) {
++        if (getStateName().equals(CardStateName.Original) && getCard().hasSeveralStates()) {
+             if (getCard().hasState(CardStateName.LeftSplit))
+                 left = getCard().getState(CardStateName.LeftSplit);
+             if (getCard().hasState(CardStateName.RightSplit))
+@@ -853,7 +871,7 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
+                 && cache.keywords == keywords && cache.flags == flags
+                 && cache.ownVersion == ownVersion
+                 && cache.leftVersion == leftVersion && cache.rightVersion == rightVersion) {
+-            return cache.value.shareCopy();
++            return cache.value;
+         }
+ 
+         // the stamps above were taken before building, so a change during the build is caught on the next read
+@@ -865,7 +883,7 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
+         } else {
+             replacementCacheNoRules = fresh;
+         }
+-        return result.shareCopy();
++        return result;
+     }
+ 
+     /** Same as staticAbilitiesStamp(), for the replacement effect list. */
+@@ -876,17 +894,14 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
+     /** Everything besides the tables, lists and keywords that decides what buildReplacementEffects returns. */
+     private int replacementFlags(final boolean rulesHost) {
+         int flags = card.hasRemoveIntrinsic() ? 1 : 0; // LandTraitChanges
+-        final CardTypeView typeWithChanges = getTypeWithChanges(); // LandTraitChanges
+-        if (typeWithChanges.isPlaneswalker()) flags |= 2;
+-        if (typeWithChanges.isBattle()) flags |= 4;
+-        if (typeWithChanges.isSaga()) flags |= 8;
++        flags |= rulesHost ? typeFlags : typeFlags & ~(RULES_HOST_ADVENTURE | RULES_HOST_OMEN);
+         if (rulesHost) {
+-            if (type.hasSubtype("Adventure")) flags |= 16;
+-            if (type.hasSubtype("Omen")) flags |= 32;
+             // Card.updateReplacementEffects
+-            if (card.getCounters(CounterEnumType.SHIELD) > 0) flags |= 64;
+-            if (card.getCounters(CounterEnumType.STUN) > 0) flags |= 128;
+-            if (card.getCounters(CounterEnumType.FINALITY) > 0) flags |= 256;
++            if (card.hasCounters()) {
++                if (card.getCounters(CounterEnumType.SHIELD) > 0) flags |= 64;
++                if (card.getCounters(CounterEnumType.STUN) > 0) flags |= 128;
++                if (card.getCounters(CounterEnumType.FINALITY) > 0) flags |= 256;
++            }
+         }
+         return flags;
+     }
+@@ -1135,6 +1150,7 @@ public class CardState implements GameObject, IHasSVars, ITranslatable {
+         staticAbilitiesVersion++;
+         if (lki) {
+             this.changedType = source.changedType;
++            updateTypeFlags();
+             if (source.landAbility != null) {
+                 landAbility = source.landAbility.copy(card, true);
+             }
+diff --git a/forge-game/src/main/java/forge/game/card/CounterCustomType.java b/forge-game/src/main/java/forge/game/card/CounterCustomType.java
+index d9a72808a9..fab2ee6ca6 100644
+--- a/forge-game/src/main/java/forge/game/card/CounterCustomType.java
++++ b/forge-game/src/main/java/forge/game/card/CounterCustomType.java
+@@ -1,5 +1,6 @@
+ package forge.game.card;
+ 
++import java.util.Collections;
+ import java.util.Map;
+ import java.util.Set;
+ import java.util.LinkedHashSet;
+@@ -7,17 +8,16 @@ import java.util.LinkedHashSet;
+ import com.google.common.collect.Maps;
+ 
+ public record CounterCustomType(String keyword) implements CounterType {
+-    private static Map<String, CounterCustomType> sMap = Maps.newHashMap();
++    private static Map<String, CounterCustomType> sMap = Collections.synchronizedMap(Maps.newHashMap());
+ 
+     public static CounterCustomType get(String s) {
+-        if (!sMap.containsKey(s)) {
+-            sMap.put(s, new CounterCustomType(s));
+-        }
+-        return sMap.get(s);
++        return sMap.computeIfAbsent(s, CounterCustomType::new);
+     }
+ 
+     public static Set<CounterType> getValues() {
+-        return new LinkedHashSet<CounterType>(sMap.values());
++        synchronized (sMap) {
++            return new LinkedHashSet<CounterType>(sMap.values());
++        }
+     }
+     
+     @Override
+diff --git a/forge-game/src/main/java/forge/game/card/CounterKeywordType.java b/forge-game/src/main/java/forge/game/card/CounterKeywordType.java
+index 2a4dede749..fd776c135d 100644
+--- a/forge-game/src/main/java/forge/game/card/CounterKeywordType.java
++++ b/forge-game/src/main/java/forge/game/card/CounterKeywordType.java
+@@ -1,5 +1,6 @@
+ package forge.game.card;
+ 
++import java.util.Collections;
+ import java.util.Map;
+ import java.util.Set;
+ import java.util.LinkedHashSet;
+@@ -17,7 +18,7 @@ public record CounterKeywordType(KeywordView keyword) implements CounterType {
+     static ImmutableList<String> keywordCounter = ImmutableList.of(
+             "Flying", "First Strike", "Double Strike", "Deathtouch", "Decayed", "Exalted", "Haste", "Hexproof",
+             "Indestructible", "Lifelink", "Menace", "Reach", "Shadow", "Trample", "Vigilance");
+-    private static Map<String, CounterKeywordType> sMap = Maps.newHashMap();
++    private static Map<String, CounterKeywordType> sMap = Collections.synchronizedMap(Maps.newHashMap());
+ 
+     public static CounterKeywordType get(String s) {
+         if (!sMap.containsKey(s)) {
+@@ -30,7 +31,9 @@ public record CounterKeywordType(KeywordView keyword) implements CounterType {
+         // add fixed first
+         Set<CounterType> result = keywordCounter.stream().map(CounterKeywordType::get).collect(Collectors.toCollection(LinkedHashSet::new));
+         // add variable ones later
+-        result.addAll(sMap.values());
++        synchronized (sMap) {
++            result.addAll(sMap.values());
++        }
+         return result;
+     }
+     
+diff --git a/forge-game/src/main/java/forge/game/keyword/Keyword.java b/forge-game/src/main/java/forge/game/keyword/Keyword.java
+index bb0527c27e..c840de2ba8 100644
+--- a/forge-game/src/main/java/forge/game/keyword/Keyword.java
++++ b/forge-game/src/main/java/forge/game/keyword/Keyword.java
+@@ -293,7 +293,7 @@ public enum Keyword {
+         return getKeywordDetails(k).getKey();
+     }
+ 
+-    private static final Map<String, Set<Keyword>> cardKeywordSetLookup = new HashMap<>();
++    private static final Map<String, Set<Keyword>> cardKeywordSetLookup = new java.util.concurrent.ConcurrentHashMap<>();
+ 
+     public static Set<Keyword> getKeywordSet(PaperCard card) {
+         String name = card.getName();
+diff --git a/forge-game/src/main/java/forge/game/replacement/ReplacementEffect.java b/forge-game/src/main/java/forge/game/replacement/ReplacementEffect.java
+index fa5ebf3f12..1fb627e529 100644
+--- a/forge-game/src/main/java/forge/game/replacement/ReplacementEffect.java
++++ b/forge-game/src/main/java/forge/game/replacement/ReplacementEffect.java
+@@ -17,6 +17,7 @@
+  */
+ package forge.game.replacement;
+ 
++import forge.util.GameScope;
+ import java.util.List;
+ import java.util.Map;
+ 
+@@ -44,8 +45,8 @@ import forge.util.TextUtil;
+  *
+  */
+ public abstract class ReplacementEffect extends TriggerReplacementBase {
+-    private static int maxId = 0;
+-    private static int nextId() { return ++maxId; }
++    private static final GameScope.Ids IDS = new GameScope.Ids();
++    private static int nextId() { return IDS.next(); }
+ 
+     /** The ID. */
+     private int id;
+diff --git a/forge-game/src/main/java/forge/game/spellability/SpellAbility.java b/forge-game/src/main/java/forge/game/spellability/SpellAbility.java
+index 6c9093e733..17f7821846 100644
+--- a/forge-game/src/main/java/forge/game/spellability/SpellAbility.java
++++ b/forge-game/src/main/java/forge/game/spellability/SpellAbility.java
+@@ -89,8 +89,8 @@ public abstract class SpellAbility extends CardTraitBase implements ISpellAbilit
+         "CloakUp", "CumulativeUpkeep", "DisguiseUp", "ManifestUp", "MorphUp", "Unlock",
+     };
+ 
+-    private static int maxId = 0;
+-    private static int nextId() { return ++maxId; }
++    private static final GameScope.Ids IDS = new GameScope.Ids();
++    private static int nextId() { return IDS.next(); }
+ 
+     public static class EmptySa extends SpellAbility {
+         public EmptySa(Card sourceCard) { super(sourceCard, Cost.Zero); setActivatingPlayer(sourceCard.getController());}
+diff --git a/forge-game/src/main/java/forge/game/spellability/SpellAbilityStackInstance.java b/forge-game/src/main/java/forge/game/spellability/SpellAbilityStackInstance.java
+index bbee24487b..7b75d7f521 100644
+--- a/forge-game/src/main/java/forge/game/spellability/SpellAbilityStackInstance.java
++++ b/forge-game/src/main/java/forge/game/spellability/SpellAbilityStackInstance.java
+@@ -17,6 +17,7 @@
+  */
+ package forge.game.spellability;
+ 
++import forge.util.GameScope;
+ import java.util.Set;
+ 
+ import forge.game.GameObject;
+@@ -38,8 +39,8 @@ import forge.util.TextUtil;
+  * @version $Id$
+  */
+ public class SpellAbilityStackInstance implements IIdentifiable, IHasCardView {
+-    private static int maxId = 0;
+-    public static int nextId() { return ++maxId; }
++    private static final GameScope.Ids IDS = new GameScope.Ids();
++    public static int nextId() { return IDS.next(); }
+ 
+     // At some point I want this functioning more like Target/Target Choices
+     // where the SA has an "active"
+diff --git a/forge-game/src/main/java/forge/game/staticability/StaticAbility.java b/forge-game/src/main/java/forge/game/staticability/StaticAbility.java
+index f594f233cb..86f5f2ecfc 100644
+--- a/forge-game/src/main/java/forge/game/staticability/StaticAbility.java
++++ b/forge-game/src/main/java/forge/game/staticability/StaticAbility.java
+@@ -52,8 +52,8 @@ import forge.util.*;
+  * The Class StaticAbility.
+  */
+ public class StaticAbility extends CardTraitBase implements IIdentifiable, Cloneable, Comparable<StaticAbility> {
+-    private static int maxId = 0;
+-    private static int nextId() { return ++maxId; }
++    private static final GameScope.Ids IDS = new GameScope.Ids();
++    private static int nextId() { return IDS.next(); }
+ 
+     private int id;
+ 
+diff --git a/forge-game/src/main/java/forge/game/staticability/StaticAbilityAlternativeCost.java b/forge-game/src/main/java/forge/game/staticability/StaticAbilityAlternativeCost.java
+index 74b112b3d6..2e3bc58132 100644
+--- a/forge-game/src/main/java/forge/game/staticability/StaticAbilityAlternativeCost.java
++++ b/forge-game/src/main/java/forge/game/staticability/StaticAbilityAlternativeCost.java
+@@ -20,7 +20,11 @@ public class StaticAbilityAlternativeCost {
+         List<SpellAbility> result = Lists.newArrayList();
+         // add source first in case it's LKI (alternate host)
+         CardCollection list = new CardCollection(source);
+-        list.addAll(source.getGame().getCardsIn(ZoneType.STATIC_ABILITIES_SOURCE_ZONES));
++        for (final Card ca : source.getGame().getCardsIn(ZoneType.STATIC_ABILITIES_SOURCE_ZONES)) {
++            if (!ca.equals(source)) {
++                list.addUnique(ca);
++            }
++        }
+         for (final Card ca : list) {
+             for (final StaticAbility stAb : ca.getStaticAbilities()) {
+                 if (!stAb.checkMode(StaticAbilityMode.AlternativeCost)) {
+diff --git a/forge-game/src/main/java/forge/game/trigger/Trigger.java b/forge-game/src/main/java/forge/game/trigger/Trigger.java
+index 7f5a193954..5c04b7409e 100644
+--- a/forge-game/src/main/java/forge/game/trigger/Trigger.java
++++ b/forge-game/src/main/java/forge/game/trigger/Trigger.java
+@@ -17,6 +17,7 @@
+  */
+ package forge.game.trigger;
+ 
++import forge.util.GameScope;
+ import com.google.common.collect.Lists;
+ import com.google.common.collect.Sets;
+ import forge.game.*;
+@@ -54,8 +55,8 @@ import java.util.function.Predicate;
+  * @version $Id$
+  */
+ public abstract class Trigger extends TriggerReplacementBase {
+-    private static int maxId = 0;
+-    private static int nextId() { return ++maxId; }
++    private static final GameScope.Ids IDS = new GameScope.Ids();
++    private static int nextId() { return IDS.next(); }
+ 
+     /**
+      * <p>
+@@ -63,7 +64,7 @@ public abstract class Trigger extends TriggerReplacementBase {
+      * </p>
+      */
+     public static void resetIDs() {
+-        Trigger.maxId = 50000;
++        IDS.set(50000);
+     }
+ 
+     /** The ID. */
