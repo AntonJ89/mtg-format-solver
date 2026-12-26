@@ -1,0 +1,8 @@
+
+01_4c_control.dck  vs  07_azorius_countersculpt_new.dck
+games played: 24 (requested 24); status: {'ok': 24}; draws/timeouts counted out: 0
+wall time 75s with 4 workers = 3.13s/game effective; mean in-game time 9.50s; mean turns 34.6
+01_4c_control.dck overall   13/24     54.2%  95% CI [35.1%, 72.1%]
+  A on the play           5/12     41.7%  95% CI [19.3%, 68.0%]
+  A on the draw           8/12     66.7%  95% CI [39.1%, 86.2%]
+player on the play        9/24     37.5%  95% CI [21.2%, 57.3%]

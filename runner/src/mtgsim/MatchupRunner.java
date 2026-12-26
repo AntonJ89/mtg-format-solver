@@ -97,6 +97,21 @@ public class MatchupRunner {
                     GameLogEntry e = entries.get(k);
                     tw.println(e.type().name() + "\t" + e.message().replace("\n", " "));
                 }
+                // SEEN lines: main-deck cards that left the library during the game (drawn, milled, tutored...),
+                // so per-card audits can divide casts by copies actually seen rather than copies in the deck.
+                for (Player p : g.getRegisteredPlayers()) {
+                    boolean isA = p.getRegisteredPlayer() == ra;
+                    Map<String, Integer> left = new TreeMap<>();
+                    for (Map.Entry<forge.item.PaperCard, Integer> e : (isA ? da : db).getMain()) {
+                        left.merge(e.getKey().getName(), e.getValue(), Integer::sum);
+                    }
+                    for (forge.game.card.Card c : p.getCardsIn(forge.game.zone.ZoneType.Library)) {
+                        left.computeIfPresent(c.getName(), (k, v) -> v - 1);
+                    }
+                    for (Map.Entry<String, Integer> e : left.entrySet()) {
+                        if (e.getValue() > 0) tw.println("SEEN\t" + (isA ? "A" : "B") + "\t" + e.getKey() + "\t" + e.getValue());
+                    }
+                }
             } catch (Exception ignored) {
             }
         }

@@ -1,0 +1,8 @@
+
+03_azorius_momo.dck  vs  06_selesnya_ouroboroid_new.dck
+games played: 24 (requested 24); status: {'ok': 24}; draws/timeouts counted out: 0
+wall time 46s with 4 workers = 1.93s/game effective; mean in-game time 5.12s; mean turns 12.5
+03_azorius_momo.dck overall   12/24     50.0%  95% CI [31.4%, 68.6%]
+  A on the play           7/12     58.3%  95% CI [32.0%, 80.7%]
+  A on the draw           5/12     41.7%  95% CI [19.3%, 68.0%]
+player on the play       14/24     58.3%  95% CI [38.8%, 75.5%]

@@ -1,0 +1,8 @@
+
+03_azorius_momo.dck  vs  04_dimir_uldaros_theorix_new.dck
+games played: 24 (requested 24); status: {'ok': 24}; draws/timeouts counted out: 0
+wall time 63s with 4 workers = 2.61s/game effective; mean in-game time 7.38s; mean turns 17.3
+03_azorius_momo.dck overall   21/24     87.5%  95% CI [69.0%, 95.7%]
+  A on the play          11/12     91.7%  95% CI [64.6%, 98.5%]
+  A on the draw          10/12     83.3%  95% CI [55.2%, 95.3%]
+player on the play       13/24     54.2%  95% CI [35.1%, 72.1%]

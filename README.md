@@ -61,7 +61,7 @@ built on this needs to report which AI it used and should be calibrated against 
 
 ## Next steps
 1. **Bo3:** Forge already has `GameRules.setAISideboardingEnabled`; its AI sideboarding is generic. Better: supply per-matchup sideboard plans (in/out lists) and apply them between games; loser chooses play/draw.
-2. **Meta scraping:** MTGGoldfish and mtgdecks block automated fetching (robots.txt). Options: MTGO official decklists on mtgo.com, Melee.gg, or a paid/partner API. Need archetype clustering to turn lists into a meta share table.
+2. **Meta data:** done, see `meta/README.md`: fetcher (mtgo.com or its GitHub mirror), archetype labelling + clustering, meta share table, 8-deck gauntlet, round robin and per-card audit. Next: fix the never-cast cards it flags (Countersculpt, Salt Vampire, Seasoned Cryomancer, Jace's Machinations, Meltstrider's Resolve) before trusting gauntlet results for those decks.
 3. **Deck generation:** start with local search: swap N cards from the sideboard/card pool, re-sim vs a meta-weighted gauntlet, keep improvements (needs ~1–2k games per candidate for ±2–3% CIs, so parallel cloud workers).
 4. **Engine reliability:** first pass done for the two test decks (`ENGINE_RELIABILITY.md`). Repeat the traced-game audit
    (`MTGSIM_TRACE` + `tools/audit_logs.py`) for every new meta deck and flag any main-deck card that is never cast or activated.

@@ -1,0 +1,8 @@
+
+04_dimir_uldaros_theorix_new.dck  vs  06_selesnya_ouroboroid_new.dck
+games played: 24 (requested 24); status: {'ok': 24}; draws/timeouts counted out: 0
+wall time 49s with 4 workers = 2.05s/game effective; mean in-game time 5.72s; mean turns 14.8
+04_dimir_uldaros_theorix_new.dck overall    1/24      4.2%  95% CI [ 0.7%, 20.2%]
+  A on the play           0/12      0.0%  95% CI [ 0.0%, 24.2%]
+  A on the draw           1/12      8.3%  95% CI [ 1.5%, 35.4%]
+player on the play       11/24     45.8%  95% CI [27.9%, 64.9%]

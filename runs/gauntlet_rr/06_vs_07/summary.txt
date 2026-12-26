@@ -1,0 +1,8 @@
+
+06_selesnya_ouroboroid_new.dck  vs  07_azorius_countersculpt_new.dck
+games played: 24 (requested 24); status: {'ok': 24}; draws/timeouts counted out: 0
+wall time 56s with 4 workers = 2.32s/game effective; mean in-game time 6.47s; mean turns 21.6
+06_selesnya_ouroboroid_new.dck overall   17/24     70.8%  95% CI [50.8%, 85.1%]
+  A on the play           9/12     75.0%  95% CI [46.8%, 91.1%]
+  A on the draw           8/12     66.7%  95% CI [39.1%, 86.2%]
+player on the play       13/24     54.2%  95% CI [35.1%, 72.1%]

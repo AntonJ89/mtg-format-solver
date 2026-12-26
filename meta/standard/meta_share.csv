@@ -1,0 +1,81 @@
+archetype,decks,share,top8,event_wins,match_wins,match_losses,labelled_by,cohesion
+"4c Control",144,0.1034,56,5,523,334,rule,0.935
+"Jund Sacrifice",126,0.0905,29,4,413,303,rule,0.966
+"Azorius Momo",119,0.0854,35,4,384,269,rule,0.985
+"Dimir Uldaros Theorix (new)",103,0.0739,36,4,343,256,cluster,0.880
+"Mono-Green Landfall",84,0.0603,28,5,273,194,rule,0.973
+"Selesnya Ouroboroid (new)",79,0.0567,15,1,248,204,cluster,0.946
+"Azorius Countersculpt (new)",71,0.0510,19,3,226,155,cluster,0.978
+"Dimir Midrange",69,0.0495,24,2,231,179,rule,0.940
+"Izzet Spellementals",63,0.0452,21,4,226,146,rule,0.963
+"Lifegain",57,0.0409,15,3,184,140,rule,0.972
+"Izzet Ral, Crackling Wit (new)",49,0.0352,9,0,126,128,cluster,0.935
+"Dimir Control",31,0.0223,3,2,115,74,fallback,0.978
+"Mono-Red Aggro",31,0.0223,8,2,96,78,rule,0.955
+"Boros Momo",23,0.0165,6,1,66,55,rule,0.944
+"Jund Aggro",21,0.0151,4,1,70,45,rule,0.804
+"Grixis Unknown",20,0.0144,3,1,51,52,none,0.417
+"4c Unknown",16,0.0115,4,0,45,38,none,0.404
+"Reanimator",15,0.0108,6,0,55,40,rule,0.861
+"Selesnya Unknown",14,0.0101,3,0,37,33,none,0.936
+"Izzet Looting",13,0.0093,2,0,32,35,rule,0.913
+"Izzet Unknown",13,0.0093,3,0,38,29,none,0.691
+"Jeskai Lessons",13,0.0093,3,2,41,33,rule,0.991
+"Grixis Aggro",11,0.0079,3,0,32,30,fallback,0.857
+"Rakdos Aggro",11,0.0079,2,1,28,29,rule,0.790
+"Rakdos Discard",11,0.0079,2,0,36,27,rule,0.900
+"Selesnya Landfall",11,0.0079,4,0,40,26,rule,0.933
+"Izzet Aggro",10,0.0072,3,0,40,24,fallback,0.925
+"Temur Omniscience",10,0.0072,3,0,31,23,rule,0.808
+"Mardu Discard",9,0.0065,3,0,19,17,rule,0.791
+"Orzhov Aristocrats",9,0.0065,3,0,32,21,rule,0.923
+"Golgari Midrange",8,0.0057,2,1,18,17,rule,0.713
+"Izzet Control",7,0.0050,1,0,15,22,fallback,0.791
+"Boros Dwarves",7,0.0050,1,0,23,18,rule,0.999
+"Temur Battlecrier",7,0.0050,2,0,24,16,rule,0.870
+"Boros Aggro",7,0.0050,1,0,24,20,rule,0.820
+"Jeskai Artifacts",6,0.0043,3,0,23,13,fallback,1.000
+"Azorius Artifacts",6,0.0043,2,1,15,10,fallback,0.847
+"Jeskai Momo",6,0.0043,0,0,15,18,rule,0.952
+"Grixis Control",6,0.0043,2,0,18,15,fallback,0.997
+"Boros Dragons",5,0.0036,1,0,9,13,rule,0.917
+"Boros Unknown",5,0.0036,1,0,13,13,none,0.685
+"Jeskai Manufacturing",4,0.0029,0,0,4,8,rule,0.787
+"Temur Unknown",4,0.0029,0,0,7,10,none,0.682
+"Jeskai Unknown",4,0.0029,1,0,9,10,none,1.000
+"Golgari Unknown",3,0.0022,0,0,9,9,none,0.870
+"Gruul Unknown",3,0.0022,0,0,6,8,none,0.548
+"Esper Unknown",3,0.0022,1,0,5,9,none,0.208
+"Bant AirbendingCombo",3,0.0022,2,0,9,7,rule,0.879
+"Temur Landfall",3,0.0022,2,1,11,5,rule,0.997
+"Mardu Aggro",3,0.0022,0,0,7,7,rule,0.930
+"Abzan Unknown",2,0.0014,1,0,8,4,none,0.050
+"Jund Unknown",2,0.0014,0,0,4,3,none,0.984
+"Rakdos Unknown",2,0.0014,0,0,3,7,none,0.850
+"Dimir Oculus",2,0.0014,0,0,4,8,rule,0.681
+"Mono-Black Aggro",2,0.0014,1,0,4,5,fallback,0.941
+"Dimir Excruciator",2,0.0014,0,0,5,6,rule,1.000
+"Esper SelfBounce",2,0.0014,0,0,6,5,rule,0.492
+"Sultai Unknown",1,0.0007,0,0,1,2,none,0.000
+"Mono-White Caretaker",1,0.0007,0,0,4,2,rule,0.000
+"Orzhov Unknown",1,0.0007,0,0,4,2,none,0.000
+"Simic Unknown",1,0.0007,0,0,0,1,none,0.000
+"Simic Landfall",1,0.0007,0,0,2,3,rule,0.000
+"Simic Control",1,0.0007,0,0,0,1,fallback,0.000
+"Jund Delirium",1,0.0007,0,0,3,3,rule,0.000
+"Sultai Control",1,0.0007,0,0,4,2,fallback,0.000
+"Abzan Yuna",1,0.0007,0,0,3,3,rule,0.000
+"4c Elementals",1,0.0007,0,0,4,2,fallback,0.000
+"4c Aggro",1,0.0007,0,0,1,4,fallback,0.000
+"Temur Harmonizer",1,0.0007,1,0,2,3,rule,0.000
+"Mono-Blue Unknown",1,0.0007,0,0,1,3,none,0.000
+"Esper Control",1,0.0007,1,0,4,2,fallback,0.000
+"Esper Oculus",1,0.0007,0,0,2,3,rule,0.000
+"Dimir Unknown",1,0.0007,0,0,0,2,none,0.000
+"Rakdos Lizards",1,0.0007,0,0,1,3,rule,0.000
+"Jeskai Control",1,0.0007,0,0,1,3,rule,0.000
+"5c Elementals",1,0.0007,0,0,1,2,fallback,0.000
+"Mono-Red Unknown",1,0.0007,1,0,2,1,none,0.000
+"Azorius Omniscience",1,0.0007,0,0,1,3,rule,0.000
+"5c Legends",1,0.0007,0,0,2,3,rule,0.000
+"Temur Elementals",1,0.0007,0,0,0,3,fallback,0.000

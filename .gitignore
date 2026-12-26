@@ -2,3 +2,6 @@ forge.jar
 run/
 runner/classes/
 results/*.part*
+runs/**/game_*.log
+runs/**/*.part*
+__pycache__/
