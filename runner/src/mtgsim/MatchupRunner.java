@@ -88,6 +88,19 @@ public class MatchupRunner {
         }
         long ms = (System.nanoTime() - t0) / 1_000_000;
 
+        // Optional trace: MTGSIM_TRACE=<dir> writes each game's full log (oldest first) to <dir>/game_<i>.log
+        String traceDir = System.getenv("MTGSIM_TRACE");
+        if (traceDir != null && !traceDir.isEmpty()) {
+            try (PrintWriter tw = new PrintWriter(new FileWriter(new File(traceDir, "game_" + gi + ".log")))) {
+                List<GameLogEntry> entries = g.getGameLog().getLogEntries(null);
+                for (int k = entries.size() - 1; k >= 0; k--) {
+                    GameLogEntry e = entries.get(k);
+                    tw.println(e.type().name() + "\t" + e.message().replace("\n", " "));
+                }
+            } catch (Exception ignored) {
+            }
+        }
+
         GameOutcome o = g.getOutcome();
         String winner = "draw";
         if (o != null && !o.isDraw()) winner = o.isWinner(ra) ? "A" : "B";
