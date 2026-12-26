@@ -14,6 +14,8 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
   See `ENGINE_RELIABILITY.md` for what each fixes, the before/after numbers, and the cards that are still unreliable.
 - `patches/forge-landfall-ai.patch` : second pass for the landfall deck (Harmonizer, Ba Sing Se, Defend the Rider, Icetill Explorer),
   applied after the two above.
+- `patches/forge-ai-control-cards.patch` : makes the AI cast five cards it never cast (Countersculpt, Jace's Machinations, Salt Vampire,
+  Seasoned Cryomancer, Meltstrider's Resolve), applied last. See `CONTROL_CARDS.md`.
 - `tools/audit_logs.py` : counts per-card AI behaviour (casts, earthbends, fetch cracks, Harmonizer targets, mulligans)
   from game logs written with `MTGSIM_TRACE=<dir>`.
 - `runner/src/mtgsim/MulliganProbe.java` : asks the AI to keep or mulligan random opening hands and prints the keep rate by land count.
@@ -24,7 +26,7 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
 
 ## Setup (Linux, JDK 17+, Maven)
     git clone --depth 1 https://github.com/Card-Forge/forge.git && cd forge
-    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch
+    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch ../mtgsim/patches/forge-ai-control-cards.patch
     mvn -B -q -T 4 -pl forge-gui-desktop -am -DskipTests -Dcheckstyle.skip package     # ~3 min first time
     cp forge-gui-desktop/target/forge-gui-desktop-*-jar-with-dependencies.jar ../mtgsim/forge.jar
     cd ../mtgsim && mkdir -p run && ln -sfn ../forge/forge-gui/res run/res
@@ -63,7 +65,7 @@ built on this needs to report which AI it used and should be calibrated against 
 
 ## Next steps
 1. **Bo3:** Forge already has `GameRules.setAISideboardingEnabled`; its AI sideboarding is generic. Better: supply per-matchup sideboard plans (in/out lists) and apply them between games; loser chooses play/draw.
-2. **Meta data:** done, see `meta/README.md`: fetcher (mtgo.com or its GitHub mirror), archetype labelling + clustering, meta share table, 8-deck gauntlet, round robin and per-card audit. Next: fix the never-cast cards it flags (Countersculpt, Salt Vampire, Seasoned Cryomancer, Jace's Machinations, Meltstrider's Resolve) before trusting gauntlet results for those decks.
+2. **Meta data:** done, see `meta/README.md`: fetcher (mtgo.com or its GitHub mirror), archetype labelling + clustering, meta share table, 8-deck gauntlet, round robin and per-card audit. The five never-cast cards it flagged are fixed, see `CONTROL_CARDS.md`.
 3. **Deck generation:** start with local search: swap N cards from the sideboard/card pool, re-sim vs a meta-weighted gauntlet, keep improvements (needs ~1–2k games per candidate for ±2–3% CIs, so parallel cloud workers).
 4. **Engine reliability:** first pass done for the two test decks (`ENGINE_RELIABILITY.md`). Repeat the traced-game audit
    (`MTGSIM_TRACE` + `tools/audit_logs.py`) for every new meta deck and flag any main-deck card that is never cast or activated.
