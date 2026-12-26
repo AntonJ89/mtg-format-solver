@@ -1,0 +1,76 @@
+{
+ "deck": "meta/standard/gauntlet/02_azorius_momo.dck",
+ "forge": "6876171605be4f22",
+ "accepted": [],
+ "rounds": [
+  {
+   "round": 1,
+   "swap": "-1 Get Lost, +1 Erode",
+   "verdict": "not proven",
+   "diff": 0.01284745325557295,
+   "se": 0.014174198908342501,
+   "games": 400,
+   "replayed": 146,
+   "base_win": 0.5874952514595384,
+   "base_se": 0.02465794109525097,
+   "screening": [
+    {
+     "swap": "-1 Get Lost, +1 Erode",
+     "diff": 0.012747484737484742,
+     "se": 0.02351558043582532,
+     "games": 176,
+     "replayed": 82
+    },
+    {
+     "swap": "-1 Get Lost, +1 Fatehold Charm",
+     "diff": -0.020685714285714283,
+     "se": 0.033994389368238336,
+     "games": 88,
+     "replayed": 46
+    },
+    {
+     "swap": "-1 Get Lost, +1 Seam Rip",
+     "diff": -0.00047619047619047603,
+     "se": 0.03464981485770901,
+     "games": 88,
+     "replayed": 46
+    },
+    {
+     "swap": "-1 Practiced Offense, +1 Seam Rip",
+     "diff": -0.0058117521367521355,
+     "se": 0.02155269990049472,
+     "games": 176,
+     "replayed": 71
+    },
+    {
+     "swap": "-1 The Wondrous Wasp, +1 Seam Rip",
+     "diff": -0.008983333333333328,
+     "se": 0.053707591455607225,
+     "games": 44,
+     "replayed": 24
+    },
+    {
+     "swap": "-1 Practiced Offense, +1 Erode",
+     "diff": -0.0197625,
+     "se": 0.04746918118296762,
+     "games": 44,
+     "replayed": 23
+    },
+    {
+     "swap": "-1 Plains, +1 Abandoned Air Temple",
+     "diff": -0.03157083333333333,
+     "se": 0.06942267111145026,
+     "games": 44,
+     "replayed": 44
+    },
+    {
+     "swap": "-1 The Wondrous Wasp, +1 Erode",
+     "diff": -0.05346666666666666,
+     "se": 0.06208435860025286,
+     "games": 44,
+     "replayed": 24
+    }
+   ]
+  }
+ ]
+}

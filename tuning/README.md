@@ -44,6 +44,9 @@ Set up Forge as in the top-level README and compile both runners:
 - A known improvement is found: Azorius Momo with its 4 Quantum Riddlers replaced by Plains, tuned with
   `--swap "4 Plains > 4 Quantum Riddler" --confirm 200`, gave +8.3 points (+1.4 to +15.2), verdict "better".
   (Run on the build before `patches/forge-landfall-ai.patch`.)
-- Speed: about 2,000 to 3,000 games an hour once running on 4 cores; the first minutes are slower.
+- Example on the refreshed gauntlet, 8 swaps of Azorius Momo ([report](../runs/tune_momo/TUNE.md)): no swap proven.
+  The leader, -1 Get Lost +1 Erode, gave +1.3 points (-1.5 to +4.1) over 400 fresh games.
+- Speed of that run: 1,082 games in 12 minutes on 4 cores (start-up included), with 742 more skipped. From its error
+  bar, proving a 1-point gain for one spell-for-spell swap takes about 3,100 confirmation games, roughly 45 minutes.
 
 Unit tests: `python3 tuning/test_tune.py`.

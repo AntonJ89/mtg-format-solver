@@ -65,6 +65,6 @@ built on this needs to report which AI it used and should be calibrated against 
 1. **Bo3:** Forge already has `GameRules.setAISideboardingEnabled`; its AI sideboarding is generic. Better: supply per-matchup sideboard plans (in/out lists) and apply them between games; loser chooses play/draw.
 2. **Meta data:** done, see `meta/README.md`: fetcher (mtgo.com or its GitHub mirror), archetype labelling + clustering, meta share table, 8-deck gauntlet, round robin and per-card audit. Next: fix the never-cast cards it flags (Countersculpt, Salt Vampire, Seasoned Cryomancer, Jace's Machinations, Meltstrider's Resolve) before trusting gauntlet results for those decks.
 3. **Deck tuning:** done for one-for-one swaps, see `tuning/README.md`: tries card swaps that real lists support, replays the
-   meta-weighted gauntlet with shared shuffles, and keeps a swap only if fresh games prove it better. Next: more machines, so that small gains can be measured.
+   meta-weighted gauntlet with shared shuffles, and keeps a swap only if fresh games prove it better. Next: re-run after each AI fix, and tune the other decks.
 4. **Engine reliability:** first pass done for the two test decks (`ENGINE_RELIABILITY.md`). Repeat the traced-game audit
    (`MTGSIM_TRACE` + `tools/audit_logs.py`) for every new meta deck and flag any main-deck card that is never cast or activated.
