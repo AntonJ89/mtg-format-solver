@@ -34,6 +34,8 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
   `hybrid` or `full` (Forge's simulation AIs). Unset leaves Forge's default.
 - `patches/forge-ai-held-main-deck-cards.patch` : Nurturing Pixie, Jeskai Revelation, Together as One and Settle the Wreckage; applied last.
   See `HELD_CARDS.md`.
+- `patches/forge-ai-deep-playout.patch` : an experimental stronger AI player, off by default, and `tools/strength_test.py`, which pits AI
+  strengths against each other. It plays no better than Forge's full-strength search; see `STRONGER_AI.md`.
 - `tools/audit_logs.py` : counts per-card AI behaviour (casts, earthbends, fetch cracks, Harmonizer targets, mulligans)
   from game logs written with `MTGSIM_TRACE=<dir>`.
 - `calibration/` : scores simulated win rates against real MTGO match records and tracks the gap after every change.

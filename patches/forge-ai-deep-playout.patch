@@ -1,0 +1,612 @@
+diff --git a/forge-ai/src/main/java/forge/ai/AiController.java b/forge-ai/src/main/java/forge/ai/AiController.java
+index edc2e01963..359dafadab 100644
+--- a/forge-ai/src/main/java/forge/ai/AiController.java
++++ b/forge-ai/src/main/java/forge/ai/AiController.java
+@@ -1662,6 +1662,16 @@ public class AiController {
+ 
+     // declares blockers for given defender in a given combat
+     public void declareBlockersFor(Player defender, Combat combat) {
++        if (blockOverride != null) {
++            final Map<Card, Card> blocks = blockOverride;
++            blockOverride = null;
++            for (final Map.Entry<Card, Card> e : blocks.entrySet()) {
++                if (CombatUtil.canBlock(e.getValue(), e.getKey(), combat)) {
++                    combat.addBlocker(e.getValue(), e.getKey());
++                }
++            }
++            return;
++        }
+         final long id = AITimeoutTracker.key(game.getId(), player.getId());
+         final long timeoutNanos = TimeUnit.SECONDS.toNanos(game.getAITimeout());
+         AITimeoutTracker.begin(id, timeoutNanos);
+@@ -1673,6 +1683,7 @@ public class AiController {
+             try {
+                 // When player != defender, AI should declare blockers for its benefit.
+                 block.assignBlockersForCombat(combat);
++                refineBlocksWithFlatMonteCarlo(defender, combat);
+             } catch (AITimeoutTracker.Expired e) {
+                 // out of time: keep the blocks decided so far (each block is added atomically, so combat stays consistent)
+                 AITimeoutTracker.disarm(limit); // the fallback below must not be cut short again
+@@ -1687,6 +1698,37 @@ public class AiController {
+         }
+     }
+ 
++    /** In a simulated game: the blocks (blocker to attacker) to declare instead of asking the heuristics, used once. */
++    private Map<Card, Card> blockOverride;
++
++    public void setBlockOverride(final Map<Card, Card> blocks) {
++        blockOverride = blocks;
++    }
++
++    /**
++     * Monte Carlo for the block, when {@link FlatMonteCarloPicker.Config#searchBlocks} asks for it: only for the AI's own
++     * creatures in the real game, with the heuristics' block already in {@code combat}. Replaces it by another legal
++     * block when rollouts clearly prefer one.
++     */
++    private void refineBlocksWithFlatMonteCarlo(final Player defender, final Combat combat) {
++        if (defender != player || !flatMonteCarloActive() || !isFlatMonteCarloMax()
++                || !game.getPhaseHandler().is(PhaseType.COMBAT_DECLARE_BLOCKERS)) {
++            return;
++        }
++        final FlatMonteCarloPicker.Config cfg = flatMonteCarloConfig();
++        if (cfg == null || !cfg.searchBlocks) {
++            return;
++        }
++        final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.chooseBlocks(player, combat, cfg);
++        lastFlatMcResult = result;
++        FlatMonteCarloStats.record(result);
++        flatMcTurnSpentNanos += result.elapsedNanos;
++        noteFlatMcOutcome(result.reason);
++        if (result.decidedByRollouts && result.blocks != null) {
++            FlatMonteCarloPicker.applyBlocks(combat, player, result.blocks);
++        }
++    }
++
+     /** In a simulated game: the attack to declare instead of asking the heuristics (set by a rollout, used once). */
+     private Map<Card, GameEntity> attackOverride;
+ 
+@@ -3019,6 +3061,9 @@ public class AiController {
+         } else if (game.getAIFlatMonteCarloLite()) {
+             cfg.mobileLite();
+         }
++        if (flatMcTuning != null) {
++            flatMcTuning.accept(cfg);
++        }
+         if (flatMcSlowTrips > 0) {
+             // Back after a pause for slowness: a smaller search, and no look at the opponent's turn, which costs most.
+             cfg.maxCandidates = Math.max(3, cfg.maxCandidates - 2 * flatMcSlowTrips);
+@@ -3222,6 +3267,12 @@ public class AiController {
+     }
+ 
+     private Boolean flatMcAttackOverride;
++    private java.util.function.Consumer<FlatMonteCarloPicker.Config> flatMcTuning;
++
++    /** Changes the search settings of this player only, after the profile and maximum strength are applied (null: no change). */
++    public void setFlatMonteCarloTuning(final java.util.function.Consumer<FlatMonteCarloPicker.Config> tuning) {
++        flatMcTuning = tuning;
++    }
+ 
+     /** Mulligans and bottoms cards by the deck plan: asked for in the profile, or part of maximum strength. */
+     public boolean useSmartMulligan() {
+diff --git a/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java b/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+index fa84d276ef..62fbdc4570 100644
+--- a/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
++++ b/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+@@ -230,6 +230,22 @@ public final class FlatMonteCarloPicker {
+          * per play.
+          */
+         public boolean opponentResponses = true;
++        /**
++         * Deep playouts (0 = off): every sample is played on for this many further turns, both players run by their
++         * heuristic AIs. The first of them counts for {@link #opponentLookaheadPercent}, as without deep playouts but for
++         * every kind of decision, attacks included; how the playout ends (a win, a loss, or the board if nobody has won
++         * yet) then counts for {@link #deepPercent} of the sample's value.
++         */
++        public int deepTurns = 0;
++        /** Compare other blocks with the one the heuristics chose. Needs {@link #deepTurns}, or a chump block looks like a waste. */
++        public boolean searchBlocks = false;
++        /**
++         * Share (percent) of a sample's value that comes from the end of the deep playout. That end depends far more on
++         * the cards drawn than on the decision, so a large share needs many more samples.
++         */
++        public int deepPercent = 25;
++        /** Standard errors by which a line must beat the heuristic line on the paired samples (0 = majority rule only). */
++        public double deepOverrideZ = 0;
+ 
+         /** This configuration for a decision with this many candidates: the lookahead is dropped when it is too many. */
+         Config forDecision(final int candidates) {
+@@ -366,6 +382,8 @@ public final class FlatMonteCarloPicker {
+         public final GameObject target;
+         /** For {@link Mode#ATTACK}: the attack set rollouts chose (empty = no attack), else null. */
+         public Map<Card, GameEntity> attackers;
++        /** For {@link Mode#BLOCK}: the block rollouts chose, blocker to attacker (empty = no block), else null. */
++        public Map<Card, Card> blocks;
+ 
+         Result(final SpellAbility choice, final boolean hold, final boolean decidedByRollouts,
+                final int candidatesEvaluated, final int rollouts, final long elapsedNanos, final String reason) {
+@@ -421,6 +439,14 @@ public final class FlatMonteCarloPicker {
+          * what the heuristics wanted (see keepsMoreDangerousTarget).
+          */
+         final Card aim;
++        /** For a block decision: what each blocker blocks; empty means no block. Null for everything else. */
++        Map<Card, Card> blocks;
++
++        static Candidate ofBlocks(final Map<Card, Card> blocks) {
++            final Candidate c = new Candidate((SpellAbility) null);
++            c.blocks = blocks;
++            return c;
++        }
+ 
+         Candidate(final Map<Card, GameEntity> attackers) {
+             this.sa = null;
+@@ -447,11 +473,14 @@ public final class FlatMonteCarloPicker {
+         }
+ 
+         boolean isHold() {
+-            return sa == null && attackers == null;
++            return sa == null && attackers == null && blocks == null;
+         }
+ 
+         /** Name for statistics: the card of the play, or HOLD. */
+         String label() {
++            if (blocks != null) {
++                return "BLOCK" + blocks;
++            }
+             if (attackers != null) {
+                 return "ATTACK" + attackers.keySet();
+             }
+@@ -465,8 +494,8 @@ public final class FlatMonteCarloPicker {
+ 
+         @Override
+         public String toString() {
+-            if (attackers != null) {
+-                return "ATTACK" + attackers.keySet();
++            if (blocks != null || attackers != null) {
++                return label();
+             }
+             return isHold() ? "HOLD" : target == null ? String.valueOf(sa) : sa + " -> " + target;
+         }
+@@ -509,7 +538,9 @@ public final class FlatMonteCarloPicker {
+          * The AI's own turn, blockers declared, empty stack: pass (the block stands and the damage is dealt) or use a trick
+          * now, when the opponent can no longer change the block. The combat is played out, scored at the second main phase.
+          */
+-        BLOCKED
++        BLOCKED,
++        /** Declaring blockers: compare blocks, play the combat and the rest of the opponent's turn out from there. */
++        BLOCK
+     }
+ 
+     public static Result choose(final Player player, final List<SpellAbility> approved, final List<SpellAbility> extras,
+@@ -743,6 +774,10 @@ public final class FlatMonteCarloPicker {
+             }
+         }
+ 
++        if (best != 0 && cfg.deepTurns > 0 && cfg.deepOverrideZ > 0 && !clearlyBetter(vals[best], vals[0], Math.min(count[0], count[best]), cfg.deepOverrideZ)) {
++            best = 0; // deep playouts end in wins and losses, so a lead of a few samples can be chance
++        }
++
+         if (best == 0 && approved.isEmpty() && mode == Mode.MAIN) {
+             // The heuristics approved nothing, so index 0 is passing and a discovered play has to beat it by a margin. A
+             // plus ability of a Planeswalker is worth little in the score (two points a loyalty counter) but costs nothing
+@@ -782,6 +817,7 @@ public final class FlatMonteCarloPicker {
+         }
+         final Result decided = new Result(chosen.sa, chosen.isHold(), true, evaluated, rollouts, elapsed, reason, prunedCount, chosen.target);
+         decided.attackers = chosen.attackers;
++        decided.blocks = chosen.blocks;
+         return decided;
+     }
+ 
+@@ -797,6 +833,23 @@ public final class FlatMonteCarloPicker {
+         return (int) Math.max(2, Math.min(n, lines));
+     }
+ 
++    /** Whether {@code line} beats {@code base} by at least {@code z} standard errors over their first {@code pairs} samples. */
++    static boolean clearlyBetter(final long[] line, final long[] base, final int pairs, final double z) {
++        if (pairs < 2) {
++            return false;
++        }
++        double sum = 0;
++        double squares = 0;
++        for (int i = 0; i < pairs; i++) {
++            final double d = line[i] - base[i];
++            sum += d;
++            squares += d * d;
++        }
++        final double mean = sum / pairs;
++        final double variance = Math.max(0.0, (squares - pairs * mean * mean) / (pairs - 1));
++        return mean > z * Math.sqrt(variance / pairs);
++    }
++
+     /** How many samples every line still in the race has. */
+     static int sharedSamples(final int[] count, final boolean[] invalid, final boolean[] pruned, final int candidates) {
+         int shared = Integer.MAX_VALUE;
+@@ -1896,7 +1949,7 @@ public final class FlatMonteCarloPicker {
+             simGame.AI_TIMEOUT = Math.min(simGame.AI_TIMEOUT, ROLLOUT_AI_TIMEOUT_SECONDS);
+             HiddenInfoShuffler.shuffle(simGame, sim.getGameCopier(), player, new Random(seed ^ HIDDEN_INFO_SALT));
+ 
+-            final Long value;
++            Long value;
+             switch (mode) {
+                 case RESPOND:
+                     value = rolloutRespond(sim, simGame, simAi, cand, cfg, playoutPlays);
+@@ -1907,6 +1960,9 @@ public final class FlatMonteCarloPicker {
+                 case ATTACK:
+                     value = rolloutAttack(sim, simGame, simAi, cand, cfg, playoutPlays);
+                     break;
++                case BLOCK:
++                    value = rolloutBlocks(sim, simGame, simAi, cand, cfg, playoutPlays);
++                    break;
+                 case BLOCKED:
+                     value = rolloutBlocked(sim, simGame, simAi, cand, cfg, playoutPlays);
+                     break;
+@@ -1914,6 +1970,9 @@ public final class FlatMonteCarloPicker {
+                     value = rolloutMain(sim, simGame, simAi, cand, cfg, playoutPlays);
+                     break;
+             }
++            if (cfg.deepTurns > 0 && value != null && value != WIN_VALUE && value != LOSS_VALUE) {
++                value = withDeepPlayout(simGame, simAi, cfg, playoutPlays, value);
++            }
+             return value;
+         } catch (final AITimeoutTracker.Expired e) {
+             throw e;
+@@ -1955,7 +2014,7 @@ public final class FlatMonteCarloPicker {
+             }
+         }
+         final Long own = valueAtSecondMain(simGame, simAi, cand, cfg, true);
+-        if (cfg.opponentLookaheadPercent <= 0 || own == null || own == WIN_VALUE || own == LOSS_VALUE) {
++        if (cfg.deepTurns > 0 || cfg.opponentLookaheadPercent <= 0 || own == null || own == WIN_VALUE || own == LOSS_VALUE) {
+             return own;
+         }
+         return withOpponentTurn(simGame, simAi, cand, cfg, playoutPlays, own);
+@@ -2108,6 +2167,214 @@ public final class FlatMonteCarloPicker {
+         return valueAtSecondMain(simGame, simAi, cand, cfg, true);
+     }
+ 
++    // ------------------------------------------------------------------------------------------------ blocks
++
++    /** Blocks compared at most (the heuristics' own block included). */
++    static final int MAX_BLOCK_CANDIDATES = 8;
++
++    /**
++     * Compares blocks for the declaration in progress: what the heuristics chose, not blocking, one block fewer, and one
++     * more (on an attacker that gets through, or a second blocker on one that is blocked). Each is played out in a copy.
++     *
++     * @return the verdict; {@link Result#blocks} is the block to make when rollouts decided, otherwise null
++     */
++    public static Result chooseBlocks(final Player player, final forge.game.combat.Combat combat, final Config cfg) {
++        final long start = System.nanoTime();
++        try {
++            final List<Candidate> cands = buildBlockCandidates(player, combat);
++            if (cands.size() < 2) {
++                return Result.keepHeuristic(null, "single-candidate");
++            }
++            return chooseImpl(player, new ArrayList<>(), new ArrayList<>(), cfg, null, start, Mode.BLOCK, cands);
++        } catch (final AITimeoutTracker.Expired e) {
++            return new Result(null, false, false, 0, 0, System.nanoTime() - start, "deadline");
++        } catch (final RuntimeException e) {
++            reportFailure(e);
++            return new Result(null, false, false, 0, 0, System.nanoTime() - start, "error");
++        } finally {
++            rolloutDeadlineNanos = Long.MAX_VALUE;
++        }
++    }
++
++    /** Replaces the blocks of {@code player}'s creatures by these. */
++    public static void applyBlocks(final forge.game.combat.Combat combat, final Player player, final Map<Card, Card> blocks) {
++        for (final Card blocker : new ArrayList<>(combat.getAllBlockers())) {
++            if (player.equals(blocker.getController())) {
++                combat.undoBlockingAssignment(blocker);
++            }
++        }
++        for (final Map.Entry<Card, Card> e : blocks.entrySet()) {
++            combat.addBlocker(e.getValue(), e.getKey());
++        }
++    }
++
++    private static List<Candidate> buildBlockCandidates(final Player player, final forge.game.combat.Combat combat) {
++        final List<Candidate> cands = new ArrayList<>();
++        final Map<Card, Card> heuristic = new LinkedHashMap<>();
++        for (final Card blocker : combat.getAllBlockers()) {
++            final List<Card> blocked = combat.getAttackersBlockedBy(blocker);
++            if (!player.equals(blocker.getController()) || blocked.size() != 1) {
++                return cands; // a teammate's block, or one creature blocking several: left to the heuristics
++            }
++            heuristic.put(blocker, blocked.get(0));
++        }
++        final Set<Map<Card, Card>> seen = new HashSet<>();
++        cands.add(Candidate.ofBlocks(heuristic)); // index 0: what the heuristics would do
++        seen.add(heuristic);
++        try {
++            final List<Map<Card, Card>> others = new ArrayList<>();
++            others.add(new LinkedHashMap<>());
++            final List<Card> attackers = new ArrayList<>(combat.getAttackers());
++            attackers.removeIf(a -> !player.equals(combat.getDefenderPlayerByAttacker(a)));
++            attackers.sort((a, b) -> Integer.compare(b.getNetCombatDamage(), a.getNetCombatDamage()));
++            final List<Card> free = new ArrayList<>(player.getCreaturesInPlay());
++            free.removeAll(heuristic.keySet());
++            free.sort((a, b) -> Integer.compare(ComputerUtilCard.evaluateCreature(a), ComputerUtilCard.evaluateCreature(b)));
++            // one more: the cheapest creature that can, and the cheapest that deals the damage the attacker dies from
++            for (final Card attacker : attackers) {
++                int damage = 0;
++                for (final Card b : combat.getBlockers(attacker)) {
++                    damage += b.getNetCombatDamage();
++                }
++                Card any = null;
++                Card kills = null;
++                for (final Card b : free) {
++                    if (!forge.game.combat.CombatUtil.canBlock(attacker, b, combat)) {
++                        continue;
++                    }
++                    any = any == null ? b : any;
++                    if (kills == null && damage + b.getNetCombatDamage() >= attacker.getLethalDamage()) {
++                        kills = b;
++                    }
++                }
++                for (final Card b : any == kills ? Arrays.asList(kills) : Arrays.asList(kills, any)) {
++                    if (b != null) {
++                        final Map<Card, Card> more = new LinkedHashMap<>(heuristic);
++                        more.put(b, attacker);
++                        others.add(more);
++                    }
++                }
++            }
++            for (final Card blocker : heuristic.keySet()) {
++                final Map<Card, Card> fewer = new LinkedHashMap<>(heuristic);
++                fewer.remove(blocker);
++                others.add(fewer);
++            }
++            for (final Map<Card, Card> blocks : others) {
++                if (cands.size() >= MAX_BLOCK_CANDIDATES) {
++                    break;
++                }
++                if (seen.add(blocks)) {
++                    applyBlocks(combat, player, blocks);
++                    if (forge.game.combat.CombatUtil.validateBlocks(combat, player) == null) {
++                        cands.add(Candidate.ofBlocks(blocks));
++                    }
++                }
++            }
++        } finally {
++            applyBlocks(combat, player, heuristic);
++        }
++        return cands;
++    }
++
++    /** One sample of one block: declare it in the copy and play the opponent's turn on through their second main phase. */
++    private static Long rolloutBlocks(final GameSimulator sim, final Game simGame, final Player simAi, final Candidate cand,
++                                      final Config cfg, final int playoutPlays) {
++        final PhaseHandler ph = simGame.getPhaseHandler();
++        final forge.game.combat.Combat simCombat = ph.getCombat();
++        if (simCombat == null || !ph.is(PhaseType.COMBAT_DECLARE_BLOCKERS)
++                || !(simAi.getController() instanceof PlayerControllerAi)) {
++            lastRolloutProblem = "no-combat";
++            return null;
++        }
++        final Map<Card, Card> mapped = new LinkedHashMap<>();
++        for (final Map.Entry<Card, Card> e : cand.blocks.entrySet()) {
++            final Card blocker = sim.getGameCopier().find(e.getKey());
++            final Card attacker = sim.getGameCopier().find(e.getValue());
++            if (blocker == null || attacker == null) {
++                lastRolloutProblem = "block-map";
++                return null;
++            }
++            mapped.put(blocker, attacker);
++        }
++        applyBlocks(simCombat, simAi, Collections.emptyMap());
++        ((PlayerControllerAi) simAi.getController()).getAi().setBlockOverride(mapped);
++        ph.devDeclareBlockers();
++        if (!simGame.isGameOver()) {
++            ph.devAdvanceToPhase(PhaseType.MAIN2, () -> GameSimulator.resolveStack(simGame, simAi));
++            if (!simGame.isGameOver()) {
++                playOut(simGame, simAi.getWeakestOpponent(), playoutPlays);
++            }
++        }
++        return valueAtSecondMain(simGame, simAi, cand, cfg, false);
++    }
++
++    /** What a win or a loss at the end of a deep playout is worth, in evaluator points (an even board is around 0). */
++    static final int DEEP_RESULT_VALUE = 3000;
++    /** A win a turn earlier, or a loss a turn later, is worth this much. */
++    static final int DEEP_TURN_VALUE = 60;
++
++    /**
++     * Plays the copy on for {@link Config#deepTurns} turns with both players' heuristic AIs and blends how that ends
++     * with the value the sample had at the end of the decision's own turn. This is what lets a sample see a race, a
++     * sweeper next turn or a card engine paying off, which the board after one turn does not show.
++     */
++    private static Long withDeepPlayout(final Game simGame, final Player simAi, final Config cfg, final int playoutPlays,
++                                        final long own) {
++        final PhaseHandler ph = simGame.getPhaseHandler();
++        int turns = 0;
++        long near = own;
++        while (turns < cfg.deepTurns && !simGame.isGameOver() && simAi.isInGame()) {
++            final Player other = ph.getPlayerTurn().getWeakestOpponent();
++            if (other == null || !ph.devAdvanceThroughTurnEnd(PhaseType.MAIN1, () -> GameSimulator.resolveStack(simGame, other))
++                    && !simGame.isGameOver()) {
++                return own; // cannot be played on (reversed turn order)
++            }
++            turns++;
++            if (simGame.isGameOver()) {
++                break;
++            }
++            final Player active = ph.getPlayerTurn();
++            final Player defender = active.getWeakestOpponent();
++            playOut(simGame, active, playoutPlays);
++            if (!simGame.isGameOver() && ph.getPhase().isBefore(PhaseType.MAIN2)) {
++                ph.devAdvanceToPhase(PhaseType.MAIN2, () -> GameSimulator.resolveStack(simGame, defender));
++                playOut(simGame, active, playoutPlays);
++            }
++            if (turns == 1) {
++                if (simGame.isGameOver() || !simAi.isInGame()) {
++                    break;
++                }
++                near = own + (boardValue(simGame, simAi, cfg) - own) * cfg.opponentLookaheadPercent / 100;
++            }
++        }
++        if (turns == 1) {
++            if (!simGame.isGameOver() && simAi.isInGame()) {
++                return clampOpen(near);
++            }
++            // decided on the very next turn: as certain as the one-turn lookahead takes it to be
++            return simAi.hasWon() ? clampOpen(own + (long) LOOKAHEAD_WIN_BONUS * cfg.opponentLookaheadPercent / 100)
++                    : deathOnOpponentTurn(own);
++        }
++        final long later;
++        if (simGame.isGameOver() || !simAi.isInGame()) {
++            later = simAi.hasWon() ? DEEP_RESULT_VALUE + (long) DEEP_TURN_VALUE * (cfg.deepTurns - turns)
++                    : -DEEP_RESULT_VALUE - (long) DEEP_TURN_VALUE * (cfg.deepTurns - turns);
++        } else {
++            later = Math.max(-DEEP_RESULT_VALUE, Math.min(DEEP_RESULT_VALUE, boardValue(simGame, simAi, cfg)));
++        }
++        return clampOpen(near + (later - near) * cfg.deepPercent / 100);
++    }
++
++    private static long boardValue(final Game simGame, final Player simAi, final Config cfg) {
++        return (long) new GameStateEvaluator().getScoreForGameState(simGame, simAi).value + StrategicEvaluator.adjust(simAi, cfg);
++    }
++
++    /** Keeps a position that is not decided strictly between the terminal values. */
++    private static long clampOpen(final long value) {
++        return Math.max(LOSS_VALUE + 1, Math.min(WIN_VALUE - 1, value));
++    }
++
+     /** What winning during the opponent's turn adds, relative to how the line looked before. */
+     private static final int LOOKAHEAD_WIN_BONUS = 1500;
+     /**
+diff --git a/forge-game/src/main/java/forge/game/phase/PhaseHandler.java b/forge-game/src/main/java/forge/game/phase/PhaseHandler.java
+index 8691a5c0c3..bf5d78ef12 100644
+--- a/forge-game/src/main/java/forge/game/phase/PhaseHandler.java
++++ b/forge-game/src/main/java/forge/game/phase/PhaseHandler.java
+@@ -1349,6 +1349,16 @@ public class PhaseHandler implements IHasForgeLog {
+         declareAttackersTurnBasedAction();
+     }
+ 
++    /**
++     * For AI simulation on a copy of the game that is in the declare blockers step: runs the declaration again (the
++     * defending player's controller is asked), after the caller has cleared the blocks of the copied combat.
++     */
++    public final void devDeclareBlockers() {
++        game.getStack().freezeStack(null);
++        declareBlockersTurnBasedAction();
++        game.getStack().unfreezeStack();
++    }
++
+     /**
+      * For AI simulation on a copy of the game: plays on from the current phase through the end of this turn into the
+      * given phase of the next turn (upkeep, draw step and so on all really happen, so the next player draws their
+diff --git a/forge-gui-desktop/src/test/java/forge/ai/simulation/FlatMonteCarloDeepPlayoutTest.java b/forge-gui-desktop/src/test/java/forge/ai/simulation/FlatMonteCarloDeepPlayoutTest.java
+new file mode 100644
+index 0000000000..d805e8d558
+--- /dev/null
++++ b/forge-gui-desktop/src/test/java/forge/ai/simulation/FlatMonteCarloDeepPlayoutTest.java
+@@ -0,0 +1,110 @@
++package forge.ai.simulation;
++
++import java.util.Collections;
++import java.util.List;
++
++import org.testng.AssertJUnit;
++import org.testng.annotations.Test;
++
++import forge.ai.AITest;
++import forge.game.Game;
++import forge.game.card.Card;
++import forge.game.combat.Combat;
++import forge.game.phase.PhaseType;
++import forge.game.player.Player;
++import forge.game.spellability.SpellAbility;
++import forge.game.zone.ZoneType;
++
++/** Deep playouts: samples that are played on for several turns by both players. */
++public class FlatMonteCarloDeepPlayoutTest extends AITest {
++    private static final int LONG_TIMEOUT_MS = 180_000;
++
++    @Test
++    public void aLineMustBeatTheHeuristicLineByMoreThanChance() {
++        final long[] base = {0, 0, 0, 0};
++        AssertJUnit.assertTrue(FlatMonteCarloPicker.clearlyBetter(new long[] {100, 100, 100, 100}, base, 4, 0.5));
++        AssertJUnit.assertFalse("behind", FlatMonteCarloPicker.clearlyBetter(new long[] {-100, -100, -100, -100}, base, 4, 0.5));
++        AssertJUnit.assertFalse("one lucky win", FlatMonteCarloPicker.clearlyBetter(new long[] {3000, -900, -900, -900}, base, 4, 0.5));
++        AssertJUnit.assertFalse("one sample says nothing", FlatMonteCarloPicker.clearlyBetter(new long[] {3000}, base, 1, 0.5));
++    }
++
++    @Test(timeOut = LONG_TIMEOUT_MS)
++    public void deepSamplesPlayOnWithoutFailingAndLeaveTheRealGameAlone() {
++        final Game game = initAndCreateGame();
++        game.AI_TIMEOUT = 60;
++        final Player opp = game.getPlayers().get(0);
++        final Player ai = game.getPlayers().get(1);
++        ai.setTeam(0);
++        opp.setTeam(1);
++        addCards("Forest", 3, ai);
++        addCards("Mountain", 3, opp);
++        addCard("Grizzly Bears", opp).setSickness(false);
++        final Card centaur = addCardToZone("Centaur Courser", ai, ZoneType.Hand);
++        final Card bears = addCardToZone("Grizzly Bears", ai, ZoneType.Hand);
++        for (int i = 0; i < 20; i++) {
++            addCardToZone("Forest", ai, ZoneType.Library);
++            addCardToZone("Mountain", opp, ZoneType.Library);
++        }
++        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
++        game.getAction().checkStateEffects(true);
++        final SpellAbility first = centaur.getFirstSpellAbility();
++        final SpellAbility second = bears.getFirstSpellAbility();
++        first.setActivatingPlayer(ai);
++        second.setActivatingPlayer(ai);
++
++        final FlatMonteCarloPicker.Config cfg = new FlatMonteCarloPicker.Config();
++        cfg.deepTurns = 4;
++        cfg.budgetNanos = 20_000_000_000L;
++        final int failures = FlatMonteCarloPicker.getTotalFailures();
++        final int turn = game.getPhaseHandler().getTurn();
++        final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(ai, List.of(first, second),
++                Collections.emptyList(), cfg, null, FlatMonteCarloPicker.Mode.MAIN);
++
++        AssertJUnit.assertEquals("no sample may fail", failures, FlatMonteCarloPicker.getTotalFailures());
++        AssertJUnit.assertTrue("both lines sampled: " + result, result.decidedByRollouts && result.rollouts >= 4);
++        AssertJUnit.assertEquals("the real game did not move", turn, game.getPhaseHandler().getTurn());
++        AssertJUnit.assertEquals(2, ai.getCardsIn(ZoneType.Hand).size());
++        AssertJUnit.assertEquals(20, opp.getLife());
++    }
++
++    /** A 6/6 attacks into a lone 1/1 at {@code life}: the block costs the creature, not blocking costs 6 life. */
++    private FlatMonteCarloPicker.Result blockAt(final int life) {
++        final Game game = initAndCreateGame();
++        game.AI_TIMEOUT = 60;
++        final Player opp = game.getPlayers().get(0);
++        final Player ai = game.getPlayers().get(1);
++        ai.setTeam(0);
++        opp.setTeam(1);
++        ai.setLife(life, null);
++        addCards("Forest", 3, ai);
++        final Card elf = addCard("Llanowar Elves", ai);
++        elf.setSickness(false);
++        final Card wurm = addCard("Craw Wurm", opp);
++        wurm.setSickness(false);
++        for (int i = 0; i < 20; i++) {
++            addCardToZone("Forest", ai, ZoneType.Library);
++            addCardToZone("Mountain", opp, ZoneType.Library);
++        }
++        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, opp, false);
++        final Combat combat = new Combat(opp);
++        combat.addAttacker(wurm, ai);
++        game.getPhaseHandler().setCombat(combat);
++
++        final FlatMonteCarloPicker.Config cfg = new FlatMonteCarloPicker.Config();
++        cfg.deepTurns = 2;
++        cfg.opponentLookaheadPercent = 50;
++        cfg.budgetNanos = 20_000_000_000L;
++        final int failures = FlatMonteCarloPicker.getTotalFailures();
++        final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.chooseBlocks(ai, combat, cfg);
++        AssertJUnit.assertEquals("no sample may fail", failures, FlatMonteCarloPicker.getTotalFailures());
++        AssertJUnit.assertTrue("the combat must be left as the heuristics had it", combat.getAllBlockers().isEmpty());
++        AssertJUnit.assertTrue(String.valueOf(result), result.decidedByRollouts);
++        return result;
++    }
++
++    @Test(timeOut = LONG_TIMEOUT_MS)
++    public void chumpBlocksOnlyWhenTheAttackWouldKill() {
++        AssertJUnit.assertEquals("the block that saves the game", 1, blockAt(5).blocks.size());
++        AssertJUnit.assertTrue("no reason to lose the creature", blockAt(20).blocks.isEmpty());
++    }
++}

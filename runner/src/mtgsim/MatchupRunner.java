@@ -8,9 +8,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
 import forge.GuiDesktop;
-import forge.ai.AIOption;
-import forge.ai.AiController;
-import forge.ai.PlayerControllerAi;
 import forge.deck.Deck;
 import forge.deck.io.DeckSerializer;
 import forge.game.*;
@@ -74,23 +71,12 @@ public class MatchupRunner {
         }
     }
 
-    static void setAi(Player p, String mode) {
-        if (mode == null || mode.isEmpty()) return;
-        AiController ai = ((PlayerControllerAi) p.getController()).getAi();
-        switch (mode) {
-            case "off" -> ai.setFlatMonteCarloOverride(false);
-            case "mc" -> ai.setFlatMonteCarloOverride(true);
-            case "max" -> {
-                ai.setFlatMonteCarloOverride(true);
-                ai.setFlatMonteCarloMaxOverride(true);
-            }
-            case "hybrid" -> ai.setUseSimulation(AIOption.USE_HYBRID_SIMULATION);
-            case "full" -> ai.setUseSimulation(AIOption.USE_FULL_SIMULATION);
-            default -> throw new IllegalArgumentException("unknown AI mode " + mode);
-        }
+    static String playOne(Deck da, Deck db, boolean aOnPlay, int timeout, Boolean mc, int gi) {
+        return playOne(da, db, aOnPlay, timeout, mc, gi, null);
     }
 
-    static String playOne(Deck da, Deck db, boolean aOnPlay, int timeout, Boolean mc, int gi) {
+    /** As above; {@code players} (null, or a {@link PlayerSpec} for A and one for B) gives each side its own strength. */
+    static String playOne(Deck da, Deck db, boolean aOnPlay, int timeout, Boolean mc, int gi, String[] players) {
         GameScope.isolate(); // the game must not depend on games before it or next to it
         GameRules rules = new GameRules(GameType.Constructed);
         rules.setAppliedVariants(EnumSet.of(GameType.Constructed));
@@ -106,10 +92,14 @@ public class MatchupRunner {
         final Game g = match.createGame();
         g.setNoGUIUser();
         if (mc != null) g.AI_FLAT_MONTE_CARLO = mc;
-
-        // MTGSIM_AI_A / MTGSIM_AI_B pick each side's AI: off (heuristics), mc, max (Monte Carlo at full strength), hybrid, full
+        // Each side's strength (see PlayerSpec) comes from the caller, or from MTGSIM_AI_A and MTGSIM_AI_B
         for (Player p : g.getRegisteredPlayers()) {
-            setAi(p, System.getenv(p.getRegisteredPlayer() == ra ? "MTGSIM_AI_A" : "MTGSIM_AI_B"));
+            boolean isA = p.getRegisteredPlayer() == ra;
+            String spec = players != null ? players[isA ? 0 : 1] : System.getenv(isA ? "MTGSIM_AI_A" : "MTGSIM_AI_B");
+            if (spec == null || spec.isEmpty()) continue;
+            PlayerSpec.apply(p, spec);
+            // a search may use half of what is left of this: its own time limit should decide
+            if (spec.startsWith("deep")) g.AI_TIMEOUT = 60;
         }
 
         // MTGSIM_STATE=1 adds a STATE line per player (life, hand, board, open mana) to the traced log
