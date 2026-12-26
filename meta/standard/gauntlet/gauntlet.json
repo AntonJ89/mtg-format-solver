@@ -1,26 +1,42 @@
 {
-  "generated": "2026-12-20",
-  "decks": 1393,
+  "generated": "2026-12-26",
+  "decks": 874,
   "gauntlet": [
     {
       "file": "01_4c_control.dck",
       "archetype": "4c Control",
-      "meta_share": 0.1034,
-      "gauntlet_weight": 0.1811,
+      "meta_share": 0.1121,
+      "gauntlet_weight": 0.1581,
       "missing_in_forge": [],
       "source_list": {
-        "player": "badgods",
-        "event": "Standard Showcase Qualifier",
-        "date": "2026-12-12",
-        "rank": 22,
-        "url": "https://www.mtgo.com/decklist/standard-showcase-qualifier-2026-12-1212861722#deck_badgods"
+        "player": "mUzILuk",
+        "event": "Standard Challenge 32",
+        "date": "2026-12-18",
+        "rank": 10,
+        "url": "https://www.mtgo.com/decklist/standard-challenge-32-2026-12-1812862635#deck_mUzILuk"
       }
     },
     {
-      "file": "02_jund_sacrifice.dck",
+      "file": "02_azorius_momo.dck",
+      "archetype": "Azorius Momo",
+      "meta_share": 0.1087,
+      "gauntlet_weight": 0.1532,
+      "missing_in_forge": [
+        "Detect Intrusion"
+      ],
+      "source_list": {
+        "player": "TurkeysAreGreen",
+        "event": "Standard Challenge 16",
+        "date": "2026-12-17",
+        "rank": 5,
+        "url": "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-1712862626#deck_TurkeysAreGreen"
+      }
+    },
+    {
+      "file": "03_jund_sacrifice.dck",
       "archetype": "Jund Sacrifice",
-      "meta_share": 0.0905,
-      "gauntlet_weight": 0.1585,
+      "meta_share": 0.1053,
+      "gauntlet_weight": 0.1484,
       "missing_in_forge": [],
       "source_list": {
         "player": "Elvaan1234",
@@ -31,82 +47,80 @@
       }
     },
     {
-      "file": "03_azorius_momo.dck",
-      "archetype": "Azorius Momo",
-      "meta_share": 0.0854,
-      "gauntlet_weight": 0.1497,
-      "missing_in_forge": [
-        "Detect Intrusion"
-      ],
-      "source_list": {
-        "player": "reidq7",
-        "event": "Standard Challenge 16",
-        "date": "2026-11-26",
-        "rank": 3,
-        "url": "https://www.mtgo.com/decklist/standard-challenge-16-2026-11-2612859848#deck_reidq7"
-      }
-    },
-    {
-      "file": "04_dimir_uldaros_theorix_new.dck",
-      "archetype": "Dimir Uldaros Theorix (new)",
-      "meta_share": 0.0739,
-      "gauntlet_weight": 0.1296,
-      "missing_in_forge": [],
-      "source_list": {
-        "player": "SoulStrong",
-        "event": "Standard Last Chance",
-        "date": "2026-12-01",
-        "rank": 6,
-        "url": "https://www.mtgo.com/decklist/standard-last-chance-2026-12-0112859917#deck_SoulStrong"
-      }
-    },
-    {
-      "file": "05_mono_green_landfall.dck",
+      "file": "04_mono_green_landfall.dck",
       "archetype": "Mono-Green Landfall",
-      "meta_share": 0.0603,
-      "gauntlet_weight": 0.1057,
+      "meta_share": 0.0709,
+      "gauntlet_weight": 0.1,
       "missing_in_forge": [],
       "source_list": {
-        "player": "GigaChadSigmaMale",
-        "event": "Standard Last Chance",
-        "date": "2026-12-01",
-        "rank": 5,
-        "url": "https://www.mtgo.com/decklist/standard-last-chance-2026-12-0112859917#deck_GigaChadSigmaMale"
-      }
-    },
-    {
-      "file": "06_selesnya_ouroboroid_new.dck",
-      "archetype": "Selesnya Ouroboroid (new)",
-      "meta_share": 0.0567,
-      "gauntlet_weight": 0.0994,
-      "missing_in_forge": [],
-      "source_list": {
-        "player": "PaulPatrick",
+        "player": "bananadisaster",
         "event": "Standard Challenge 16",
-        "date": "2026-11-28",
-        "rank": 10,
-        "url": "https://www.mtgo.com/decklist/standard-challenge-16-2026-11-2812859870#deck_PaulPatrick"
+        "date": "2026-12-05",
+        "rank": 13,
+        "url": "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-0512860538#deck_bananadisaster"
       }
     },
     {
-      "file": "07_azorius_countersculpt_new.dck",
-      "archetype": "Azorius Countersculpt (new)",
-      "meta_share": 0.051,
-      "gauntlet_weight": 0.0893,
+      "file": "05_dimir_uldaros_theorix_new.dck",
+      "archetype": "Dimir Uldaros Theorix (new)",
+      "meta_share": 0.0686,
+      "gauntlet_weight": 0.0968,
       "missing_in_forge": [],
       "source_list": {
-        "player": "Dai66s",
-        "event": "Standard Last Chance",
-        "date": "2026-11-30",
-        "rank": 4,
-        "url": "https://www.mtgo.com/decklist/standard-last-chance-2026-11-3012859913#deck_Dai66s"
+        "player": "marcofabrizi",
+        "event": "Standard Challenge 16",
+        "date": "2026-12-16",
+        "rank": 21,
+        "url": "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-1612861785#deck_marcofabrizi"
       }
     },
     {
-      "file": "08_dimir_midrange.dck",
+      "file": "06_mono_red_aggro.dck",
+      "archetype": "Mono-Red Aggro",
+      "meta_share": 0.0538,
+      "gauntlet_weight": 0.0758,
+      "missing_in_forge": [],
+      "source_list": {
+        "player": "TheTaxCollector",
+        "event": "Standard Challenge 32",
+        "date": "2026-12-11",
+        "rank": 12,
+        "url": "https://www.mtgo.com/decklist/standard-challenge-32-2026-12-1112861736#deck_TheTaxCollector"
+      }
+    },
+    {
+      "file": "07_izzet_spellementals.dck",
+      "archetype": "Izzet Spellementals",
+      "meta_share": 0.0481,
+      "gauntlet_weight": 0.0677,
+      "missing_in_forge": [],
+      "source_list": {
+        "player": "groot02",
+        "event": "Standard Challenge 16",
+        "date": "2026-12-13",
+        "rank": 1,
+        "url": "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-1312861764#deck_groot02"
+      }
+    },
+    {
+      "file": "08_lifegain.dck",
+      "archetype": "Lifegain",
+      "meta_share": 0.0423,
+      "gauntlet_weight": 0.0597,
+      "missing_in_forge": [],
+      "source_list": {
+        "player": "Misplacedginger",
+        "event": "Standard Challenge 16",
+        "date": "2026-12-06",
+        "rank": 16,
+        "url": "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-0612860546#deck_Misplacedginger"
+      }
+    },
+    {
+      "file": "09_dimir_midrange.dck",
       "archetype": "Dimir Midrange",
-      "meta_share": 0.0495,
-      "gauntlet_weight": 0.0868,
+      "meta_share": 0.0378,
+      "gauntlet_weight": 0.0532,
       "missing_in_forge": [],
       "source_list": {
         "player": "RNicoF",
@@ -114,6 +128,34 @@
         "date": "2026-12-13",
         "rank": 5,
         "url": "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-1312861764#deck_RNicoF"
+      }
+    },
+    {
+      "file": "10_selesnya_ouroboroid_new.dck",
+      "archetype": "Selesnya Ouroboroid (new)",
+      "meta_share": 0.032,
+      "gauntlet_weight": 0.0452,
+      "missing_in_forge": [],
+      "source_list": {
+        "player": "cahlorena",
+        "event": "Standard Challenge 32",
+        "date": "2026-12-25",
+        "rank": 29,
+        "url": "https://www.mtgo.com/decklist/standard-challenge-32-2026-12-2512863265"
+      }
+    },
+    {
+      "file": "11_azorius_countersculpt_new.dck",
+      "archetype": "Azorius Countersculpt (new)",
+      "meta_share": 0.0297,
+      "gauntlet_weight": 0.0419,
+      "missing_in_forge": [],
+      "source_list": {
+        "player": "TheKG",
+        "event": "Standard Challenge 16",
+        "date": "2026-12-05",
+        "rank": 4,
+        "url": "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-0512860538#deck_TheKG"
       }
     }
   ]

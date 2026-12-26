@@ -12,7 +12,7 @@ MTGGoldfish and mtgdecks.net are deliberately not used: their robots.txt disallo
 
 usage:
   fetch_decklists.py --format standard --since 2026-11-17 [--until 2026-12-31]
-                     [--source mtgo|cache] [--leagues] [--cache-dir DIR] -o data/standard.jsonl
+                     [--source mtgo|cache|both] [--leagues] [--cache-dir DIR] -o data/standard.jsonl
 
 Output line: {"source","event","event_id","url","date","player","rank","wins","losses",
               "main":{"card":n,...},"side":{...}}
@@ -38,11 +38,25 @@ def get(url, tries=3):
             time.sleep(2 * (i + 1))
 
 
+def slug_of(url):
+    return url.split("#")[0].rstrip("/").rsplit("/", 1)[-1].lower()
+
+
 def is_league(name):
     return "league" in name.lower()
 
 
 # ---------------------------------------------------------------- mtgo.com
+def mtgo_index_page(url, tries=6):
+    """An index page. When mtgo.com's backend is slow it answers 200 with an empty event list, so retry."""
+    for i in range(tries):
+        t = get(url)
+        if 'href="/decklist/' in t:
+            return t
+        time.sleep(5 * (i + 1))
+    raise SystemExit(f"mtgo.com returned an empty event list {tries} times for {url}; try again later")
+
+
 def mtgo_event_slugs(fmt, since, until):
     """Event slugs from the decklist index pages, newest first. The bare /decklists page lists about the
     last month of events; month pages (/decklists/YYYY/MM) are tried too for older ranges."""
@@ -52,11 +66,7 @@ def mtgo_event_slugs(fmt, since, until):
         pages.append(f"{MTGO}/decklists/{d.year}/{d.month:02d}?filter={fmt.capitalize()}")
         d = (d - dt.timedelta(days=1)).replace(day=1)
     for p in pages:
-        try:
-            t = get(p)
-        except Exception as e:
-            print(f"warn: {p}: {e}", file=sys.stderr)
-            continue
+        t = mtgo_index_page(p)
         for s in re.findall(r'href="/decklist/([a-z0-9-]+)"', t):
             m = re.search(r"-(\d{4})-(\d{2})-(\d{2})", s)
             if not s.startswith(fmt + "-") or not m or s in slugs:
@@ -73,6 +83,8 @@ def parse_mtgo_event(page, slug):
     if not m:
         raise ValueError("no decklist data on page")
     d = json.loads(m.group(1))
+    if not d.get("decklists"):  # happens on mtgo.com's side: brackets published, lists missing
+        raise ValueError("event page has no decklists (not published, or not yet)")
     rank = {s.get("loginid"): s for s in d.get("standings") or []}
     wl = {w.get("loginid"): w for w in d.get("winloss") or []}
     out = []
@@ -94,18 +106,42 @@ def parse_mtgo_event(page, slug):
     return out
 
 
-def fetch_mtgo(fmt, since, until, leagues):
-    decks = []
+def mtgo_event_page(slug, page_dir, tries=6):
+    """HTML of one event page. When mtgo.com is slow it answers 200 but redirects to the index page
+    instead of the event, so a page without deck data is retried, waiting longer each time.
+    Pages with lists are kept in page_dir: published events don't change, and a re-run only fetches what is missing."""
+    path = os.path.join(page_dir, slug + ".html")
+    if os.path.exists(path):
+        return open(path, encoding="utf-8").read()
+    for i in range(tries):
+        page = get(f"{MTGO}/decklist/{slug}")
+        if "window.MTGO.decklists.data" in page:
+            if '"main_deck"' not in page:
+                return page  # event without lists: don't keep it, they may be added later
+            os.makedirs(page_dir, exist_ok=True)
+            with open(path + ".tmp", "w", encoding="utf-8") as f:
+                f.write(page)
+            os.replace(path + ".tmp", path)
+            time.sleep(1)
+            return page
+        time.sleep(3 * (i + 1))
+    raise ValueError(f"no decklist data after {tries} tries (redirected to the index page)")
+
+
+def fetch_mtgo(fmt, since, until, leagues, page_dir, skip=()):
+    """Returns (decks, slugs of events that could not be fetched). Events in skip are not requested."""
+    decks, failed = [], []
     for s in mtgo_event_slugs(fmt, since, until):
-        if is_league(s) and not leagues:
+        if s in skip or (is_league(s) and not leagues):
             continue
         try:
-            decks += parse_mtgo_event(get(f"{MTGO}/decklist/{s}"), s)
-            print(f"mtgo: {s}", file=sys.stderr)
+            got = parse_mtgo_event(mtgo_event_page(s, page_dir), s)
+            decks += got
+            print(f"mtgo: {s}: {len(got)} decks", file=sys.stderr, flush=True)
         except Exception as e:
-            print(f"warn: {s}: {e}", file=sys.stderr)
-        time.sleep(1)
-    return decks
+            failed.append(s)
+            print(f"warn: {s}: {e}", file=sys.stderr, flush=True)
+    return decks, failed
 
 
 # ---------------------------------------------------------------- MTGODecklistCache mirror
@@ -163,14 +199,22 @@ def main():
     ap.add_argument("--format", default="standard")
     ap.add_argument("--since", required=True, type=dt.date.fromisoformat)
     ap.add_argument("--until", default=dt.date.today().isoformat(), type=dt.date.fromisoformat)
-    ap.add_argument("--source", choices=["mtgo", "cache"], default="mtgo")
+    ap.add_argument("--source", choices=["mtgo", "cache", "both"], default="mtgo",
+                    help="both: the mirror, plus mtgo.com for the events the mirror doesn't have yet")
     ap.add_argument("--leagues", action="store_true", help="include MTGO 5-0 league samples")
     ap.add_argument("--cache-dir", default=os.path.expanduser("~/.cache/MTGODecklistCache"))
+    ap.add_argument("--page-dir", default=os.path.expanduser("~/.cache/mtgo-decklists"),
+                    help="where fetched mtgo.com event pages are kept")
     ap.add_argument("-o", "--out", required=True)
     a = ap.parse_args()
     fmt = a.format.lower()
-    decks = (fetch_mtgo(fmt, a.since, a.until, a.leagues) if a.source == "mtgo"
-             else fetch_cache(fmt, a.since, a.until, a.leagues, a.cache_dir))
+    decks, failed = [], []
+    if a.source != "mtgo":
+        decks = fetch_cache(fmt, a.since, a.until, a.leagues, a.cache_dir)
+    if a.source != "cache":
+        have = {slug_of(d["url"]) for d in decks}
+        fresh, failed = fetch_mtgo(fmt, a.since, a.until, a.leagues, a.page_dir, skip=have)
+        decks += fresh
     decks = [d for d in decks if sum(d["main"].values()) >= 60]  # drop broken/partial lists
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
@@ -178,6 +222,8 @@ def main():
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
     ev = len({(d["event"], d["date"], d["event_id"]) for d in decks})
     print(f"{len(decks)} decks from {ev} events, {a.since}..{a.until} -> {a.out}", file=sys.stderr)
+    if failed:
+        sys.exit(f"INCOMPLETE: {len(failed)} events missing, re-run to retry them: {' '.join(failed)}")
 
 
 if __name__ == "__main__":
