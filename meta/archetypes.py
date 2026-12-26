@@ -270,6 +270,7 @@ def main():
     ap.add_argument("--min-share", type=float, default=0.03, help="smallest cluster share to report as a new archetype")
     ap.add_argument("--share-since", metavar="YYYY-MM-DD",
                     help="count shares and pick gauntlet lists only from this date on; older lists still help the clustering")
+    ap.add_argument("--labels-out", metavar="FILE", help="also write the label of every deck, including those before --share-since")
     ap.add_argument("--enter-share", type=float, help="gauntlet by share instead of rank: an archetype joins at this share "
                     "(--top is then only an upper limit)")
     ap.add_argument("--leave-share", type=float, help="with --enter-share: a deck already in the gauntlet stays down to this share")
@@ -347,6 +348,12 @@ def main():
             new_archetypes.append((nm, len(members), dict(cnt.most_common(8))))
             for i in members:
                 labels[i], how[i] = nm, "cluster"
+
+    if a.labels_out:
+        with open(a.labels_out, "w", encoding="utf-8") as f:
+            for d, l, h in zip(decks, labels, how):
+                f.write(json.dumps(dict(event=d["event"], date=d["date"], player=d["player"], rank=d.get("rank"),
+                                        archetype=l, labelled_by=h), ensure_ascii=False) + "\n")
 
     if a.share_since:
         keep = [i for i, d in enumerate(decks) if d["date"] >= a.share_since]

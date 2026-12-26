@@ -6,7 +6,7 @@ archetype, to simulate candidate decks against.
     # 1. fetch (the GitHub mirror, then mtgo.com for the events it doesn't have yet)
     python3 meta/fetch_decklists.py --format standard --source both --since 2026-11-19 -o data/standard_decks.jsonl
     # 2. label, cluster, write META.md / meta_share.csv / gauntlet/*.dck
-    python3 meta/archetypes.py data/standard_decks.jsonl --forge-res run/res --top 11 --share-since 2026-12-05 --out meta/standard
+    python3 meta/archetypes.py data/standard_decks.jsonl --forge-res run/res --top 11 --share-since 2026-12-05 --labels-out data/standard_labels.jsonl --out meta/standard
     # 3. round robin the gauntlet with traced games, then audit every card
     python3 meta/run_gauntlet.py meta/standard/gauntlet -n 24 -w 4 --out runs/gauntlet_rr
     python3 tools/card_audit.py runs/gauntlet_rr --gauntlet meta/standard/gauntlet --forge-res run/res --out meta/standard/AUDIT.md
