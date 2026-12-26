@@ -150,7 +150,8 @@ public class MatchupRunner {
 
         GameOutcome o = g.getOutcome();
         String winner = "draw";
-        if (o != null && !o.isDraw()) winner = o.isWinner(ra) ? "A" : "B";
+        // A game stopped by the time limit has no winner, though Forge's outcome can still name one.
+        if (status.equals("ok") && o != null && !o.isDraw()) winner = o.isWinner(ra) ? "A" : "B";
         int turns = o != null ? o.getLastTurnNumber() : -1;
         String reason = o != null && o.getWinCondition() != null ? o.getWinCondition().name() : "";
         int lifeA = -1, lifeB = -1;
