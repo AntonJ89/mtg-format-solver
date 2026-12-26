@@ -1,0 +1,266 @@
+diff --git a/forge-ai/src/main/java/forge/ai/ability/DestroyAllAi.java b/forge-ai/src/main/java/forge/ai/ability/DestroyAllAi.java
+index 6dc9a8c75..b0ac643bd 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/DestroyAllAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/DestroyAllAi.java
+@@ -2,10 +2,13 @@ package forge.ai.ability;
+ 
+ import forge.ai.*;
+ import forge.card.MagicColor;
++import forge.game.ability.AbilityUtils;
++import forge.game.ability.ApiType;
+ import forge.game.card.*;
+ import forge.game.combat.Combat;
+ import forge.game.cost.Cost;
+ import forge.game.cost.CostDamage;
++import forge.game.cost.CostPayLife;
+ import forge.game.keyword.Keyword;
+ import forge.game.phase.PhaseType;
+ import forge.game.player.Player;
+@@ -33,6 +36,18 @@ public class DestroyAllAi extends SpellAbilityAi {
+ 
+     @Override
+     public AiAbilityDecision chkDrawback(Player aiPlayer, SpellAbility sa) {
++        if (remembersForWipe(sa.getRootAbility())) {
++            return new AiAbilityDecision(100, AiPlayDecision.WillPlay); // judged with the choice of X
++        }
++        final SpellAbility parent = sa.getParent();
++        if (parent != null && parent.usesTargeting() && parent.getTargetCard() != null && !parent.getTargetCard().isLand()
++                && sa.getParamOrDefault("ValidCards", "").contains("TargetedCard.Self")) {
++            // Maelstrom Pulse: removal for one permanent that takes its namesakes along, not a wipe that needs two cards' worth
++            final Card target = parent.getTargetCard();
++            final boolean small = target.getCMC() < 2 && target.getNetPower() < 3; // worth it only for several of them
++            final boolean worth = wipeGain(aiPlayer, sa, sa.getParam("ValidCards")) >= SINGLE_REMOVAL_THRESHOLD * (small ? 2 : 1);
++            return new AiAbilityDecision(worth ? 100 : 0, worth ? AiPlayDecision.WillPlay : AiPlayDecision.CantPlayAi);
++        }
+         return doMassRemovalLogic(aiPlayer, sa);
+     }
+ 
+@@ -49,6 +64,71 @@ public class DestroyAllAi extends SpellAbilityAi {
+         return doMassRemovalLogic(ai, sa);
+     }
+ 
++    /** What a wipe has to gain, about one good creature more than it costs the AI. */
++    private static final int WIPE_THRESHOLD = 200;
++    /** What a single permanent has to be worth for a removal spell: more than a mana creature or a small token. */
++    private static final int SINGLE_REMOVAL_THRESHOLD = 140;
++
++    /** A spell that notes the creatures up to X and destroys the noted ones in a sub-ability (Day of Black Sun). */
++    static boolean remembersForWipe(final SpellAbility root) {
++        if (root == null || root.getApi() != ApiType.Bookkeeping || !root.isSpell()
++                || !root.getParamOrDefault("RememberAll", "").contains("cmcLEX")) {
++            return false;
++        }
++        final SpellAbility wipe = root.findSubAbilityByType(ApiType.DestroyAll);
++        return wipe != null && "Card.IsRemembered".equals(wipe.getParam("ValidCards"));
++    }
++
++    private static int value(final CardCollection cards) {
++        int sum = 0;
++        for (final Card c : cards) {
++            sum += c.isCreature() ? ComputerUtilCard.evaluateCreature(c) : c.isToken() ? 40 : 60 + 30 * c.getCMC();
++        }
++        return sum;
++    }
++
++    /** What the opponents lose minus what the AI loses when these are destroyed. */
++    private static int wipeGain(final Player ai, final SpellAbility sa, final String valid) {
++        // losing its abilities first, a creature is not saved by indestructible
++        final Predicate<Card> dies = remembersForWipe(sa) ? c -> c.getCounters(CounterEnumType.SHIELD) == 0 : predicate;
++        final CardCollection all = CardLists.filter(AbilityUtils.filterListByType(
++                ai.getGame().getCardsIn(ZoneType.Battlefield), valid, sa), dies);
++        final CardCollection theirs = CardLists.filter(all, c -> c.getController().isOpponentOf(ai));
++        final CardCollection creatures = CardLists.filter(theirs, Card::isCreature);
++        final CardCollection counted = CardLists.filter(theirs, c -> !c.isCreature());
++        counted.addAll(ComputerUtilCard.withoutHarmlessCreatures(ai, creatures));
++        return value(counted) - value(CardLists.filter(all, c -> !c.getController().isOpponentOf(ai)));
++    }
++
++    /**
++     * The X of a wipe of everything with mana value X or less: the one that gains most, not the biggest that can be paid,
++     * which takes the AI's own expensive creatures along and, when X is paid in life (Vicious Rivalry), all of its life.
++     */
++    static AiAbilityDecision chooseWipeX(final Player ai, final SpellAbility sa, final String valid) {
++        final SpellAbility root = sa.getRootAbility();
++        final int max = ComputerUtilCost.setMaxXValue(sa, ai, sa.isTrigger());
++        final boolean paidWithLife = root.getPayCosts() != null && root.getPayCosts().hasSpecificCostType(CostPayLife.class);
++        final int lifePrice = ai.getLife() > 10 ? 10 : 20;
++        int bestX = 0;
++        int best = Integer.MIN_VALUE;
++        for (int x = 0; x <= max && x <= 20; x++) {
++            if (paidWithLife && ai.getLife() - x < 5) {
++                break;
++            }
++            root.setXManaCostPaid(x);
++            final int gain = wipeGain(ai, sa, valid) - (paidWithLife ? x * lifePrice : 0);
++            if (gain > best) {
++                best = gain;
++                bestX = x;
++            }
++        }
++        root.setXManaCostPaid(bestX);
++        if (best > WIPE_THRESHOLD || (best > 0 && ComputerUtil.aiLifeInDanger(ai, true, 0))) {
++            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
++        }
++        return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
++    }
++
+     public static AiAbilityDecision doMassRemovalLogic(Player ai, SpellAbility sa) {
+         final Card source = sa.getHostCard();
+         final String logic = sa.getParamOrDefault("AILogic", "");
+@@ -62,6 +142,10 @@ public class DestroyAllAi extends SpellAbilityAi {
+ 
+         String valid = sa.getParamOrDefault("ValidCards", "");
+ 
++        if (valid.contains("cmcLEX") && sa.getSVar("X").equals("Count$xPaid") && sa.isSpell() && !sa.usesTargeting()
++                && logic.isEmpty()) {
++            return chooseWipeX(ai, sa, valid);
++        }
+         if (valid.contains("X") && sa.getSVar("X").equals("Count$xPaid")) {
+             ComputerUtilCost.setMaxXValue(sa, ai, sa.isTrigger());
+         }
+diff --git a/forge-ai/src/main/java/forge/ai/ability/NothingAi.java b/forge-ai/src/main/java/forge/ai/ability/NothingAi.java
+index 448d3705f..4863f1bca 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/NothingAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/NothingAi.java
+@@ -18,11 +18,15 @@ import forge.game.trigger.Trigger;
+  * {@code DB$ Nothing}, {@code DB$ Bookkeeping} and {@code DB$ EndOfTurn}: a mode name, a step that carries a cost or a
+  * condition for its sub-ability, a note of what to remember, a delayed sacrifice. They have nothing of
+  * its own to judge: as a sub-ability it is fine (what follows decides); as a trigger the AI may decline it is taken
+- * when the cost and what follows suit the AI; it is never started on its own.
++ * when the cost and what follows suit the AI; it is never started on its own, except to note what a wipe with a chosen X
++ * destroys.
+  */
+ public class NothingAi extends SpellAbilityAi {
+     @Override
+     protected AiAbilityDecision checkApiLogic(final Player ai, final SpellAbility sa) {
++        if (DestroyAllAi.remembersForWipe(sa)) {
++            return DestroyAllAi.chooseWipeX(ai, sa, sa.getParam("RememberAll")); // Day of Black Sun
++        }
+         return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+     }
+ 
+diff --git a/forge-ai/src/main/java/forge/ai/ability/ShuffleAi.java b/forge-ai/src/main/java/forge/ai/ability/ShuffleAi.java
+index 37391bb0a..054c40cf8 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/ShuffleAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/ShuffleAi.java
+@@ -44,7 +44,8 @@ public class ShuffleAi extends SpellAbilityAi {
+          *  Shuffle at the end of some other effect where we'd usually shuffle
+          *  inside that effect, but can't for some reason.
+          */
+-        if (sa.getParent() != null) {
++        if (sa.getParent() != null || (sa.isTrigger() && sa.getSubAbility() != null)) {
++            // or it comes before what the trigger is about (Q, Stacking the Deck): the sub-abilities are checked after this
+             return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+         }
+         return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+diff --git a/forge-ai/src/main/java/forge/ai/ability/TargetOnlyAi.java b/forge-ai/src/main/java/forge/ai/ability/TargetOnlyAi.java
+index 9078a0056..f18acf198 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/TargetOnlyAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/TargetOnlyAi.java
+@@ -104,6 +104,7 @@ public class TargetOnlyAi extends SpellAbilityAi {
+         final Game game = ai.getGame();
+         if (!mandatory && !immediately && !ComputerUtil.playImmediately(ai, sa)
+                 && game.getPhaseHandler().getPhase().isAfter(PhaseType.COMBAT_DECLARE_BLOCKERS)
++                && !(isSorcerySpeed(sa, ai) && aimedAtOpponents(sa)) // a sorcery has no better moment than either main phase
+                 && !"AnyPhase".equals(logic) && !isFight(logic)) {
+             return new AiAbilityDecision(0, AiPlayDecision.MissingPhaseRestrictions);
+         }
+diff --git a/forge-gui-desktop/src/test/java/forge/ai/HeldSideboardCardsAiTest.java b/forge-gui-desktop/src/test/java/forge/ai/HeldSideboardCardsAiTest.java
+new file mode 100644
+index 000000000..10746cd82
+--- /dev/null
++++ b/forge-gui-desktop/src/test/java/forge/ai/HeldSideboardCardsAiTest.java
+@@ -0,0 +1,93 @@
++package forge.ai;
++
++import java.util.List;
++
++import org.testng.AssertJUnit;
++import org.testng.annotations.Test;
++
++import forge.ai.simulation.FlatMcTestBase;
++import forge.game.phase.PhaseType;
++import forge.game.spellability.SpellAbility;
++import forge.game.zone.ZoneType;
++
++/** Sideboard cards that the AI held all game: Day of Black Sun, Vicious Rivalry, Maelstrom Pulse and Q, Stacking the Deck. */
++public class HeldSideboardCardsAiTest extends FlatMcTestBase {
++
++    private SpellAbility chosen;
++
++    private void board(final String hand, final String[] mine, final String... theirs) {
++        setUpGame();
++        put("Swamp", 20, ai, ZoneType.Library);
++        put("Plains", 20, opp, ZoneType.Library);
++        for (final String land : new String[] { "Swamp", "Forest", "Mountain" }) {
++            put(land, 3, ai, ZoneType.Battlefield);
++        }
++        put(hand, ai, ZoneType.Hand);
++        for (final String c : mine) {
++            put(c, ai, ZoneType.Battlefield).setSickness(false);
++        }
++        for (final String c : theirs) {
++            put(c, opp, ZoneType.Battlefield).setSickness(false);
++        }
++        at(PhaseType.MAIN2, ai);
++    }
++
++    private String next(final boolean mc) {
++        game.AI_FLAT_MONTE_CARLO = mc;
++        game.getAction().checkStateEffects(true);
++        final List<SpellAbility> l = brain().chooseSpellAbilityToPlay();
++        chosen = l == null || l.isEmpty() ? null : l.get(0);
++        return chosen == null ? "nothing" : chosen.getHostCard().getName();
++    }
++
++    private static final boolean[] BOTH = { true, false };
++    private static final String[] NONE = {};
++
++    @Test(timeOut = 120000)
++    public void dayOfBlackSunTakesTheirSmallCreaturesAndSparesTheBigOne() {
++        for (final boolean mc : BOTH) {
++            board("Day of Black Sun", new String[] { "Colossal Dreadmaw" }, "Grizzly Bears", "Grizzly Bears", "Centaur Courser");
++            AssertJUnit.assertEquals("Day of Black Sun", next(mc));
++            AssertJUnit.assertEquals(Integer.valueOf(3), chosen.getXManaCostPaid());
++        }
++    }
++
++    @Test(timeOut = 120000)
++    public void viciousRivalryPaysOnlyTheLifeItNeeds() {
++        for (final boolean mc : BOTH) {
++            board("Vicious Rivalry", new String[] { "Colossal Dreadmaw" }, "Grizzly Bears", "Grizzly Bears", "Centaur Courser");
++            AssertJUnit.assertEquals("Vicious Rivalry", next(mc));
++            AssertJUnit.assertEquals(Integer.valueOf(3), chosen.getXManaCostPaid());
++        }
++    }
++
++    @Test(timeOut = 120000)
++    public void aWipeWaitsWhenItHurtsTheAiMore() {
++        for (final String wipe : new String[] { "Day of Black Sun", "Vicious Rivalry" }) {
++            board(wipe, new String[] { "Grizzly Bears", "Centaur Courser" }, "Grizzly Bears");
++            AssertJUnit.assertEquals("nothing", next(false));
++        }
++    }
++
++    @Test(timeOut = 120000)
++    public void maelstromPulseTakesOneGoodPermanent() {
++        for (final boolean mc : BOTH) {
++            board("Maelstrom Pulse", NONE, "Centaur Courser", "Llanowar Elves");
++            AssertJUnit.assertEquals("Maelstrom Pulse", next(mc));
++            AssertJUnit.assertEquals("Centaur Courser", chosen.getTargetCard().getName());
++        }
++        board("Maelstrom Pulse", NONE, "Centaur Courser");
++        at(PhaseType.MAIN1, ai);
++        AssertJUnit.assertEquals("Maelstrom Pulse", next(false));
++        board("Maelstrom Pulse", NONE, "Llanowar Elves");
++        AssertJUnit.assertEquals("nothing", next(false));
++    }
++
++    @Test(timeOut = 120000)
++    public void qIsCast() {
++        for (final boolean mc : BOTH) {
++            board("Q, Stacking the Deck", NONE);
++            AssertJUnit.assertEquals("Q, Stacking the Deck", next(mc));
++        }
++    }
++}
