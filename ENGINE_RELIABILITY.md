@@ -93,10 +93,32 @@ Some of the gain applies to any deck with landfall permanents; other decks' play
 Forge's own AI tests (`forge.ai.**`, 2,989): 2 fail, with or without this patch. Both assert that Springleaf Drum is marked
 `AI:RemoveDeck:All`, the flag the first pass removes on purpose.
 
+## Third pass: sideboard cards the AI never cast (2026-12-26)
+
+Patch: `patches/forge-sideboard-cards-ai.patch`, applied last. It includes `HeldSideboardCardsAiTest` (5 tests, 4 fail
+without the patch; the fifth checks that a wipe that hurts the AI more still waits).
+
+Casts out of copies seen, 40 games per AI setting against Selesnya Ouroboroid, with test lists that main-deck extra copies
+(`results/held_cards/`):
+
+| Card | Cause | Fix | default | Monte Carlo |
+|---|---|---|---|---|
+| Day of Black Sun | the script first notes the creatures, a step the AI never starts a spell with, then destroys the noted ones, of which there are none while it is deciding | judge the whole spell, with the X that gains most | 0 of 37 -> 32 of 36 | 0 of 39 -> 27 of 46 |
+| Vicious Rivalry | X was always the most the AI could pay, here all of its life, so the cost check refused it | the X that gains most, counting the life; keeps at least 5 life | 0 of 28 -> 10 of 27 | 0 of 22 -> 8 of 23 |
+| Maelstrom Pulse | judged as a wipe that must win by 200 points, and refused in the second main phase | judged as removal for one good permanent, plus its namesakes | 2 of 22 -> 21 of 28 | 0 of 23 -> 21 of 25 |
+| Q, Stacking the Deck | its enters trigger starts with a shuffle, which the AI rejects as pointless | a shuffle that leads to something else is fine | 0 of 13 -> 15 of 21 | 0 of 23 -> 12 of 29 |
+
+In the logs the wipes take two or more creatures nearly every time and Rivalry pays 1 to 4 life. Still open: the AI never
+used the ability Q gives the exiled card ("exile a card from your hand: copy it"), so Q is played as little more than a 4/4.
+
+The X choice applies to every untargeted spell that destroys things with mana value X or less, and the
+second-main-phase change to every sorcery that picks a target and then harms it. Win rates of these test lists are not
+meaningful.
+
 ## How to reproduce
 
     cd forge && git checkout 33d18006
-    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch
+    git apply ../mtgsim/forge-forced-starting-player.patch ../mtgsim/patches/forge-ai-meta-cards.patch ../mtgsim/patches/forge-cardscripts.patch ../mtgsim/patches/forge-landfall-ai.patch ../mtgsim/patches/forge-sideboard-cards-ai.patch
     # build as in README, then:
     MTGSIM_TRACE=/tmp/trace python3 simulate.py decks/azorius_momo.dck decks/mono_green_landfall.dck -n 400 -w 4 --seed 7
     python3 tools/audit_logs.py /tmp/trace                      # per-card behaviour counts
