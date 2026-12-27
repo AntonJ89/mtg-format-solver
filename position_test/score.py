@@ -1,22 +1,23 @@
+"""Score the answers against Forge's AI by the rules in METHOD.md. usage: python3 score.py   (run from position_test/)"""
 import json,glob,re,collections,random,sys
 S={}
-for f in glob.glob('sel_*.json'):
+for f in glob.glob('positions/sel_*.json'):
     for p in json.load(open(f)): S[p['id']]=p
 W=collections.defaultdict(dict);bad=0
-for f in glob.glob('roll/*.jsonl'):
+for f in glob.glob('playouts/options.jsonl'):
     for l in open(f):
         try:r=json.loads(l)
         except: continue
         if r['hash']!=S[r['id']]['hash']: bad+=1;continue
         W[r['id']][r['first']]=r['wins']
 FREE={}
-for f in glob.glob('rollfree/*.jsonl'):
+for f in glob.glob('playouts/forge_unforced.jsonl'):
     for l in open(f):
         r=json.loads(l)
         if r['hash']==S[r['id']]['hash']: FREE[r['id']]=r['wins'][0]
 FORCED_HOLD=lambda i:S[i]['mode']=='MAIN' and S[i]['options'][0].startswith('Cast nothing')
 A=collections.defaultdict(dict)
-for f in glob.glob('ans/*.json'):
+for f in glob.glob('answers/*.json'):
     m=re.search(r'(\d+)_(\d+)_(plain|brief)_(\w+)\.json',f)
     try:d=json.load(open(f))
     except Exception as e: print('BAD',f,e);continue
@@ -61,7 +62,7 @@ if __name__=='__main__':
                 if max(q)-min(q)>=.15: clear.setdefault(i,[]).append(100*(halves[i][A[k][i]][1-h]-basehalf[i][1-h]))
         c={i:mean(v) for i,v in clear.items()}
         lo,hi=boot(d);cl,ch=boot(c) if c else(0,0)
-        print(k,'vs forge %+.1f (%.1f..%.1f)'%(mean(d.values() if 0 else list(d.values())),lo,hi),'| clear n=%d %+.1f (%.1f..%.1f)'%(len(c),mean(list(c.values())),cl,ch),'| same as forge %d%%'%(100*mean([A[k][i]==0 for i in ids])), {m:'%+.1f/%d'%(mean([d[i] for i in ids if S[i]['mode']==m]),sum(S[i]['mode']==m for i in ids)) for m in('MAIN','RESPOND','ATTACK','BLOCK')})
+        print(k,'vs forge %+.1f (%.1f..%.1f)'%(mean(list(d.values())),lo,hi),'| clear n=%d %+.1f (%.1f..%.1f)'%(len(c),mean(list(c.values())),cl,ch),'| same as forge %d%%'%(100*mean([A[k][i]==0 for i in ids])), {m:'%+.1f/%d'%(mean([d[i] for i in ids if S[i]['mode']==m]),sum(S[i]['mode']==m for i in ids)) for m in('MAIN','RESPOND','ATTACK','BLOCK')})
 
     for m in('haiku','sonnet','opus'):
         d={i:100*(val[i][A[(m,'brief')][i]]-val[i][A[(m,'plain')][i]]) for i in ids}

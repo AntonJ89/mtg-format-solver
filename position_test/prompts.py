@@ -1,11 +1,14 @@
-import json,re,sys,glob
+"""Write the prompt files, one per chunk of positions and arm (plain, brief), to prompts/.
+usage: python3 prompts.py <batch> <positions per chunk>   (run from position_test/)"""
+import json,re,sys,glob,os
+os.makedirs('prompts',exist_ok=True)
 batch=sys.argv[1];size=int(sys.argv[2])
-S=sorted(json.load(open(f'sel_{batch}.json')),key=lambda p:p['pair'])
-O=json.load(open('/tmp/oracle.json'))
-D='/home/user/mtg-format-solver/meta/standard/gauntlet/'
+S=sorted(json.load(open(f'positions/sel_{batch}.json')),key=lambda p:p['pair'])
+O=json.load(open('card_texts.json'))
+D='../meta/standard/gauntlet/'
 def dl(n):
     t=open(glob.glob(D+n+'_*')[0]).read();return re.search(r'\[Main\]\n(.*?)\[Side',t,re.S)[1].strip().replace('\n',', ')
-R=lambda f:open(f'brief/{f}.md').read().strip()
+R=lambda f:open(f'briefings/{f}.md').read().strip()
 chunks=[S[i:i+size] for i in range(0,len(S),size)]
 for ci,C in enumerate(chunks):
     body='\n\n'.join('=== POSITION %s\n%s\nOptions:\n%s'%(p['id'],p['text'],'\n'.join('%s) %s'%(chr(65+k),p['options'][i][:420]) for k,i in enumerate(p['order']))) for p in C)

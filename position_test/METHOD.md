@@ -13,3 +13,6 @@ Playouts: 8 deals per option for every position, then more deals for positions w
 
 ## Correction to Forge's own score, 2026-12-27 00:32 UTC, after a first look at the results
 Forge often passes in the first main phase and casts in the second. Its option 0 then reads "Cast nothing more this turn", which forces it to skip the second main phase too, so Forge was scored too low (47 of 107 main-phase positions). For those positions Forge is now scored by a playout in which nothing is forced and its rules simply go on. A player who picks "Cast nothing more" still gets the forced version, as the wording says.
+
+## Re-run of 17 second-round positions, 2026-12-27, about 01:30 UTC
+15 second-round results came from a replay that had drifted from the original position (found by the position check) and 2 were unfinished. They were discarded and run again with fewer games at once; every result now matches.

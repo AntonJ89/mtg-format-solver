@@ -1,8 +1,10 @@
+"""Sample positions from dump/<pair>.jsonl, written by `mtgsim.PositionRunner dump`.
+usage: python3 sel.py <batch> <how many> <pair,pair,...>   (run from position_test/)"""
 import json,random,re,sys,glob,collections
 random.seed(20261226)
 batch=sys.argv[1]; want=int(sys.argv[2]); pairs=sys.argv[3].split(',')
 used=set()
-for f in glob.glob('sel_*.json'): used|={p['id'] for p in json.load(open(f))}
+for f in glob.glob('positions/sel_*.json'): used|={p['id'] for p in json.load(open(f))}
 P=[]
 for pr in pairs:
     for l in open(f'dump/{pr}.jsonl'):
@@ -32,5 +34,5 @@ for relax in (1,2):
     S.append(p);cnt[p['mode']]+=1;pc[p['pair']]+=1;gt.add((g,p['turn']))
 for p in S:
     order=list(range(len(p['options'])));random.shuffle(order);p['order']=order  # letter i -> option order[i]
-json.dump(S,open(f'sel_{batch}.json','w'))
+json.dump(S,open(f'positions/sel_{batch}.json','w'))
 print(len(S),cnt,pc)
