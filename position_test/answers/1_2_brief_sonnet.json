@@ -1,0 +1,14 @@
+{
+"07v06-g5-d7": {"pick": "D", "why": "Untapped 5/5 blocks Lynx and makes Sunderflock cost two next turn."},
+"07v06-g2-d21": {"pick": "A", "why": "Full attack leaves them near dead with no board; counterattack can't kill."},
+"07v06-g0-d7": {"pick": "B", "why": "Trading Crab for Lynx protects life total; trades favour us."},
+"07v06-g4-d13": {"pick": "A", "why": "Looks lethal either way; blocking preserves the most life."},
+"11v04-g4-d15": {"pick": "E", "why": "Day of Judgment cleans Explorer; keep mana for kicked Consult."},
+"11v04-g1-d74": {"pick": "A", "why": "Machinations gives Jace loyalty and an extra activation before our turn."},
+"11v04-g0-d17": {"pick": "C", "why": "Sweeper handles Hydra; Consult at end of turn to find fourth land."},
+"11v04-g2-d41": {"pick": "E", "why": "Extra attacker and loyalty toward ultimate; opponent has no cards."},
+"11v04-g1-d35": {"pick": "D", "why": "Theorist can bounce the land creature or make blockers; counter stays up."},
+"11v04-g1-d45": {"pick": "B", "why": "Bounce the 6/6 land with Theorist, save Judgment, keep counter up."},
+"11v04-g3-d13": {"pick": "C", "why": "Harmonizer enables lethal; counter it or force them to spend three."},
+"11v06-g0-d9": {"pick": "C", "why": "Hold Get Lost for real threats, else Consult at end of turn."}
+}

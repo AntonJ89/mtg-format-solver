@@ -1,0 +1,14 @@
+{
+"11v04-g1-d31": {"pick": "C", "why": "Seam Rip exiles Maduin (MV 2) for one mana, leaving Theorist plus Countersculpt mana"},
+"11v04-g1-d39": {"pick": "B", "why": "Wipe three attackers first, then +1 for surviving token with counters up"},
+"11v04-g1-d79": {"pick": "A", "why": "End step mana is free; Jace draws now and again next turn"},
+"11v04-g1-d59": {"pick": "D", "why": "Free card first, then Consult and wrath mana still available"},
+"11v04-g2-d35": {"pick": "A", "why": "No blockers; keep one Illusion home to chump for the Jaces"},
+"11v04-g4-d16": {"pick": "F", "why": "Exile Cultivator with only white source, still kick Consult using remaining lands"},
+"11v10-g1-d41": {"pick": "B", "why": "End step, opponent empty-handed: kicked Consult finds best two of ten"},
+"11v10-g1-d67": {"pick": "C", "why": "Empty opposing board; ten damage, with removal and wrath as backup"},
+"11v10-g0-d15": {"pick": "A", "why": "Bounce Michelangelo, erase counters, draw cards, then wrath next turn for more value"},
+"11v10-g1-d72": {"pick": "E", "why": "Fizzles Practiced Offense, stops lifelink and attack; lethal next turn"},
+"11v10-g1-d32": {"pick": "C", "why": "Topdecking opponent's Maps would grow it; cheap counter, loyalty gain, second counter kept"},
+"11v10-g1-d21": {"pick": "A", "why": "Leatherhead tramples over chump and kills Theorist anyway; keep tokens"}
+}

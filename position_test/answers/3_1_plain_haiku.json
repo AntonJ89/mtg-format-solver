@@ -1,0 +1,14 @@
+{
+  "03v11-g1-d19": {"pick": "C", "why": "Haste 3/5 threat into an empty board, opponent's Day of Judgment already used twice."},
+  "03v11-g0-d11": {"pick": "C", "why": "Opponent has no creatures; attacking with all three maximizes damage safely."},
+  "03v11-g0-d9": {"pick": "C", "why": "No opposing creatures; attack with both for pressure."},
+  "03v11-g5-d29": {"pick": "B", "why": "Journal draws free by sacrificing a Map; keeps mana open for Torch."},
+  "03v11-g2-d23": {"pick": "D", "why": "Both removal spells target my own Specialist; passing is correct."},
+  "03v11-g3-d22": {"pick": "C", "why": "Only double block leaves me alive at 1 from 6 incoming."},
+  "07v03-g0-d9": {"pick": "C", "why": "Critique for X=2 kills Freebooter and draws two, card advantage."},
+  "07v03-g2-d21": {"pick": "B", "why": "Hearth Elemental 4/5 for four mana develops a blocker vs their board."},
+  "07v03-g0-d17": {"pick": "C", "why": "Cheap 4/5 via reduction leaves mana for Crab and counters."},
+  "07v03-g2-d35": {"pick": "A", "why": "Their creatures are all tapped; attacking for 9 puts them to 1."},
+  "07v03-g2-d13": {"pick": "B", "why": "Stock Up gains card advantage safely at 20 life with empty board."},
+  "07v03-g2-d29": {"pick": "C", "why": "Bounce Mutagen token removes a Specialist sacrifice-damage source permanently."}
+}

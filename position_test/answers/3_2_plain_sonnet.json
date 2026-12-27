@@ -1,0 +1,14 @@
+{
+"07v06-g5-d5": {"pick": "B", "why": "Uses all three mana for best card selection."},
+"07v06-g0-d15": {"pick": "A", "why": "Cheap Elemental enables Sunderflock next turn, keeping counter mana up."},
+"07v06-g2-d18": {"pick": "B", "why": "Big attack is safe; opponent's counterattack cannot threaten lethal."},
+"07v06-g0-d21": {"pick": "C", "why": "Flyer pressures while Elemental stays back to block Kirk."},
+"07v06-g2-d27": {"pick": "B", "why": "Flyers are lethal and opponent has no untapped mana."},
+"07v06-g0-d16": {"pick": "B", "why": "Countering the hasty attacker protects our low life total."},
+"07v10-g4-d15": {"pick": "A", "why": "Flash Crab at combat taps attackers and enables cheap Sunderflock."},
+"07v10-g4-d21": {"pick": "B", "why": "Two-mana Sunderflock bounces their whole board."},
+"07v10-g3-d12": {"pick": "D", "why": "Cheap Sunderflock clears their board, leaving mana for Get Out."},
+"07v10-g4-d26": {"pick": "C", "why": "Opponent is tapped out; maximize damage, then bounce blockers."},
+"07v10-g0-d14": {"pick": "A", "why": "Keep Elemental; Crabs next turn stabilize against Leatherhead."},
+"07v10-g4-d18": {"pick": "B", "why": "Trade kills Leatherhead; next turn Crab plus Sunderflock still works."}
+}

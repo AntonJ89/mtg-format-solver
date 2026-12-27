@@ -1,0 +1,14 @@
+{
+  "11v06-g0-d4": {"pick": "C", "why": "Mana would otherwise go unused; behold is free and starts Jace."},
+  "11v06-g1-d6": {"pick": "A", "why": "Free behold counters a second Claw using mana that otherwise idles."},
+  "11v06-g5-d7": {"pick": "D", "why": "Spell Snare is cheapest, leaving mana to also hold Countersculpt."},
+  "11v06-g0-d3": {"pick": "A", "why": "Opponent is tapped out, so No More Lies exiles Lynx cheaply."},
+  "11v06-g4-d18": {"pick": "A", "why": "Fish dies to Day of Judgment anyway; save life now."},
+  "11v10-g1-d30": {"pick": "C", "why": "Take free surveil; Get Lost stays available at instant speed."},
+  "11v10-g0-d8": {"pick": "A", "why": "Counter Ouroboroid, beholding Jace to save mana."},
+  "11v10-g1-d10": {"pick": "B", "why": "Opponent tapped out; resolve Jace for card advantage and blockers."},
+  "11v10-g1-d66": {"pick": "B", "why": "Huge counters on flying Marvel and tokens give lethal attack."},
+  "11v10-g1-d19": {"pick": "A", "why": "Free token and loyalty; mana remains open."},
+  "11v10-g1-d60": {"pick": "B", "why": "Opponent has no creatures; attack with everything."},
+  "11v10-g1-d35": {"pick": "C", "why": "Opponent cannot pay; exile Hydra and keep Countersculpts."}
+}

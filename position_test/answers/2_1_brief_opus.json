@@ -1,0 +1,14 @@
+{
+"03v10-g4-d45": {"pick": "C", "why": "Starts lethal: drain, bigger Smaug, treasures, then sacrifice remaining tokens to Zealot"},
+"03v10-g1-d29": {"pick": "E", "why": "Smaug hits freely in the air; ground attackers would die for nothing"},
+"03v10-g1-d13": {"pick": "A", "why": "Only one blocker; wide attack deals big damage, blocked creature can be sacrificed"},
+"03v10-g4-d42": {"pick": "C", "why": "Free extra Mutagen token for drain; Torch cannot kill Gearhulk"},
+"03v10-g2-d14": {"pick": "A", "why": "Sacrifice Freebooter: card, scry, Treasure, enabling land drop or Specialist now"},
+"03v10-g4-d25": {"pick": "A", "why": "Adds body and free sacrifice outlet for Sackville drain"},
+"07v03-g0-d11": {"pick": "A", "why": "One mana 4/5 stabilises the board immediately"},
+"07v03-g5-d19": {"pick": "C", "why": "Costs UU, bounces only blocker, attack for exactly 13 lethal"},
+"07v03-g2-d24": {"pick": "A", "why": "Costs three, bounces four creatures, leaves 5/5 flyer and mana for Flow State"},
+"07v03-g4-d36": {"pick": "C", "why": "No untapped blockers, opponent at 1; attack with everything"},
+"07v03-g3-d16": {"pick": "A", "why": "No blockers, opponent tapped out at 7; 14 damage is lethal"},
+"07v03-g2-d38": {"pick": "C", "why": "Maximum blocks minimise damage; any fewer blocks is worse"}
+}

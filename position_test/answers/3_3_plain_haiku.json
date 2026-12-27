@@ -1,0 +1,14 @@
+{
+  "07v11-g5-d14": {"pick": "A", "why": "Hearth Elemental costs only R after graveyard reduction; adventure discards hand."},
+  "07v11-g2-d26": {"pick": "C", "why": "Cheap 4/5 threat pressures Jace; holding Get Out into counters is weak."},
+  "07v11-g0-d21": {"pick": "A", "why": "Hearth Elemental costs R now; cast it for a cheap 4/5 body."},
+  "07v11-g2-d20": {"pick": "C", "why": "Four-mana 4/5 is affordable now; adventure would discard a strong hand."},
+  "07v11-g5-d30": {"pick": "A", "why": "Opponent has one card; keeping Spell Snare open beats a minor Opt."},
+  "07v11-g5-d17": {"pick": "A", "why": "Spell Pierce cannot profitably hit Seam Rip; flash Crab is tempo and card-efficient."},
+  "11v03-g3-d22": {"pick": "C", "why": "The Theorist develops card advantage and bounces Pollinator; Countersculpt can behold it."},
+  "11v03-g5-d22": {"pick": "D", "why": "Opponent is hellbent and tapped out; grow Theorist and add another Illusion."},
+  "11v03-g2-d40": {"pick": "A", "why": "Opponent has no creatures or cards; attacking with all six is lethal pressure."},
+  "11v03-g5-d34": {"pick": "A", "why": "Instant Consult at opponent's end step uses mana efficiently with six lands."},
+  "11v03-g1-d46": {"pick": "C", "why": "Freebooter's block doesn't change damage; save Get Lost and keep No More Lies up."},
+  "11v03-g0-d29": {"pick": "C", "why": "At two life I need cards; drawing with Jace finds answers to Wolverine."}
+}

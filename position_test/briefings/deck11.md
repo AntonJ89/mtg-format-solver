@@ -1,0 +1,11 @@
+YOUR DECK: Azorius Countersculpt, a pure control deck.
+- Plan: survive with cheap removal, counters and Day of Judgment, then win with The Theorist, Jace Beleren (a card every opposing draw step; +1 makes a blocker each turn) or a big Jace token. You win any long game, so card count and life total matter more than damage. No hurry.
+- Countersculpt costs UU if you control or can reveal a Jace, else 1UU. Each one also adds Jace loyalty.
+- Hold up or tap out: hold up a counter when the opponent's next big spell is what beats you and the board is under control. Tap out for removal or a sweeper when what is already on the board beats you, because counters do nothing about creatures in play. Best turns do both: use cheap removal and keep two or three mana open.
+- Counter what the removal cannot handle well (engines, planeswalkers, haste or enter-the-battlefield creatures, sticky enchantments). Do not spend Countersculpt on a small creature that Day of Judgment, Seam Rip or Starcage will clean up, unless you are at real risk.
+- No More Lies stops working late when they have three spare mana, so use it early.
+- Get Lost: the flexible answer; keep it for the creature or enchantment that matters. Seam Rip and Pinnacle Starcage handle MV 2 or less.
+- Day of Judgment: make them commit two or more creatures first if your life allows, and don't waste single removal the turn before you sweep.
+- The Theorist: cast her when the board is empty or you can protect her; -2 bounces the only attacker. Loyalty can also absorb an attack.
+- Consult the Star Charts at the end of the opponent's turn, if the held-up counter was not needed; kicked (4 mana) for two cards. Hit every land drop.
+- Fish and Illusion tokens are chump blockers for you and for Jace.

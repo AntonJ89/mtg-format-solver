@@ -1,0 +1,14 @@
+{
+"03v06-g2-d6": {"pick": "A", "why": "No red source; Freebooter then Journal uses all three mana."},
+"03v06-g4-d5": {"pick": "A", "why": "Pollinator taps Freebooter for mana, enabling Sackville this turn to eat it."},
+"03v06-g0-d16": {"pick": "D", "why": "Lethal regardless; maximum blocks reduce the most damage."},
+"03v06-g4-d18": {"pick": "B", "why": "Stops most damage; Freebooter dying gives Treasure, and Torch can finish Kirk."},
+"03v06-g0-d8": {"pick": "A", "why": "Life is healthy; keep Pollinator for mana and Sackville food."},
+"03v06-g2-d9": {"pick": "B", "why": "Wait for Hellkite trigger's target, then sacrifice in response if useful."},
+"03v10-g4-d6": {"pick": "A", "why": "Freebooter gives mana with Pollinator and food for Sackville this turn."},
+"03v10-g2-d4": {"pick": "B", "why": "No red mana; Freebooter plus Journal spends all mana and builds engine."},
+"03v10-g4-d47": {"pick": "C", "why": "Starts Mutagen, Ooze, Zealot sacrifice loop; Sackville drain totals about 16, lethal."},
+"03v10-g2-d16": {"pick": "C", "why": "Freebooter trades well with any blocker; Pollinator must stay for red mana."},
+"03v10-g4-d30": {"pick": "C", "why": "Leatherhead and Gearhulk block well; keep the board and build engine."},
+"03v10-g4-d55": {"pick": "B", "why": "Unblocked damage is lethal regardless; no option saves the game."}
+}

@@ -1,0 +1,14 @@
+{
+  "07v06-g5-d5": {"pick": "C", "why": "Flow State draws two for two mana with instant and sorcery in graveyard."},
+  "07v06-g0-d15": {"pick": "A", "why": "Hearth Elemental costs about R here; a 4/5 blocker matters at 3 life."},
+  "07v06-g2-d18": {"pick": "B", "why": "Opponent has only two untapped blockers; pressure with all three creatures."},
+  "07v06-g0-d21": {"pick": "C", "why": "At 3 life, attack with Sunderflock and keep Hearth Elemental back to block."},
+  "07v06-g2-d27": {"pick": "B", "why": "Opponent at 3 with three blockers and no open mana; six attackers is lethal."},
+  "07v06-g0-d16": {"pick": "B", "why": "Spell Snare counters the 2-drop Challenger while I am at 3 life."},
+  "07v10-g4-d15": {"pick": "C", "why": "Eddymurk Crab cheaply adds a 5/5 that walls Leatherhead."},
+  "07v10-g4-d21": {"pick": "B", "why": "Sunderflock costs UU here and bounces all opposing non-Elemental creatures."},
+  "07v10-g3-d12": {"pick": "D", "why": "Sunderflock costs UU and bounces opponent's whole non-Elemental board, tokens included."},
+  "07v10-g4-d26": {"pick": "B", "why": "Flying Sunderflock is unblockable by the 2/3 Pollinators; keep Crab home."},
+  "07v10-g0-d14": {"pick": "B", "why": "Taking 6 at 9 life is too dangerous; accept losing Hearth Elemental to save life."},
+  "07v10-g4-d18": {"pick": "B", "why": "Crab trades with Leatherhead, preserving life total at 9."}
+}

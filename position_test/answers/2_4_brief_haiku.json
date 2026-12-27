@@ -1,0 +1,14 @@
+{
+  "11v04-g1-d31": {"pick": "D", "why": "Cast Theorist now; still have mana for Countersculpt, card advantage builds."},
+  "11v04-g1-d39": {"pick": "C", "why": "Theorist +1 adds a blocker, protects loyalty, keeps mana open for Countersculpt."},
+  "11v04-g1-d79": {"pick": "A", "why": "End-step Machinations gives an 8-loyalty Jace, card advantage while opponent is nearly empty-handed."},
+  "11v04-g1-d59": {"pick": "B", "why": "Consult draws cards without spending Jace loyalty that protects against the 5/5."},
+  "11v04-g2-d35": {"pick": "A", "why": "Opponent has no untapped blockers; three attackers deal damage, one Illusion stays home to guard Theorist."},
+  "11v04-g4-d16": {"pick": "E", "why": "Hold mana for instant Consult at their end step; Seam Rip on a 2/3 is wasteful."},
+  "11v10-g1-d41": {"pick": "B", "why": "Cast Consult at their end step now while Countersculpt stays in hand for the Elves threat."},
+  "11v10-g1-d67": {"pick": "C", "why": "Opponent has no creatures; attack with everything for lethal pressure."},
+  "11v10-g0-d15": {"pick": "C", "why": "Day of Judgment kills the lone 5/5 Michelangelo before Theorist could be attacked."},
+  "11v10-g1-d72": {"pick": "C", "why": "Pass; my huge board dominates and Get Lost is better saved for later."},
+  "11v10-g1-d32": {"pick": "B", "why": "Countering a 1/1 Elf wastes Countersculpt; save it for Ouroboroid or Leatherhead."},
+  "11v10-g1-d21": {"pick": "A", "why": "Theorist dies to the attack regardless; don't chump-block and lose Illusions."}
+}

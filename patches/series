@@ -10,3 +10,4 @@ forge-speed.patch
 forge-ai-held-main-deck-cards.patch
 forge-removal-and-mulligan-ai.patch
 forge-ai-deep-playout.patch
+forge-position-probe.patch

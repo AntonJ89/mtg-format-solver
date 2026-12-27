@@ -1,0 +1,14 @@
+{
+"03v11-g1-d19": {"pick": "C", "why": "Haste 3/5 pressures an empty board; mana remains for Zealot."},
+"03v11-g0-d11": {"pick": "C", "why": "No blockers; attack with everything to pressure Jace and opponent."},
+"03v11-g0-d9": {"pick": "B", "why": "Pollinator stays back to provide red mana for Biotech Specialist."},
+"03v11-g5-d29": {"pick": "B", "why": "Free card draw from a spare Map while keeping Torch mana."},
+"03v11-g2-d23": {"pick": "D", "why": "No reason to damage or destroy our own attacker."},
+"03v11-g3-d22": {"pick": "C", "why": "Only blocking both keeps us alive through this combat."},
+"07v03-g0-d9": {"pick": "B", "why": "Hold mana for flash Crab, Spell Snare, or instant Critique."},
+"07v03-g2-d21": {"pick": "B", "why": "Elemental on board makes Sunderflock cheap next turn for a sweep."},
+"07v03-g0-d17": {"pick": "D", "why": "Cheap Crab enables two-mana Sunderflock, bouncing all their creatures."},
+"07v03-g2-d35": {"pick": "A", "why": "Tapped creatures cannot block; put opponent to 1."},
+"07v03-g2-d13": {"pick": "B", "why": "Stock Up finds lands and cards, and fuels cost reduction."},
+"07v03-g2-d29": {"pick": "F", "why": "Hold Charm to bounce Biotech Specialist once they start sacrificing."}
+}

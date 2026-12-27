@@ -1,0 +1,14 @@
+{
+  "11v06-g4-d20": {"pick": "E", "why": "Seam Rip answers Master of Barbs; DoJ uncastable with one white source."},
+  "11v06-g0-d12": {"pick": "A", "why": "Use spare mana now on Consult; can't counter Lynx; dig for land for DoJ."},
+  "11v06-g3-d7": {"pick": "A", "why": "Free-cost Countersculpt via behold counters Sunspine Lynx and adds a Jace."},
+  "11v06-g2-d3": {"pick": "A", "why": "Spell Snare counters Emberheart Challenger, a strong early threat, for one blue."},
+  "11v06-g1-d10": {"pick": "C", "why": "Facing 10 damage at 2 life; removing Hired Claw is largest, but lethal anyway."},
+  "11v06-g5-d1": {"pick": "B", "why": "Opponent tapped out; No More Lies cleanly counters Captain Kirk."},
+  "11v07-g0-d12": {"pick": "A", "why": "Consult with idle end-step mana; Prismari Charm is too weak to counter."},
+  "11v07-g1-d71": {"pick": "B", "why": "Theorist +1 adds lethal attacker next turn; opponent has empty board."},
+  "11v07-g4-d28": {"pick": "C", "why": "Consult X=5 now while keeping Countersculpt mana up for opponent's turn."},
+  "11v07-g0-d25": {"pick": "D", "why": "Countersculpt via behold counters Hearth Elemental without spending extra mana."},
+  "11v07-g4-d59": {"pick": "G", "why": "Behold-Countersculpt hard-counters kicked Burst Lightning, saving Jace token and adding loyalty."},
+  "11v07-g0-d55": {"pick": "B", "why": "Theorist +1 makes a blocker; opponent is hellbent, so keep building with Theorist."}
+}

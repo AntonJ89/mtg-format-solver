@@ -1,0 +1,14 @@
+{
+  "11v03-g2-d43": {"pick": "A", "why": "Opponent empty-handed and creatureless; extra Illusion adds lethal pressure safely."},
+  "11v03-g1-d35": {"pick": "B", "why": "No opposing creatures; another Illusion adds pressure while Theorist builds loyalty."},
+  "11v03-g2-d3": {"pick": "C", "why": "Spell Snare cleanly counters The Ooze, a mana-value-2 engine card."},
+  "11v03-g5-d15": {"pick": "B", "why": "Behold Theorist makes Countersculpt free to counter Smaug, a major threat."},
+  "11v03-g5-d21": {"pick": "A", "why": "Free Countersculpt stops Lively Dirge returning creatures; opponent has no cards in hand."},
+  "11v04-g1-d33": {"pick": "B", "why": "Opposing Forest is tapped, so both Illusions attack unblocked."},
+  "11v04-g1-d85": {"pick": "B", "why": "Day of Judgment kills animated lands as blockers; indestructible Captain survives and threatens lethal."},
+  "11v04-g4-d43": {"pick": "B", "why": "Opponent has no board; drawing a card with Jace is best while Captain keeps attacking."},
+  "11v04-g1-d28": {"pick": "B", "why": "Bouncing the 3/3 Forest removes their only threat and costs them tempo."},
+  "11v04-g1-d69": {"pick": "C", "why": "Day of Judgment answers the 11/11 land creature and their board despite losing tokens."},
+  "11v06-g4-d15": {"pick": "C", "why": "Seam Rip exiles Hired Claw, their biggest mana-value-2 attacker, while at 8 life."},
+  "11v06-g4-d4": {"pick": "B", "why": "Instant Consult at two lands gives card advantage with mana otherwise unused."}
+}

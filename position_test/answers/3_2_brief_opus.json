@@ -1,0 +1,14 @@
+{
+"07v06-g5-d5": {"pick": "B", "why": "Uses all three mana; sets up four-mana Crab next turn, Flow State later"},
+"07v06-g0-d15": {"pick": "A", "why": "Costs one red; blocker plus Spell Snare and Spell Pierce mana up"},
+"07v06-g2-d18": {"pick": "B", "why": "Lynx trade is fine; heavy damage, another Hearth Elemental follows as blocker"},
+"07v06-g0-d21": {"pick": "C", "why": "Fly for five; Hearth stays home since pumped Kirk is lethal at three"},
+"07v06-g2-d27": {"pick": "B", "why": "Two flyers unblockable by them are lethal; send everything"},
+"07v06-g0-d16": {"pick": "B", "why": "Haste attacker threatens lethal at three life; Snare it, Pierce still available"},
+"07v10-g4-d15": {"pick": "B", "why": "Kills Elves and discounts Crab to three, using all five mana"},
+"07v10-g4-d21": {"pick": "A", "why": "Kicked Burst kills Gearhulk, then Sunderflock for UU clears the Pollinators"},
+"07v10-g3-d12": {"pick": "D", "why": "UU mass bounce wipes counters and tokens, leaves Get Out mana"},
+"07v10-g4-d26": {"pick": "C", "why": "Opponent tapped out; ten damage, then second Sunderflock and Hearth postcombat"},
+"07v10-g0-d14": {"pick": "B", "why": "Saves five life against trample; two cheap Crabs take over next turn"},
+"07v10-g4-d18": {"pick": "B", "why": "Crab trades with hexproof Leatherhead; second Crab enables Sunderflock next turn"}
+}

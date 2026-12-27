@@ -1,0 +1,14 @@
+{
+  "03v04-g4-d56": {"pick": "C", "why": "Free Mutagen and exile graveyard card; no mana needed, board stalled"},
+  "03v04-g2-d26": {"pick": "B", "why": "Sacrifice Mutagen to Journal for a card; one mana open anyway"},
+  "03v04-g4-d41": {"pick": "A", "why": "Free Ooze activation; Torch wouldn't change the blocked combat"},
+  "03v04-g4-d25": {"pick": "A", "why": "Free Ooze activation; Torch can't kill Cultivator 2/3"},
+  "03v04-g4-d35": {"pick": "A", "why": "Develop a 3/2 body while opponent sits at 4 life"},
+  "03v06-g0-d11": {"pick": "A", "why": "Chump-block Lynx to protect life total against burn and attackers"},
+  "03v06-g4-d6": {"pick": "A", "why": "Only 1 damage incoming; keep the creature, life is healthy"},
+  "03v10-g4-d17": {"pick": "B", "why": "Leatherhead 5/4 blocks and kills Wolverine; small attackers die"},
+  "03v10-g4-d29": {"pick": "B", "why": "Wolverine 4/6 survives and kills Leatherhead in combat"},
+  "03v10-g1-d20": {"pick": "D", "why": "Develop a 3/2 body efficiently with spare mana"},
+  "03v10-g2-d24": {"pick": "A", "why": "Two untapped 3/2 blockers make any attack a losing trade"},
+  "03v10-g2-d12": {"pick": "A", "why": "Trade Zealot for Pawpatch Recruit, a stronger creature with boots"}
+}

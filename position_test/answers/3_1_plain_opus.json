@@ -1,0 +1,14 @@
+{
+"03v11-g1-d19": {"pick": "B", "why": "Returns Zealot plus tutored Specialist; sacrificing clue, freebooter, treasure, lander deals 12, lethal."},
+"03v11-g0-d11": {"pick": "C", "why": "Empty opposing board; attack with everything, mana from lands still casts Specialist."},
+"03v11-g0-d9": {"pick": "C", "why": "No blockers; four lands cover both spells without Pollinator mana."},
+"03v11-g5-d29": {"pick": "B", "why": "Free card; keeps red mana and tokens for two bargained Torches on Anchorage."},
+"03v11-g2-d23": {"pick": "D", "why": "Never kill own unblocked attacker; keep removal."},
+"03v11-g3-d22": {"pick": "C", "why": "Only double block survives combat: take 3 of 4 life."},
+"07v03-g0-d9": {"pick": "A", "why": "Digs for land, makes Crab cost UU, leaving Crab plus Spell Snare mana."},
+"07v03-g2-d21": {"pick": "B", "why": "Solid blocker now, enables three-mana Sunderflock board bounce next turn."},
+"07v03-g0-d17": {"pick": "D", "why": "Crab for UU, then Sunderflock for UU sweeps board, Hearth for R."},
+"07v03-g2-d35": {"pick": "C", "why": "Two flying hits are exactly lethal; Hearth and Crab stay as blockers."},
+"07v03-g2-d13": {"pick": "B", "why": "Finds needed lands without discarding a strong hand."},
+"07v03-g2-d29": {"pick": "F", "why": "Hold Charm as instant to bounce Specialist or a pumped attacker on their turn."}
+}

@@ -1,0 +1,14 @@
+{
+"07v06-g5-d5": {"pick": "B", "why": "Uses all three mana, digs five deep; Flow State follows next turn."},
+"07v06-g0-d15": {"pick": "A", "why": "Costs one mana, gives needed blocker, leaves Snare and Pierce mana."},
+"07v06-g2-d18": {"pick": "B", "why": "Bigger board pressures hard; trades are fine and post-combat Hearth defends."},
+"07v06-g0-d21": {"pick": "C", "why": "Flier hits safely; Hearth must stay home against Kirk at 3 life."},
+"07v06-g2-d27": {"pick": "B", "why": "Two 5/5 fliers are lethal, opponent tapped out; send everyone."},
+"07v06-g0-d16": {"pick": "B", "why": "Hasty extra attacker is lethal at 3 life; Snare it cleanly."},
+"07v10-g4-d15": {"pick": "B", "why": "Kills mana elf and discounts Crab to three, using exactly five mana."},
+"07v10-g4-d21": {"pick": "A", "why": "Kicked burn kills Gearhulk, then two-mana Sunderflock bounces the rest."},
+"07v10-g3-d12": {"pick": "D", "why": "Two-mana one-sided bounce wipes counters and tokens, leaving mana for more."},
+"07v10-g4-d26": {"pick": "C", "why": "Opponent tapped out with small blockers; press damage, cast cheap Elementals after."},
+"07v10-g0-d14": {"pick": "A", "why": "Keep Hearth; two cheap Crabs next turn stabilise the board at 3 life."},
+"07v10-g4-d18": {"pick": "B", "why": "Trades Crab for hexproof Leatherhead, preserving life; Crab plus Sunderflock follow."}
+}

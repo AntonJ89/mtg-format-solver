@@ -1,0 +1,14 @@
+{
+  "03v04-g5-d2": {"pick": "A", "why": "Freebooter is cheap sac food and engine enabler; Pollinator can follow."},
+  "03v04-g4-d42": {"pick": "C", "why": "Free Ooze exile of Hydra gives a Mutagen token at no mana cost."},
+  "03v04-g2-d7": {"pick": "B", "why": "Only Blazemire is untapped; Freebooter uses that mana for board presence."},
+  "03v04-g4-d33": {"pick": "A", "why": "Attack with Wolverine alone; Sackville and Specialist-style engine pieces stay home."},
+  "03v04-g4-d54": {"pick": "A", "why": "Ooze makes a sixth Mutagen; Zealot sacs six tokens for six drain, lethal at 6."},
+  "03v04-g2-d33": {"pick": "E", "why": "Free Mutagen from Ooze with no mana spent, keeping mana for other plays."},
+  "03v06-g3-d9": {"pick": "B", "why": "At 4 life I need a blocker for Lynx; Pursuit costs life, so avoid it."},
+  "03v06-g4-d19": {"pick": "C", "why": "Torch cannot kill the 2/3 Claw; free Ooze value is better."},
+  "03v06-g4-d23": {"pick": "D", "why": "At 6 life versus five creatures, keep blockers home; Wolverine attack is too risky."},
+  "03v06-g0-d13": {"pick": "A", "why": "Lynx's 5 damage is lethal at 4 life; Specialist must block alone."},
+  "03v06-g1-d3": {"pick": "A", "why": "Zealot blocks Hired Claw: kills a priority threat and survives."},
+  "03v06-g1-d9": {"pick": "A", "why": "Two Zealot blocks trade for Challenger and Claw, both priority threats."}
+}

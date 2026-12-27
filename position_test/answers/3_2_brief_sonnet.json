@@ -1,0 +1,14 @@
+{
+"07v06-g5-d5": {"pick": "C", "why": "Flow State draws two for two mana and discounts Elementals."},
+"07v06-g0-d15": {"pick": "A", "why": "Elemental costs one mana, keeping Spell Snare and Pierce up."},
+"07v06-g2-d18": {"pick": "B", "why": "Full attack sets up lethal; counterattack cannot kill us."},
+"07v06-g0-d21": {"pick": "C", "why": "Pressure in the air; keep Hearth back to block at 3."},
+"07v06-g2-d27": {"pick": "B", "why": "Two flyers against ground blockers is lethal."},
+"07v06-g0-d16": {"pick": "B", "why": "At 3 life, a hasty prowess threat must be countered."},
+"07v10-g4-d15": {"pick": "C", "why": "Crab blocks Leatherhead and makes Sunderflock cost two."},
+"07v10-g4-d21": {"pick": "B", "why": "Two-mana Sunderflock clears their board, leaving mana for more."},
+"07v10-g3-d12": {"pick": "D", "why": "Two-mana Sunderflock wipes all their pumped creatures."},
+"07v10-g4-d26": {"pick": "B", "why": "Flyer attacks safely; Crab avoids triple block."},
+"07v10-g0-d14": {"pick": "A", "why": "Keep Hearth; with two cheap Crabs it kills Leatherhead next."},
+"07v10-g4-d18": {"pick": "B", "why": "Trade kills Leatherhead permanently and preserves life."}
+}

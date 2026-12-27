@@ -1,0 +1,14 @@
+{
+"07v04-g0-d12": {"pick": "A", "why": "Saves six life, denies land recursion; Crab alone still enables cheap Sunderflock."},
+"07v06-g0-d17": {"pick": "B", "why": "Three-mana Sunderflock clears both attackers, leaving Charm or Pierce mana."},
+"07v06-g2-d14": {"pick": "A", "why": "Trading with Lynx is good; Sunderflock follows postcombat and clears the rest."},
+"07v06-g5-d8": {"pick": "B", "why": "Keep Crab alive so Sunderflock costs two next turn; opponent is tapped out."},
+"07v10-g2-d16": {"pick": "A", "why": "Digs for land and discounts Hearth or Crab, still castable this turn."},
+"07v10-g2-d21": {"pick": "B", "why": "Digs five for burn; one mana left for lethal Burst Lightning."},
+"07v10-g3-d11": {"pick": "B", "why": "Crab surviving means two-mana Sunderflock wipes their whole board next turn."},
+"07v11-g4-d32": {"pick": "C", "why": "Cheap dig for land drop, still holding flash Crabs and Get Out."},
+"07v11-g3-d22": {"pick": "C", "why": "Clears blockers so Crab hits Jace before ultimate; Stoke Genius afterward with empty hand."},
+"07v11-g5-d21": {"pick": "B", "why": "One-mana 4/5 leaves mana for Spell Pierce and flash Crab."},
+"07v11-g5-d16": {"pick": "C", "why": "They can pay for Pierce; save it, flash Crab at end of turn."},
+"07v11-g4-d45": {"pick": "A", "why": "Crab would die to the wrath; flash it in after resolution."}
+}

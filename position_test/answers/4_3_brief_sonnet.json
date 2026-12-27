@@ -1,0 +1,14 @@
+{
+"11v03-g2-d43": {"pick": "A", "why": "Opponent at 2, empty board; add another attacker, keep card engine."},
+"11v03-g1-d35": {"pick": "B", "why": "Extra blocker and attacker while building Theorist loyalty."},
+"11v03-g2-d3": {"pick": "A", "why": "Need land drops; Starcage handles Ooze, save Snare for engine creatures."},
+"11v03-g5-d15": {"pick": "B", "why": "Counter haste Smaug cheaply, keeping three mana open for Get Lost."},
+"11v03-g5-d21": {"pick": "A", "why": "Counter Dirge so Smaug or Zealot never returns; pay only UU."},
+"11v04-g1-d33": {"pick": "C", "why": "Two damage is irrelevant; keep blockers for life and incoming Theorist."},
+"11v04-g1-d85": {"pick": "E", "why": "Marvel wins next turn; hold counters and use instants as needed."},
+"11v04-g4-d43": {"pick": "B", "why": "Opponent empty-handed with no creatures; extra card is pure value."},
+"11v04-g1-d28": {"pick": "B", "why": "Bounce the grown land, then recast fresh Theorist for another activation."},
+"11v04-g1-d69": {"pick": "C", "why": "Sweep the 11/11 and engine creatures, then deploy Marvel."},
+"11v06-g4-d15": {"pick": "C", "why": "Life total matters; exile an attacker immediately with Seam Rip."},
+"11v06-g4-d4": {"pick": "B", "why": "Use otherwise idle mana to dig for lands and answers."}
+}

@@ -1,0 +1,14 @@
+{
+  "07v04-g2-d17": {"pick": "A", "why": "Adds a 4/5 body; opponent at 6 faces lethal pressure next turn."},
+  "07v04-g2-d18": {"pick": "A", "why": "Fourth creature adds lethal pressure; opponent has empty hand, at 6."},
+  "07v04-g2-d10": {"pick": "C", "why": "Keep Hearth alive at 20 life; trading loses board presence."},
+  "07v04-g5-d13": {"pick": "F", "why": "Cheap Crab for UU builds board; leaves Spell Pierce mana open."},
+  "07v04-g4-d14": {"pick": "D", "why": "No castable creature; save Critique for a bigger threat."},
+  "07v04-g5-d19": {"pick": "E", "why": "Lethal regardless; blocks the 64/4 Harmonizer and most attackers."},
+  "07v06-g4-d12": {"pick": "C", "why": "Hearth body blocks; opponent's board threatens exact lethal at 7 life."},
+  "07v06-g2-d19": {"pick": "B", "why": "Fourth creature adds pressure; keeps Crab and Stock Up in hand."},
+  "07v06-g0-d22": {"pick": "A", "why": "Cheap Hearth; keeps six mana open for Spell Pierce against burn at 3."},
+  "07v06-g1-d2": {"pick": "B", "why": "Flow State picks best of three and uses all mana; hunts lands."},
+  "07v06-g0-d9": {"pick": "D", "why": "Charm kills Officer token; two mana left for Spell Snare."},
+  "07v06-g2-d4": {"pick": "B", "why": "Counter Emberheart Challenger for tempo; I have no blockers."}
+}

@@ -1,0 +1,14 @@
+{
+"11v04-g1-d31": {"pick": "D", "why": "Theorist can bounce both attackers, then draws cards."},
+"11v04-g1-d39": {"pick": "B", "why": "Sweep while they're tapped out; keep counters and Theorist."},
+"11v04-g1-d79": {"pick": "A", "why": "End-step Machinations gives huge Jace and instant activations."},
+"11v04-g1-d59": {"pick": "D", "why": "Draw a card; Day of Judgment can follow."},
+"11v04-g2-d35": {"pick": "A", "why": "Pressure opponent while keeping one chump blocker back."},
+"11v04-g4-d16": {"pick": "F", "why": "Remove a creature now; still hold mana for Star Charts."},
+"11v10-g1-d41": {"pick": "B", "why": "End of turn card draw with spare mana."},
+"11v10-g1-d67": {"pick": "C", "why": "No opposing creatures; maximum damage."},
+"11v10-g0-d15": {"pick": "A", "why": "Theorist bounces counters off Michelangelo and draws cards."},
+"11v10-g1-d72": {"pick": "C", "why": "Board already lethal next turn; no threat to me."},
+"11v10-g1-d32": {"pick": "C", "why": "Opponent topdecking; deny Elves and grow Jace cheaply."},
+"11v10-g1-d21": {"pick": "A", "why": "Theorist dies regardless because of trample; save tokens."}
+}
