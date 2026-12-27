@@ -1,0 +1,14 @@
+{
+  "03v06-g0-d7": {"pick": "B", "why": "Kirk can block and trade; Sackville is the engine, so don't attack into it."},
+  "03v06-g4-d15": {"pick": "A", "why": "Torch kills Kirk now, removing a blocker and value engine before damage."},
+  "07v04-g2-d20": {"pick": "A", "why": "Board dominant and opponent empty-handed; a cheap 4/5 adds pressure."},
+  "07v04-g2-d13": {"pick": "A", "why": "Sunderflock costs 3 with Hearth out; bounces Chocobo and Cultivator, tempo win."},
+  "07v04-g2-d24": {"pick": "D", "why": "Opponent at 1; Sunderflock bounces every blocker, then attack for lethal."},
+  "07v04-g2-d22": {"pick": "C", "why": "Unblockable flier hits to 1 and forces blocks on three Hearths; trades favour me."},
+  "07v04-g5-d18": {"pick": "A", "why": "Opponent has nine blockers and 15 life; attacking into them is bad."},
+  "07v04-g2-d16": {"pick": "D", "why": "Flier and Hearth attack; Chocobo 2/3 can't stop them profitably, keep pressure."},
+  "07v04-g0-d14": {"pick": "D", "why": "Facing 28 damage with two blockers; this minimises damage, though lethal anyway."},
+  "07v06-g2-d15": {"pick": "A", "why": "Cheap 5/5 flier clock; Lynx is an Elemental so it stays, Hearths block it."},
+  "07v06-g2-d10": {"pick": "A", "why": "Sunderflock costs 3 with Hearth out, adds a flier while Hearth 14 waits."},
+  "07v06-g5-d10": {"pick": "D", "why": "Sunderflock costs UU with Crab out; bounces Kirk, kills token, leaves R for Burst."}
+}

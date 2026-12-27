@@ -1,0 +1,14 @@
+{
+"11v06-g0-d2": {"pick": "A", "why": "Efficient one-mana answer to a strong aggressive two-drop; no better target needed."},
+"11v06-g0-d10": {"pick": "A", "why": "Kirk generates value each attack; stuck on three lands, preserve life total."},
+"11v07-g5-d35": {"pick": "C", "why": "Eleven counters on each of three tokens; no blockers, empty hand, lethal."},
+"11v07-g4-d9": {"pick": "C", "why": "Token is lost to the bounce anyway; draw a card in response."},
+"11v07-g0-d50": {"pick": "E", "why": "Free loyalty and a chump blocker; keeps all mana for other plays."},
+"11v07-g5-d32": {"pick": "B", "why": "No opposing blockers; free damage, and tokens are replaceable."},
+"11v07-g4-d92": {"pick": "B", "why": "Discounted to two mana; indestructible flyer survives burn and swings for lethal next turn."},
+"11v10-g1-d7": {"pick": "B", "why": "Jace can't target Leatherhead; hold two-mana Countersculpt plus instant Consult."},
+"11v10-g1-d37": {"pick": "B", "why": "Kicked Consult digs ten for Day of Judgment, still leaving Countersculpt mana."},
+"11v10-g1-d62": {"pick": "C", "why": "Free token and loyalty on an empty board; mana stays available."},
+"11v10-g1-d57": {"pick": "C", "why": "End step, spare mana: kicked Consult digs eleven for two best cards."},
+"11v10-g1-d17": {"pick": "B", "why": "Ouroboroid blocks profitably; keep tokens as chump blockers against growing board."}
+}

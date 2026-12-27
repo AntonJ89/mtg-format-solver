@@ -1,0 +1,14 @@
+{
+  "03v11-g4-d14": {"pick": "B", "why": "Haste Wolverine attacks Jace immediately; opponent has no creatures to block."},
+  "03v11-g5-d16": {"pick": "C", "why": "Explore on Zealot gains a land or a counter; cheap value with no board risk."},
+  "03v11-g0-d6": {"pick": "B", "why": "Opponent has no creatures; attack with both for maximum damage."},
+  "03v11-g2-d26": {"pick": "A", "why": "Every removal option targets my own Specialist; passing is correct."},
+  "03v11-g2-d16": {"pick": "C", "why": "Opponent has no creatures; full attack pressures their empty board."},
+  "07v03-g2-d31": {"pick": "B", "why": "Flying Sunderflock hits for 5 safely; keep Hearth home, I'm at 7 life."},
+  "07v03-g4-d24": {"pick": "B", "why": "Bounce my own Sunderflock to fizzle Bitter Triumph; recast it cheaply later."},
+  "07v03-g3-d10": {"pick": "A", "why": "Pollinator is a weak target; save Get Out for a bigger threat."},
+  "07v03-g5-d14": {"pick": "B", "why": "Blocking loses Hearth to damage-healing Wolverine; take 3 instead."},
+  "07v04-g2-d26": {"pick": "C", "why": "Opponent at 1 with empty hand; Sunderflock bounces all their blockers, Elementals attack next turn."},
+  "07v04-g2-d15": {"pick": "D", "why": "Hearth Elemental for four mana adds a 4/5 body; Stoke would discard good cards."},
+  "07v04-g4-d18": {"pick": "D", "why": "At 4 life I need blockers; cast Hearth now and hold two mana for Charm."}
+}

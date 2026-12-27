@@ -1,0 +1,14 @@
+{
+  "07v10-g0-d7": {"pick": "A", "why": "Spell Snare cleanly counters the mana value 2 Bejeweled Warg."},
+  "07v10-g2-d20": {"pick": "D", "why": "Full attack pressures opponent at 7; worst case trades favorably with a 16-life cushion."},
+  "07v10-g4-d24": {"pick": "C", "why": "Sunderflock costs UU here and bounces three Gene Pollinators, a big tempo swing."},
+  "07v10-g4-d29": {"pick": "A", "why": "Two flying Sunderflocks alone are lethal at 4 life; attacking with everything maximizes damage."},
+  "07v10-g4-d14": {"pick": "C", "why": "Traumatic Critique X=2 kills a mana elf and replaces itself with card filtering."},
+  "07v10-g3-d16": {"pick": "C", "why": "Facing about 40 power at 6 life; blocking the two largest attackers is the only option."},
+  "11v03-g0-d41": {"pick": "C", "why": "Behold a Jace is free; countering their only card with no hand left is worth it."},
+  "11v03-g2-d29": {"pick": "C", "why": "Free behold counters their only card, Sackville-Bagginses, protecting the Theorist."},
+  "11v03-g3-d12": {"pick": "C", "why": "Free behold counters a four-mana Lively Dirge while opponent has few resources."},
+  "11v03-g5-d9": {"pick": "C", "why": "The Theorist provides card advantage and blockers; Day of Judgment is overkill for one 3/2."},
+  "11v03-g1-d18": {"pick": "B", "why": "Get Lost on Smaug removes the biggest threat: a flying, treasure-fueled damage source."},
+  "11v03-g1-d6": {"pick": "B", "why": "Casting The Theorist on curve with UU available builds card advantage and blockers."}
+}

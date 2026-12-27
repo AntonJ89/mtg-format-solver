@@ -1,0 +1,14 @@
+{
+"11v03-g2-d43":{"pick":"A","why":"Already winning next turn; add attacker, keep Jace high and Get Lost mana open."},
+"11v03-g1-d35":{"pick":"B","why":"Free extra attacker and loyalty on empty board; mana stays available."},
+"11v03-g2-d3":{"pick":"C","why":"One mana trade for engine; Consult can still find land on my turn."},
+"11v03-g5-d15":{"pick":"B","why":"Counter Smaug for UU via Jace, leaving mana for Get Lost on Zealot."},
+"11v03-g5-d21":{"pick":"A","why":"Counter their last card, a two-creature reanimation; behold Jace saves mana."},
+"11v04-g1-d33":{"pick":"B","why":"No untapped blockers; free damage, then Theorist bounces the land or wrath."},
+"11v04-g1-d85":{"pick":"B","why":"Marvel is indestructible; wipe attackers, still have mana for all counterspells."},
+"11v04-g4-d43":{"pick":"B","why":"Free card, nothing threatens Jace, No More Lies mana stays up."},
+"11v04-g1-d28":{"pick":"B","why":"Bounce animated land, then replace Theorist with a fresh copy from hand."},
+"11v04-g1-d69":{"pick":"C","why":"Wipe 11/11 and team, still hold Marvel flash plus No More Lies."},
+"11v06-g4-d15":{"pick":"C","why":"Must reduce lethal damage; uses only white source, leaves Consult, Countersculpt or Fish."},
+"11v06-g4-d4":{"pick":"B","why":"Unused mana otherwise; dig for white lands toward Day of Judgment."}
+}

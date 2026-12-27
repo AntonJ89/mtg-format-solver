@@ -1,0 +1,7 @@
+OPPONENT: Mono-Green Landfall. It snowballs from land drops and kills from nowhere, so it is favoured the longer its creatures live.
+- Threats in order: Mossborn Hydra (doubles its counters every land; kill it at once while it is small), Sazh's Chocobo (grows each land), Icetill Explorer (two lands a turn and the engine), Mightform Harmonizer (doubles a creature's power per land; often warped in for 3 mana as a surprise kill). Fabled Passage and similar lands give two landfall triggers in one turn, so a 4/4 can become 16/16 with trample. Then Earthbender Ascension (earthbent land and later a counter with trample each land), Sapling Nursery (3/4 reach each land, cheap with many Forests; best answered on the stack).
+- Llanowar Elves is worth killing on turns 1 to 3 only. Carnivorous Cultivator is a 2/3 deathtouch: a good blocker, a low-priority target.
+- Kill growing creatures on your own turn or in response to the land trigger, before they get out of burn range. Bounce and removal on a creature with many counters are strong; earthbent lands come back when they die, so don't spend removal on them (bouncing is fine).
+- It has almost no instant-speed interaction: you can play into open mana.
+- Keep a chump blocker, but remember its trample and doubling: at under about 12 life one untapped big creature plus a fetch land may be lethal.
+- You are the defender early; race only if you win a full turn sooner.

@@ -1,0 +1,14 @@
+{
+"07v04-g2-d17": {"pick": "A", "why": "Use all mana for a 4/5; opponent at 6 and must block"},
+"07v04-g2-d18": {"pick": "D", "why": "Cheap dig, discounts Elementals; finds land, burn or two-mana Sunderflock"},
+"07v04-g2-d10": {"pick": "C", "why": "Keep Hearth alive so Sunderflock costs three next turn; life is healthy"},
+"07v04-g5-d13": {"pick": "H", "why": "Costs one mana; leaves both Crabs castable, with flash to tap attackers"},
+"07v04-g4-d14": {"pick": "B", "why": "Only killable target; draws two and fills graveyard with idle mana"},
+"07v04-g5-d19": {"pick": "E", "why": "Must block the 64/4; block as much damage as possible"},
+"07v06-g4-d12": {"pick": "A", "why": "Opt discounts Hearth to three, so both are castable this turn"},
+"07v06-g2-d19": {"pick": "C", "why": "Finds land and discounts Hearth to three; uses all four mana"},
+"07v06-g0-d22": {"pick": "A", "why": "One-mana extra blocker, Pierce still up, then Sunderflock attacks for lethal"},
+"07v06-g1-d2": {"pick": "B", "why": "Uses all mana and digs three deep for the needed third land"},
+"07v06-g0-d9": {"pick": "A", "why": "Need a cheap Elemental now; dig first at sorcery speed, keep mana"},
+"07v06-g2-d4": {"pick": "B", "why": "Mana-efficient trade with otherwise idle mana; saves life and Burst Lightning"}
+}

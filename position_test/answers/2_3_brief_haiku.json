@@ -1,0 +1,14 @@
+{
+  "07v10-g0-d7": {"pick": "A", "why": "Spell Snare cleanly answers the Warg before it gets value."},
+  "07v10-g2-d20": {"pick": "D", "why": "Opponent has no mana; attacking with all three forces damage at 7 life."},
+  "07v10-g4-d24": {"pick": "C", "why": "Sunderflock costs UU now, bounces Pollinators and leaves a flier."},
+  "07v10-g4-d29": {"pick": "A", "why": "Two flying Sunderflocks are lethal into 4 life; all-in is safe."},
+  "07v10-g4-d14": {"pick": "C", "why": "Critique kills a mana Elf, drawing two cards while using idle mana."},
+  "07v10-g3-d16": {"pick": "C", "why": "Lethal anyway; double block minimises damage taken at 6 life."},
+  "11v03-g0-d41": {"pick": "C", "why": "Opponent is hellbent; countering their only card while at 2 life."},
+  "11v03-g2-d29": {"pick": "C", "why": "Counter their last card, keeping them hellbent; beholding is free."},
+  "11v03-g3-d12": {"pick": "C", "why": "Countering the double-mode Lively Dirge denies recursion and card advantage."},
+  "11v03-g5-d9": {"pick": "C", "why": "Deploy Theorist now; the lone Zealot can be blocked or bounced."},
+  "11v03-g1-d18": {"pick": "B", "why": "Get Lost on Smaug removes the flying haste threat; mana left for Theorist."},
+  "11v03-g1-d6": {"pick": "B", "why": "Theorist now draws cards each opponent draw step; Freebooters are small."}
+}

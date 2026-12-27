@@ -1,0 +1,14 @@
+{
+"07v06-g5-d7": {"pick": "D", "why": "Cheap 5/5 blocker now; enables cheap Sunderflock bounce next turn."},
+"07v06-g2-d21": {"pick": "A", "why": "Forces chump blocks, clears their board, leaves opponent near dead."},
+"07v06-g0-d7": {"pick": "B", "why": "Trade Crab for Lynx; preserving life total matters most."},
+"07v06-g4-d13": {"pick": "A", "why": "Likely lethal either way; blocking reduces damage as much as possible."},
+"11v04-g4-d15": {"pick": "A", "why": "Counter Explorer, beholding Jace token saves a mana."},
+"11v04-g1-d74": {"pick": "E", "why": "Flash Marvel, power up indestructible, then wipe the board later."},
+"11v04-g0-d17": {"pick": "A", "why": "Counter Hydra cheaply by revealing Jace."},
+"11v04-g2-d41": {"pick": "B", "why": "Bounce their only threat while they hold no cards."},
+"11v04-g1-d35": {"pick": "D", "why": "Jace bounces the big land creature; counterspell mana remains."},
+"11v04-g1-d45": {"pick": "B", "why": "Jace bounces Forest permanently, leaving mana for counter and draw."},
+"11v04-g3-d13": {"pick": "A", "why": "They can pay for No More Lies; dig for fourth land."},
+"11v06-g0-d9": {"pick": "A", "why": "Need a fourth land for wrath or Jace."}
+}

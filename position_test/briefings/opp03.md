@@ -1,0 +1,5 @@
+OPPONENT: Jund Sacrifice, an engine deck. Biotech Specialist (2 damage per artifact sacrificed) and The Sackville-Bagginses (1 life per token sacrificed) together cost you 3 life per token. Obsessive Pursuit makes a Clue each turn and grows an attacker; Umbral Collar Zealot sacrifices for free; Lively Dirge (sorcery) returns engine creatures from the graveyard.
+- Remove or counter Specialist and Sackville on sight; removal in response is weaker because they sacrifice in reply. Obsessive Pursuit is the best counter target. Lively Dirge is a two-drop (Spell Snare hits it) that undoes your removal: counter it if you can.
+- Greedy Freebooter, Gene Pollinator: don't spend removal on them. Freebooter's death gives them a Treasure.
+- Count their tokens x3 as burn when deciding if your life is safe. Exile effects and sweepers with few tokens on board are strong. Their real attackers are few: Zealot 3/2, Wolverine 3/5 haste (fights), Smaug 4/3 flying haste.
+- They need setup turns, so pressure plus a counter for the key piece beats waiting; with a control deck, empty their board and stay above about 8 life.

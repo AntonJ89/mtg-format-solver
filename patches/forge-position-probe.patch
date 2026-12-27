@@ -1,0 +1,166 @@
+diff --git a/forge-ai/src/main/java/forge/ai/AiController.java b/forge-ai/src/main/java/forge/ai/AiController.java
+index 2bc4d38148..1b303e40b9 100644
+--- a/forge-ai/src/main/java/forge/ai/AiController.java
++++ b/forge-ai/src/main/java/forge/ai/AiController.java
+@@ -95,6 +95,10 @@ public class AiController {
+     private final AiCardMemory memory;
+     private Combat predictedCombat;
+     private Combat predictedCombatNextTurn;
++    /** In a probe's copy of the game: pass the next time this AI has priority. */
++    public boolean probePassOnce;
++    /** In a probe's copy of the game: the turn in which this AI passes every time. */
++    public int probeMuteTurn = -1;
+     private AIOption simMode;
+     private SpellAbilityPicker simPicker;
+     private int lastAttackAggression;
+@@ -2065,6 +2069,14 @@ public class AiController {
+      * (= the AI passes priority) the moment the timer runs out.
+      */
+     public List<SpellAbility> chooseSpellAbilityToPlay() {
++        if (probePassOnce) {
++            probePassOnce = false;
++            return null;
++        }
++        if (probeMuteTurn == game.getPhaseHandler().getTurn()) {
++            return null;
++        }
++
+         final long id = AITimeoutTracker.key(game.getId(), player.getId());
+         final long timeoutNanos = TimeUnit.SECONDS.toNanos(game.getAITimeout());
+         AITimeoutTracker.begin(id, timeoutNanos);
+diff --git a/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java b/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+index 62fbdc4570..58d2c019f7 100644
+--- a/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
++++ b/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+@@ -239,6 +239,8 @@ public final class FlatMonteCarloPicker {
+         public int deepTurns = 0;
+         /** Compare other blocks with the one the heuristics chose. Needs {@link #deepTurns}, or a chump block looks like a waste. */
+         public boolean searchBlocks = false;
++        /** Set by the probe only: a sample is played by the ordinary game loop until somebody wins. */
++        boolean playToEnd = false;
+         /**
+          * Share (percent) of a sample's value that comes from the end of the deep playout. That end depends far more on
+          * the cards drawn than on the decision, so a large share needs many more samples.
+@@ -439,6 +441,8 @@ public final class FlatMonteCarloPicker {
+          * what the heuristics wanted (see keepsMoreDangerousTarget).
+          */
+         final Card aim;
++        /** Probe only: nothing is forced, Forge's rules go on from here by themselves. */
++        boolean free;
+         /** For a block decision: what each blocker blocks; empty means no block. Null for everything else. */
+         Map<Card, Card> blocks;
+ 
+@@ -565,6 +569,38 @@ public final class FlatMonteCarloPicker {
+         }
+     }
+ 
++    /** Probe: sees every decision with two or more options; Forge's own choice is option 0 and is what gets played. */
++    public interface Probe {
++        void decision(Player player, Mode mode, List<Object[]> options, java.util.function.BiFunction<Integer, Long, Double> playToEnd);
++    }
++    public static final ThreadLocal<Probe> PROBE = new ThreadLocal<>();
++    private static final ThreadLocal<Double> OUTCOME = new ThreadLocal<>();
++
++    private static void runProbe(final Player player, final List<Candidate> cands, final Config cfg,
++                                 final Predicate<SpellAbility> revalidate, final Mode mode) {
++        cfg.playToEnd = true;
++        final List<Object[]> opts = new ArrayList<>();
++        for (final Candidate c : cands) {
++            opts.add(new Object[] {c.sa, c.target, c.attackers, c.blocks, c.isHold()});
++        }
++        final Probe probe = PROBE.get();
++        PROBE.remove();
++        try {
++            probe.decision(player, mode, opts, (i, seed) -> {
++                final Candidate c = i < 0 ? new Candidate((SpellAbility) null) : cands.get(i);
++                c.free = i < 0; // option -1: whatever Forge's rules do, for instance pass now and cast in the second main phase
++                if (!(c.isHold() || c.extra || revalidate == null || c.sa == null || revalidate.test(c.sa))) return null;
++                if (c.target != null && !applyTarget(c.sa, c.target)) return null;
++                OUTCOME.set(-1.0);
++                rolloutDeadlineNanos = Long.MAX_VALUE;
++                final Long v = rollout(player, c, seed, cfg, 1, mode);
++                return v == null || OUTCOME.get() < 0 ? null : OUTCOME.get();
++            });
++        } finally {
++            PROBE.set(probe);
++        }
++    }
++
+     private static Result chooseImpl(final Player player, final List<SpellAbility> approved, final List<SpellAbility> extras,
+                                      final Config cfg, final Predicate<SpellAbility> revalidate, final long start,
+                                      final Mode mode) {
+@@ -583,6 +619,10 @@ public final class FlatMonteCarloPicker {
+         if (cands.size() < 2) {
+             return Result.keepHeuristic(heuristicChoice, "single-candidate");
+         }
++        if (PROBE.get() != null) {
++            runProbe(player, cands, cfg, revalidate, mode);
++            return Result.keepHeuristic(heuristicChoice, "probe");
++        }
+         if (lowMemory()) {
+             return Result.keepHeuristic(heuristicChoice, "low-memory");
+         }
+@@ -1949,6 +1989,9 @@ public final class FlatMonteCarloPicker {
+             simGame.AI_TIMEOUT = Math.min(simGame.AI_TIMEOUT, ROLLOUT_AI_TIMEOUT_SECONDS);
+             HiddenInfoShuffler.shuffle(simGame, sim.getGameCopier(), player, new Random(seed ^ HIDDEN_INFO_SALT));
+ 
++            if (cfg.playToEnd) {
++                return realPlayout(sim, simGame, simAi, cand, mode);
++            }
+             Long value;
+             switch (mode) {
+                 case RESPOND:
+@@ -1993,6 +2036,53 @@ public final class FlatMonteCarloPicker {
+         }
+     }
+ 
++    /** Makes the choice in the copy, then hands it to the ordinary game loop, with priority, until somebody wins. */
++    private static Long realPlayout(final GameSimulator sim, final Game simGame, final Player simAi, final Candidate cand, final Mode mode) {
++        final PhaseHandler ph = simGame.getPhaseHandler();
++        final AiController ai = ((PlayerControllerAi) simAi.getController()).getAi();
++        final Player opp = simAi.getWeakestOpponent();
++        if (cand.free) {
++            ph.setPriority(simAi);
++        } else if (mode == Mode.ATTACK) {
++            final Map<Card, GameEntity> mapped = new LinkedHashMap<>();
++            for (final Map.Entry<Card, GameEntity> e : cand.attackers.entrySet()) {
++                mapped.put(sim.getGameCopier().find(e.getKey()), (GameEntity) sim.getGameCopier().find(e.getValue()));
++            }
++            ph.getCombat().clearAttackers();
++            ai.setAttackOverride(mapped);
++            ph.devDeclareAttackers();
++            ph.setPriority(ph.getPlayerTurn());
++        } else if (mode == Mode.BLOCK) {
++            final Map<Card, Card> mapped = new LinkedHashMap<>();
++            for (final Map.Entry<Card, Card> e : cand.blocks.entrySet()) {
++                mapped.put(sim.getGameCopier().find(e.getKey()), sim.getGameCopier().find(e.getValue()));
++            }
++            applyBlocks(ph.getCombat(), simAi, Collections.emptyMap());
++            ai.setBlockOverride(mapped);
++            ph.devDeclareBlockers();
++            ph.setPriority(ph.getPlayerTurn());
++        } else if (!cand.isHold()) {
++            if (!sim.applySpellAbility(cand.sa, false)) {
++                lastRolloutProblem = "apply";
++                return null;
++            }
++            ph.setPriority(simAi);
++        } else if (mode == Mode.MAIN) {
++            ai.probeMuteTurn = ph.getTurn();
++            ph.setPriority(simAi);
++        } else {
++            ai.probePassOnce = true;
++            ph.setPriority(opp);
++        }
++        ph.onStackResolved(); // players get priority from here on
++        final int last = ph.getTurn() + 80;
++        while (!simGame.isGameOver() && ph.getTurn() < last) {
++            ph.mainLoopStep();
++        }
++        OUTCOME.set(!simGame.isGameOver() ? 0.5 : simAi.hasWon() ? 1.0 : 0.0);
++        return 1L;
++    }
++
+     private static Long rolloutMain(final GameSimulator sim, final Game simGame, final Player simAi, final Candidate cand,
+                                     final Config cfg, final int playoutPlays) {
+         if (!cand.isHold()) {

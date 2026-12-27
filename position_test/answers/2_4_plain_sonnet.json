@@ -1,0 +1,14 @@
+{
+"11v04-g1-d31": {"pick": "C", "why": "Seam Rip exiles Maduin cheaply; mana remains for Jace or counter."},
+"11v04-g1-d39": {"pick": "B", "why": "Wipe three attackers, keep Jace, then +1 and hold counters."},
+"11v04-g1-d79": {"pick": "A", "why": "End-of-turn Machinations gives extra draw now and again next turn."},
+"11v04-g1-d59": {"pick": "D", "why": "Draw with Jace now; keep mana for counter or instant Consult."},
+"11v04-g2-d35": {"pick": "A", "why": "Pressure with three, keep one chump blocker to protect Jace."},
+"11v04-g4-d16": {"pick": "F", "why": "Remove Cultivator for one mana, still leaving Consult mana."},
+"11v10-g1-d41": {"pick": "B", "why": "Opponent's end step: use spare mana for kicked card advantage."},
+"11v10-g1-d67": {"pick": "C", "why": "Opponent has no creatures, so attack with everything."},
+"11v10-g0-d15": {"pick": "A", "why": "Jace draws cards and makes chump blockers against lone threat."},
+"11v10-g1-d72": {"pick": "C", "why": "Lethal is ready next turn; no need to do anything."},
+"11v10-g1-d32": {"pick": "C", "why": "Counter Elves with spare mana, beholding Jace, growing Jace token."},
+"11v10-g1-d21": {"pick": "A", "why": "Jace dies to trample regardless; keep the tokens."}
+}

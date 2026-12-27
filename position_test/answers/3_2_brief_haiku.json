@@ -1,0 +1,14 @@
+{
+  "07v06-g5-d5": {"pick": "C", "why": "Flow State gets two cards with instant and sorcery in graveyard; keep tempo."},
+  "07v06-g0-d15": {"pick": "A", "why": "Cheap 4/5 blocker at 3 life; discarding a good hand is worse."},
+  "07v06-g2-d18": {"pick": "A", "why": "Sunderflock plus one Hearth attacks; keep a Hearth home against Lynx crack-back."},
+  "07v06-g0-d21": {"pick": "C", "why": "At 3 life, flying Sunderflock hits; Hearth stays home to block Kirk."},
+  "07v06-g2-d27": {"pick": "B", "why": "Opponent at 3; all flyers and ground attackers swing for lethal."},
+  "07v06-g0-d16": {"pick": "B", "why": "Snare the MV2 Challenger at 3 life; it is the biggest threat."},
+  "07v10-g4-d15": {"pick": "C", "why": "Crab now at reduced cost sets up cheap Sunderflock next turn."},
+  "07v10-g4-d21": {"pick": "B", "why": "Crab makes Sunderflock cost UU; bounce wipes their board, then cheap Hearth."},
+  "07v10-g3-d12": {"pick": "D", "why": "Sunderflock bounces Pollinator counters, Surrak and tokens; huge tempo swing."},
+  "07v10-g4-d26": {"pick": "B", "why": "Flying Sunderflock hits safely; Crab stays home as a blocker at 9 life."},
+  "07v10-g0-d14": {"pick": "B", "why": "Trade Hearth to stop 6 trample damage at 9 life; stabilise."},
+  "07v10-g4-d18": {"pick": "B", "why": "Crab blocks Leatherhead for an even trade; saves life, removes the threat."}
+}

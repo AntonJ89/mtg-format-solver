@@ -1,0 +1,14 @@
+{
+  "03v04-g5-d3": {"pick": "B", "why": "Freebooter early gives sacrifice food and a chump blocker before Specialist."},
+  "03v04-g4-d23": {"pick": "C", "why": "Ooze exiling Icetill Explorer stops its graveyard land recursion and makes Mutagen."},
+  "03v04-g4-d29": {"pick": "C", "why": "Ooze exile of Icetill Explorer at instant speed; Torch can't kill 2/3 Cultivator."},
+  "03v04-g2-d4": {"pick": "C", "why": "Ooze gives graveyard exile value and Mutagen fodder; best two-mana play now."},
+  "03v04-g5-d12": {"pick": "C", "why": "Sacrificing Lander with Specialist deals 2 and ramps; Charm can't hit Hydra."},
+  "03v04-g3-d12": {"pick": "B", "why": "Untapped Harmonizer kills any attacker; at 7 life keep blockers home."},
+  "03v04-g4-d32": {"pick": "A", "why": "Zealot adds a sacrifice outlet to drain with Sackville and Mutagen tokens."},
+  "03v06-g4-d22": {"pick": "B", "why": "Triumph kills Hired Claw; discard cost avoids paying 3 life at 6."},
+  "03v06-g3-d3": {"pick": "A", "why": "Pollinator blocks early attackers cheaply; Pursuit costs life on turn 4."},
+  "03v06-g3-d8": {"pick": "C", "why": "At 4 life, Pollinator must chump-block Sunspine Lynx; Pursuit costs life."},
+  "03v06-g2-d3": {"pick": "B", "why": "Zealot 3/2 blocks early aggro creatures well on turn 3."},
+  "03v06-g4-d11": {"pick": "D", "why": "Wolverine attacks safely; keep Sackville and Freebooter home as engine pieces."}
+}

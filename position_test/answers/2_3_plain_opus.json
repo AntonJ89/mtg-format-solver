@@ -1,0 +1,14 @@
+{
+"07v10-g0-d7": {"pick": "A", "why": "Clean one-mana trade, makes Crab cost UU so it can still follow."},
+"07v10-g2-d20": {"pick": "D", "why": "Tapped-out opponent must chump/trade both blockers; flier puts them to 2."},
+"07v10-g4-d24": {"pick": "C", "why": "Two-mana 5/5 flier bounces all mana creatures, huge tempo and fast clock."},
+"07v10-g4-d29": {"pick": "A", "why": "Two fliers are each lethal; full attack overloads blockers and any single answer."},
+"07v10-g4-d14": {"pick": "C", "why": "Uses idle mana: kill an Elf, draw two, fuel cheaper Elementals."},
+"07v10-g3-d16": {"pick": "C", "why": "Nearly dead regardless; block the two largest attackers to minimise damage."},
+"11v03-g0-d41": {"pick": "A", "why": "Save the counter for burn or a real threat at 2 life; Pollinator is weak."},
+"11v03-g2-d29": {"pick": "C", "why": "Counter their only card for UU, keep Get Lost mana, protect winning board."},
+"11v03-g3-d12": {"pick": "B", "why": "Dirge is a two-for-one; spare mana is useless, so hide Jace."},
+"11v03-g5-d9": {"pick": "C", "why": "Opponent tapped out; Jace makes a blocker, draws needed lands, Judgment backs up."},
+"11v03-g1-d18": {"pick": "B", "why": "Smaug is the must-kill threat; four mana remains for Jace."},
+"11v03-g1-d6": {"pick": "B", "why": "Weak 1/1 board; Jace gains cards and absorbs damage, second Jace backs up."}
+}

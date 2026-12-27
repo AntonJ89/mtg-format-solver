@@ -1,0 +1,14 @@
+{
+  "03v11-g4-d14": {"pick": "B", "why": "Opponent has no creatures; haste Wolverine attacks and kills 1-loyalty Jace."},
+  "03v11-g5-d16": {"pick": "C", "why": "Map explore is free value for one mana; Torches lack good targets."},
+  "03v11-g0-d6": {"pick": "B", "why": "Opponent has no creatures, so attacking with both is free damage."},
+  "03v11-g2-d26": {"pick": "A", "why": "Torches and Bitter Triumph would only hit my own creature; pass."},
+  "03v11-g2-d16": {"pick": "C", "why": "Opponent has no creatures; attacking with all three maximizes damage safely."},
+  "07v03-g2-d31": {"pick": "B", "why": "Keep Hearth back as blocker at 7 life; Sunderflock attacks alone."},
+  "07v03-g4-d24": {"pick": "B", "why": "Bounce my Sunderflock in response, fizzling Bitter Triumph and saving the card."},
+  "07v03-g3-d10": {"pick": "B", "why": "Counter Pollinator, a mana source, while Get Out is otherwise idle."},
+  "07v03-g5-d14": {"pick": "B", "why": "Blocking loses Hearth to damage-healing Wolverine; take 3 instead."},
+  "07v04-g2-d26": {"pick": "C", "why": "Sunderflock bounces all non-Elementals, clearing their board while opponent sits at 1."},
+  "07v04-g2-d15": {"pick": "D", "why": "Hard-cast Hearth for four mana with cost reduction; builds board."},
+  "07v04-g4-d18": {"pick": "D", "why": "Hearth blocks now; four mana leaves two for Prismari Charm on their turn."}
+}

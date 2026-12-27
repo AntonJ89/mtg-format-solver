@@ -1,0 +1,14 @@
+{
+  "11v04-g1-d31": {"pick": "A", "why": "Day of Judgment kills both 4/4s; Theorist draws stay in hand for rebuild."},
+  "11v04-g1-d39": {"pick": "B", "why": "Day of Judgment wipes three creatures; Theorist planeswalker survives to keep ticking."},
+  "11v04-g1-d79": {"pick": "A", "why": "Machinations makes an 8-loyalty Jace at instant speed for repeated card draw."},
+  "11v04-g1-d59": {"pick": "B", "why": "Consult sees twelve cards for one pick; Jace stays healthy as a damage sink."},
+  "11v04-g2-d35": {"pick": "B", "why": "No untapped blockers and opponent has empty hand; attack with all four."},
+  "11v04-g4-d16": {"pick": "F", "why": "Seam Rip exiles Carnivorous Cultivator, the biggest threat, cheaply."},
+  "11v10-g1-d41": {"pick": "B", "why": "Opponent has no cards; Consult at end of turn uses otherwise idle mana."},
+  "11v10-g1-d67": {"pick": "C", "why": "Opponent has no creatures; all-in attack for about ten damage."},
+  "11v10-g0-d15": {"pick": "C", "why": "Destroy all creatures cleanly answers 5/5 Michelangelo while I have no creatures."},
+  "11v10-g1-d72": {"pick": "C", "why": "Opponent nearly empty; keep Get Lost for future threats, lethal next turn."},
+  "11v10-g1-d32": {"pick": "B", "why": "Opponent topdecking a one-drop; save Countersculpt for real threats."},
+  "11v10-g1-d21": {"pick": "B", "why": "Chump Leatherhead to keep Theorist alive at two loyalty."}
+}
