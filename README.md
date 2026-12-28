@@ -38,6 +38,8 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
   strengths against each other. It plays no better than Forge's full-strength search; see `STRONGER_AI.md`.
 - `CLAUDE_PLAYER.md`, `position_test/`, `runner/src/mtgsim/PositionRunner.java`, `patches/forge-position-probe.patch` : test of Claude
   as the player on 228 logged positions, scored against Forge's AI. The patch is off in ordinary games.
+- `real_games/`, `runner/src/mtgsim/TurnRunner.java` : positions from AJ's real Arena games (Hammer deck, Explorer), played by Forge's AI and
+  compared with what the players did. See `real_games/README.md`.
 - `tools/audit_logs.py` : counts per-card AI behaviour (casts, earthbends, fetch cracks, Harmonizer targets, mulligans)
   from game logs written with `MTGSIM_TRACE=<dir>`.
 - `calibration/` : scores simulated win rates against real MTGO match records and tracks the gap after every change.
