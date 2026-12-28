@@ -1,0 +1,249 @@
+
+## aj_boros_hammer-golgari_midrange
+   60  games
+   23  games available
+   17  games available, Hammer attacked at some point
+   56  Adanto Vanguard seen
+   33  Adanto Vanguard cast
+   26  turns available
+    3  turns opponent responded
+   18  turns attacked
+    2  Hammer and Aid cast on one turn
+    0    of those, Hammer first (no free attach)
+    5  turns missed
+    1  cheapest way: Aid in hand: attacked
+    1  cheapest way: Aid in hand: missed
+    9  cheapest way: Aid in play: attacked
+    3  cheapest way: Aid in play: missed
+    3  cheapest way: Aid in play: opponent responded
+    5  cheapest way: Kíli free equip: attacked
+    3  cheapest way: equip Champion: attacked
+    1  cheapest way: equip Champion: missed
+
+## aj_boros_hammer-izzet_lessons
+   13  Hammer and Aid cast on one turn
+    0    of those, Hammer first (no free attach)
+   41  turns available
+   33  turns attacked
+   60  games
+   35  games available
+   34  games available, Hammer attacked at some point
+   59  Adanto Vanguard seen
+   55  Adanto Vanguard cast
+    5  turns missed
+    3  turns opponent responded
+    8  cheapest way: Aid in hand: attacked
+    2  cheapest way: Aid in hand: missed
+   17  cheapest way: Aid in play: attacked
+    2  cheapest way: Aid in play: missed
+    3  cheapest way: Aid in play: opponent responded
+    4  cheapest way: Kíli free equip: attacked
+    1  cheapest way: Kíli free equip: missed
+    1  cheapest way: equip Champion: attacked
+    3  cheapest way: equip for 8: attacked
+
+## aj_boros_hammer-mono_red
+   60  games
+   16  games available
+   12  games available, Hammer attacked at some point
+   52  Adanto Vanguard seen
+   33  Adanto Vanguard cast
+   16  turns available
+   12  turns attacked
+    2  turns missed
+    2  Hammer and Aid cast on one turn
+    0    of those, Hammer first (no free attach)
+    2  turns opponent responded
+    1  cheapest way: Aid in hand: attacked
+    7  cheapest way: Aid in play: attacked
+    1  cheapest way: Aid in play: missed
+    2  cheapest way: Aid in play: opponent responded
+    4  cheapest way: Kíli free equip: attacked
+    1  cheapest way: equip Champion: missed
+
+## all hammer
+  180  games
+   74  games available
+   63  games available, Hammer attacked at some point
+  167  Adanto Vanguard seen
+  121  Adanto Vanguard cast
+   83  turns available
+    8  turns opponent responded
+   63  turns attacked
+   17  Hammer and Aid cast on one turn
+    0    of those, Hammer first (no free attach)
+   12  turns missed
+   10  cheapest way: Aid in hand: attacked
+    3  cheapest way: Aid in hand: missed
+   33  cheapest way: Aid in play: attacked
+    6  cheapest way: Aid in play: missed
+    8  cheapest way: Aid in play: opponent responded
+   13  cheapest way: Kíli free equip: attacked
+    1  cheapest way: Kíli free equip: missed
+    4  cheapest way: equip Champion: attacked
+    2  cheapest way: equip Champion: missed
+    3  cheapest way: equip for 8: attacked
+
+## quintorius_classic-golgari_midrange
+   60  games
+   40  games available
+   40  games started
+   39  games started on the first possible turn
+   45  chains
+   32  chains that won that turn
+    7  chains with 1 discover(s)
+   84  Spark Double copies during a chain
+    1    of those, not of Quintorius
+   43  Release to the Wind during a chain
+    0    of those, not on a Quintorius
+    1  chains with either mistake
+   46  turns available
+   45  turns started
+    1  turns available, nothing cast
+   36  Quintorius Kand: castable
+   35  Quintorius Kand: cast
+   35  chains with 3+ discover(s)
+    3  chains with 2 discover(s)
+   12  Trumpeting Carnosaur: castable
+   10  Trumpeting Carnosaur: cast
+   76  good play would win that turn, % of chains
+
+## quintorius_classic-izzet_lessons
+   67  chains
+   29  chains that won that turn
+   40  chains with 3+ discover(s)
+  112  Spark Double copies during a chain
+    8    of those, not of Quintorius
+   52  Release to the Wind during a chain
+    0    of those, not on a Quintorius
+    4  chains with either mistake
+   60  games
+   50  games available
+   49  games started
+   49  games started on the first possible turn
+  101  turns available
+   99  turns started
+    1  turns available, nothing cast
+   35  Trumpeting Carnosaur: castable
+   32  Trumpeting Carnosaur: cast
+   71  Quintorius Kand: castable
+   69  Quintorius Kand: cast
+   12  chains with 2 discover(s)
+   15  chains with 1 discover(s)
+   34  good play would win that turn, % of chains
+
+## quintorius_classic-mono_red
+   60  games
+   17  games available
+   16  games started
+   16  games started on the first possible turn
+   22  turns available
+   19  turns started
+    2  turns available, nothing cast
+   17  Quintorius Kand: castable
+   14  Quintorius Kand: cast
+   21  chains
+   13  chains that won that turn
+   17  chains with 3+ discover(s)
+   40  Spark Double copies during a chain
+    1    of those, not of Quintorius
+   24  Release to the Wind during a chain
+    0    of those, not on a Quintorius
+    1  chains with either mistake
+    6  Trumpeting Carnosaur: castable
+    5  Trumpeting Carnosaur: cast
+    3  chains with 1 discover(s)
+    1  chains with 2 discover(s)
+   58  good play would win that turn, % of chains
+
+## all spark
+  180  games
+  107  games available
+  105  games started
+  104  games started on the first possible turn
+  133  chains
+   74  chains that won that turn
+   25  chains with 1 discover(s)
+  236  Spark Double copies during a chain
+   10    of those, not of Quintorius
+  119  Release to the Wind during a chain
+    0    of those, not on a Quintorius
+    6  chains with either mistake
+  169  turns available
+  163  turns started
+    4  turns available, nothing cast
+  124  Quintorius Kand: castable
+  118  Quintorius Kand: cast
+   92  chains with 3+ discover(s)
+   16  chains with 2 discover(s)
+   53  Trumpeting Carnosaur: castable
+   47  Trumpeting Carnosaur: cast
+   52  good play would win that turn, % of chains
+
+## quintorius_madcap-golgari_midrange
+   94  turns available
+   79  turns started
+    5  turns available, nothing cast
+   69  Madcap Experiment: castable
+   59  Madcap Experiment: cast
+   18  Quintorius Kand: castable
+   17  Quintorius Kand: cast
+   60  games
+   48  games available
+   48  games started
+   45  games started on the first possible turn
+    9  Trumpeting Carnosaur: castable
+    5  Trumpeting Carnosaur: cast
+   23  U.S.S. Discovery, at Black Alert: castable
+   17  U.S.S. Discovery, at Black Alert: cast
+
+## quintorius_madcap-izzet_lessons
+  156  turns available
+  130  turns started
+    8  turns available, nothing cast
+   88  Madcap Experiment: castable
+   60  Madcap Experiment: cast
+   47  Quintorius Kand: castable
+   41  Quintorius Kand: cast
+   74  U.S.S. Discovery, at Black Alert: castable
+   33  U.S.S. Discovery, at Black Alert: cast
+   60  games
+   57  games available
+   54  games started
+   48  games started on the first possible turn
+   33  Trumpeting Carnosaur: castable
+   19  Trumpeting Carnosaur: cast
+
+## quintorius_madcap-mono_red
+   59  turns available
+   51  turns started
+    1  turns available, nothing cast
+   41  Madcap Experiment: castable
+   36  Madcap Experiment: cast
+   60  games
+   45  games available
+   44  games started
+   43  games started on the first possible turn
+   13  U.S.S. Discovery, at Black Alert: castable
+   10  U.S.S. Discovery, at Black Alert: cast
+    7  Trumpeting Carnosaur: castable
+    6  Trumpeting Carnosaur: cast
+   14  Quintorius Kand: castable
+   12  Quintorius Kand: cast
+
+## all madcap
+  309  turns available
+  260  turns started
+   14  turns available, nothing cast
+  198  Madcap Experiment: castable
+  155  Madcap Experiment: cast
+   79  Quintorius Kand: castable
+   70  Quintorius Kand: cast
+  180  games
+  150  games available
+  146  games started
+  136  games started on the first possible turn
+   49  Trumpeting Carnosaur: castable
+   30  Trumpeting Carnosaur: cast
+  110  U.S.S. Discovery, at Black Alert: castable
+   60  U.S.S. Discovery, at Black Alert: cast

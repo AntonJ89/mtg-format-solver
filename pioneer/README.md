@@ -2,9 +2,49 @@
 
 Can Forge's AI play AJ's combo decks well enough for Pioneer win rates to mean anything? A small test, separate from the Standard setup.
 
-**Answer: not yet. It knows the pieces but misplays them.** It cast Quintorius on 25% of the turns it could, and finished
-the kill in 16 of 101 chains where good play would have won about half. It took the Colossus Hammer attack on 26 of 62 turns.
-The mistakes are few and specific, so they look fixable.
+**Answer: much closer after fixing the mistakes the test found, but not yet a fair measure of the decks.** The AI now casts Quintorius on
+118 of 124 turns it could (was 68 of 269) and wins on the spot in 74 of 133 chains (was 16 of 101; a simple model of good play gives about
+half). Hammer attacks on 63 of 83 turns it could (was 26 of 62).
+
+## Before and after `patches/forge-pioneer-combos-ai.patch`
+Win rate, 60 games per pairing, default AI, best of one:
+
+| | Izzet Lessons | Golgari | Mono-Red | All 180 |
+|---|---|---|---|---|
+| AJ's Hammer | 78% → 82% | 22% → 47% | 25% → 43% | 75 → 103 wins |
+| Quintorius, Spark Double | 85% → 92% | 40% → 67% | 5% → 28% | 78 → 112 wins |
+| Quintorius, Madcap | 68% → 67% | 37% → 48% | 8% → 13% | 68 → 77 wins (could be chance) |
+
+Each cell is uncertain by about 7 to 13 points. The shuffles differ between the two runs, so compare them as separate samples.
+
+| Mistake | Before | After |
+|---|---|---|
+| Quintorius (Spark version) cast when castable | 68 of 269 turns | 118 of 124 |
+| Combo started on the first possible turn, Spark version | 34 of 106 games | 104 of 107 |
+| Release to the Wind on something other than Quintorius | 44 of 44 | 0 of 119 |
+| Spark Double copying something else during a chain | 35 of 113 | 10 of 236 |
+| Hammer cast before Sigarda's Aid, both cast in one turn | 9 of 16 | 0 of 17 |
+| Hammer attack possible but missed (opponent didn't respond) | 32 of 62 turns | 12 of 83 |
+| Adanto Vanguard cast, of those seen | 0 of 153 | 121 of 167 |
+
+**AJ's real winning turns** (`real_games/`): the AI now finds two of three, was none. It casts Cloud and then Hammer (game 2, turn 6), and equips
+Hammer to Fervent Champion for 5 before spending mana on Skrelv (game 4, turn 9). It still puts Leyline Axe on Kíli, not Vanguard (game 3, turn 11).
+
+**Standard is unaffected.** All 55 Standard pairings, 6 games each, with and without the patch: 326 of 330 games are identical. The other four
+are in one pairing (Mono-Green Landfall against Azorius Countersculpt), whose games also vary from run to run without the patch.
+
+### What was wrong
+- The AI casts its biggest creature first and leaves other permanents for after combat, so Quintorius waited. It also paid {3} for the
+  companion (Keruga) first thing in the turn, before casting its hand.
+- Clones copied the best body, and Release to the Wind only ever looked at the opponent's cards.
+- It spent mana on small creatures before an equip, and did not look for the target that makes the equip cheaper.
+- Vanguard's script told the AI never to cast it.
+
+### What is left
+- 12 missed Hammer turns, and Leyline Axe on the wrong creature.
+- The Madcap version still holds U.S.S. Discovery (cast on 60 of 110 turns) and Trumpeting Carnosaur (30 of 49).
+- Only the default AI was measured again, not the full-strength search.
+- The opponents' play was not checked, and these are still Forge's win rates, not real ones.
 
 ## Decks
 All cards in all six decks exist in Forge (commit in `patches/FORGE_COMMIT`), sideboards included.
@@ -21,7 +61,7 @@ All cards in all six decks exist in Forge (commit in `patches/FORGE_COMMIT`), si
 The three opponents are the archetypes AJ met in the four logged Arena games. Quintorius is rare on MTGO now: 8 lists of 1,226 since 15 November,
 6 of them with Madcap Experiment.
 
-## Results: 60 games per pairing, default AI, best of one
+## The first run, before the fixes: 60 games per pairing, default AI, best of one
 | Win rate against | Izzet Lessons | Golgari | Mono-Red |
 |---|---|---|---|
 | AJ's Hammer | 78% | 22% | 25% |
@@ -49,8 +89,8 @@ and U.S.S. Discovery (17 of 213) mostly stay in hand. How well its chains were p
 **Full-strength search doesn't solve it.** 24 games each against Golgari (`MTGSIM_AI_A=max`): it cast Quintorius on 19 of 46 castable turns
 (default AI in that pairing: 26 of 100) but won on 3 of 24 chains (default 7 of 47), and made the Hammer attack on 2 of 9 turns. It does cast Adanto Vanguard.
 
-## The mistakes (default AI)
-1. **Quintorius waits in hand.** The AI casts creatures, removal or nothing at all instead. The cause in the code was not traced.
+## The mistakes it showed (default AI, before the fixes)
+1. **Quintorius waits in hand.** The AI casts creatures, removal or nothing at all instead.
 2. **Release to the Wind is aimed at the opponent**, 44 of 44 times during a chain, handing them a free recast. It should exile the
    used Quintorius, which is recast free with fresh loyalty.
 3. **Spark Double copies the biggest creature** instead of Quintorius in 35 of 113 copies. `CloneAi` picks the best card on board.
@@ -72,4 +112,4 @@ and U.S.S. Discovery (17 of 213) mostly stay in hand. How well its chains were p
     mkdir -p runs/p && MTGSIM_STATE=1 MTGSIM_TRACE=runs/p python3 simulate.py pioneer/decks/quintorius_classic.dck pioneer/decks/izzet_lessons.dck -n 60 --seed 7 --out runs/p/results.jsonl
     python3 pioneer/combo_audit.py runs/p
 
-`results/audit.txt` has every count, `results/*.jsonl` the games.
+`results/audit.txt` has every count, `results/*.jsonl` the games; `results/after_fixes/` the same with the patch (played with `-w 1`).

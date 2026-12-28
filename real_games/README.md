@@ -6,6 +6,9 @@ AJ's Arena log held four complete games, all best-of-one Explorer ranked on 26 D
 **Answer: Forge can be put in the same spots, and it missed all three turns on which AJ's equipment won the game. It often attacks as
 real players do; where it differed from AJ's opponents, it attacked with more. Four games are far too few to explain why creature decks win too much.**
 
+**Update:** with `patches/forge-pioneer-combos-ai.patch` the default AI finds two of those three turns (games 2 and 4). The tables below are from
+before it. See `pioneer/README.md`.
+
 ## AJ's own turns (21), a combo deck, so not general habits
 | | Default AI | Full-strength search |
 |---|---|---|
