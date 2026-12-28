@@ -1,0 +1,82 @@
+
+## aj_boros_hammer-golgari_midrange
+   24  games
+    5  games available
+    2  games available, Hammer attacked at some point
+   31  Adanto Vanguard seen
+   27  Adanto Vanguard cast
+    9  turns available
+    6  turns missed
+    2  turns attacked
+    1  Hammer and Aid cast on one turn
+    1    of those, Hammer first (no free attach)
+    1  turns opponent responded
+    2  cheapest way: Aid in play: attacked
+    4  cheapest way: Kíli free equip: missed
+    1  cheapest way: Kíli free equip: opponent responded
+    2  cheapest way: equip Champion: missed
+
+## all hammer
+   24  games
+    5  games available
+    2  games available, Hammer attacked at some point
+   31  Adanto Vanguard seen
+   27  Adanto Vanguard cast
+    9  turns available
+    6  turns missed
+    2  turns attacked
+    1  Hammer and Aid cast on one turn
+    1    of those, Hammer first (no free attach)
+    1  turns opponent responded
+    2  cheapest way: Aid in play: attacked
+    4  cheapest way: Kíli free equip: missed
+    1  cheapest way: Kíli free equip: opponent responded
+    2  cheapest way: equip Champion: missed
+
+## quintorius_classic-golgari_midrange
+   50  turns available
+   24  turns started
+    8  turns available, nothing cast
+   15  Trumpeting Carnosaur: castable
+    5  Trumpeting Carnosaur: cast
+   24  games
+   17  games available
+   14  games started
+    7  games started on the first possible turn
+   46  Quintorius Kand: castable
+   19  Quintorius Kand: cast
+   24  chains
+    3  chains that won that turn
+   21  chains with 1 discover(s)
+   11  Spark Double copies during a chain
+    6    of those, not of Quintorius
+    8  Release to the Wind during a chain
+    8    of those, not on a Quintorius
+   10  chains with either mistake
+    2  chains with 2 discover(s)
+    1  chains with 3+ discover(s)
+   48  good play would win that turn, % of chains
+
+## all spark
+   50  turns available
+   24  turns started
+    8  turns available, nothing cast
+   15  Trumpeting Carnosaur: castable
+    5  Trumpeting Carnosaur: cast
+   24  games
+   17  games available
+   14  games started
+    7  games started on the first possible turn
+   46  Quintorius Kand: castable
+   19  Quintorius Kand: cast
+   24  chains
+    3  chains that won that turn
+   21  chains with 1 discover(s)
+   11  Spark Double copies during a chain
+    6    of those, not of Quintorius
+    8  Release to the Wind during a chain
+    8    of those, not on a Quintorius
+   10  chains with either mistake
+    2  chains with 2 discover(s)
+    1  chains with 3+ discover(s)
+   48  good play would win that turn, % of chains

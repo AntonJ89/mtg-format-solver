@@ -40,6 +40,8 @@ on the draw, and the general play advantage, each with a 95% Wilson interval.
   as the player on 228 logged positions, scored against Forge's AI. The patch is off in ordinary games.
 - `real_games/`, `runner/src/mtgsim/TurnRunner.java` : positions from AJ's real Arena games (Hammer deck, Explorer), played by Forge's AI and
   compared with what the players did. See `real_games/README.md`.
+- `pioneer/` : test of Forge's AI on Pioneer combo decks (Quintorius, Colossus Hammer): decks, results and `combo_audit.py`, which counts
+  how often a combo was available and taken. Separate from the Standard setup.
 - `tools/audit_logs.py` : counts per-card AI behaviour (casts, earthbends, fetch cracks, Harmonizer targets, mulligans)
   from game logs written with `MTGSIM_TRACE=<dir>`.
 - `calibration/` : scores simulated win rates against real MTGO match records and tracks the gap after every change.
