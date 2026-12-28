@@ -1,0 +1,704 @@
+diff --git a/forge-ai/src/main/java/forge/ai/AiController.java b/forge-ai/src/main/java/forge/ai/AiController.java
+index 1b303e40b9..bf75e342f4 100644
+--- a/forge-ai/src/main/java/forge/ai/AiController.java
++++ b/forge-ai/src/main/java/forge/ai/AiController.java
+@@ -1164,6 +1164,10 @@ public class AiController {
+         if (DredgeLine.mustWait(player, deckPlan(player).combos, sa)) {
+             return AiPlayDecision.AnotherTime; // Breakthrough without the Diamond and a dredger only empties the hand
+         }
++        if (EquipPlan.mustWait(player, sa) || DiscoverChain.wastesRelease(player, sa)
++                || DiscoverChain.companionMustWait(player, sa, this::loopApproved)) {
++            return AiPlayDecision.AnotherTime;
++        }
+         if (!checkAiSpecificRestrictions(sa)) {
+             return AiPlayDecision.CantPlayAi;
+         }
+@@ -1640,6 +1644,10 @@ public class AiController {
+     }
+ 
+     public AiPlayDecision canPlayFromEffectAI(Spell spell, boolean mandatory, boolean withoutPayingManaCost) {
++        final Boolean chain = DiscoverChain.freeCast(player, spell);
++        if (chain != null) {
++            return chain ? AiPlayDecision.WillPlay : AiPlayDecision.TargetingFailed;
++        }
+         if (spell instanceof SpellApiBased) {
+             boolean chance;
+             if (withoutPayingManaCost) {
+@@ -2271,6 +2279,16 @@ public class AiController {
+             }
+         }
+ 
++        // combo decks: the engine that chains discover, and heavy equipment, before anything small takes their mana
++        SpellAbility comboStep = DiscoverChain.next(player, sa -> !isFailedCast(sa) && loopApproved(sa));
++        if (comboStep == null) {
++            comboStep = EquipPlan.next(player, sa -> !isFailedCast(sa) && loopApproved(sa));
++        }
++        if (comboStep != null) {
++            VetoLog.note(player, "combo-step | " + comboStep.getHostCard().getName());
++            return singleSpellAbilityList(comboStep);
++        }
++
+         // Mightform Harmonizer with an attacker: the fetch lands are cracked before combat, not whenever the rollouts like it
+         final SpellAbility crack = LandfallGuard.fetchBeforeCombat(player, sa -> !isFailedCast(sa) && loopApproved(sa));
+         if (crack != null) {
+@@ -4296,6 +4314,11 @@ public class AiController {
+         }
+ 
+         if (decider == player && sa.getApi() != ApiType.Learn) {
++            final Card equipment = destination == ZoneType.Hand && origin.contains(ZoneType.Library)
++                    ? EquipPlan.find(player, fetchList) : null;
++            if (equipment != null) {
++                return equipment;
++            }
+             // the win card of a cheating spell, the creature to put into the graveyard: what the deck is built for
+             final Card tinkered = flatMonteCarloActive() && destination == ZoneType.Battlefield && origin.contains(ZoneType.Library)
+                     ? VaultLoop.tinkerPick(player, fetchList) : null; // Tinker: the vault or its key, whatever the deck's plan
+diff --git a/forge-ai/src/main/java/forge/ai/ability/AttachAi.java b/forge-ai/src/main/java/forge/ai/ability/AttachAi.java
+index ece62ead65..30fc844332 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/AttachAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/AttachAi.java
+@@ -1108,7 +1108,10 @@ public class AttachAi extends SpellAbilityAi {
+                 }
+             }
+         }
+-        if (tgt.canTgtPlayer() && (!isAuraSpell(sa) || spellCanTargetPlayer)) {
++        final Card carrier = isAuraSpell(sa) ? null : forge.ai.simulation.EquipPlan.carrier(sa.getActivatingPlayer(), sa);
++        if (carrier != null) {
++            o = carrier;
++        } else if (tgt.canTgtPlayer() && (!isAuraSpell(sa) || spellCanTargetPlayer)) {
+             List<Player> targetable = new ArrayList<>();
+             for (final Player player : sa.getHostCard().getGame().getPlayers()) {
+                 if (sa.canTarget(player)) {
+diff --git a/forge-ai/src/main/java/forge/ai/ability/CloneAi.java b/forge-ai/src/main/java/forge/ai/ability/CloneAi.java
+index f19d67f00c..d7faab3706 100644
+--- a/forge-ai/src/main/java/forge/ai/ability/CloneAi.java
++++ b/forge-ai/src/main/java/forge/ai/ability/CloneAi.java
+@@ -201,6 +201,11 @@ public class CloneAi extends SpellAbilityAi {
+         final String name = host.getName();
+         final Player ctrl = host.getController();
+ 
++        final Card chain = forge.ai.simulation.DiscoverChain.copyChoice(ai, host, options);
++        if (chain != null) {
++            return chain;
++        }
++
+         final Card cloneTarget = getCloneTarget(sa);
+         final boolean isOpp = cloneTarget.getController().isOpponentOf(sa.getActivatingPlayer());
+ 
+diff --git a/forge-ai/src/main/java/forge/ai/simulation/DiscoverChain.java b/forge-ai/src/main/java/forge/ai/simulation/DiscoverChain.java
+new file mode 100644
+index 0000000000..2bd6255782
+--- /dev/null
++++ b/forge-ai/src/main/java/forge/ai/simulation/DiscoverChain.java
+@@ -0,0 +1,250 @@
++package forge.ai.simulation;
++
++import forge.ai.ComputerUtilAbility;
++import forge.ai.ComputerUtilMana;
++import forge.game.ability.ApiType;
++import forge.game.card.Card;
++import forge.game.card.CounterEnumType;
++import forge.game.phase.PhaseType;
++import forge.game.player.Player;
++import forge.game.spellability.SpellAbility;
++import forge.game.trigger.Trigger;
++import forge.game.trigger.TriggerType;
++import forge.game.zone.ZoneType;
++
++import java.util.List;
++import java.util.function.Predicate;
++
++/**
++ * Decks that chain discover (Quintorius Kand with Spark Double, Release to the Wind and Trumpeting Carnosaur).
++ * <p>
++ * The engine is a planeswalker with a discover ability. The plain AI casts the most expensive creature first and so
++ * keeps the engine in hand, copies the biggest creature instead of it, and spends the spell that lets the engine be
++ * cast again on the opponent. Here:
++ * <ul>
++ * <li>the engine is cast and used as soon as it can be paid for, then a permanent that discovers when it enters;</li>
++ * <li>a copy enters as the engine while the library still has something to discover;</li>
++ * <li>"exile it, its owner may cast it for free" is aimed at an engine that was used, which is then cast again.</li>
++ * </ul>
++ * Decks without such a planeswalker or such a permanent are not affected. The AI only uses what the owner of a deck
++ * knows: which cards are left in the library, not their order.
++ */
++public final class DiscoverChain {
++    private DiscoverChain() {
++    }
++
++    private static int number(final SpellAbility sa) {
++        try {
++            return Integer.parseInt(sa.getParamOrDefault("Num", "0"));
++        } catch (final NumberFormatException e) {
++            return 0;
++        }
++    }
++
++    /** The discover ability of a planeswalker, or null. */
++    private static SpellAbility engineAbility(final Card c) {
++        if (c.isPlaneswalker()) {
++            for (final SpellAbility sa : c.getSpellAbilities()) {
++                if (sa.isPwAbility() && sa.getApi() == ApiType.Discover) {
++                    return sa;
++                }
++            }
++        }
++        return null;
++    }
++
++    private static boolean isEngine(final Card c) {
++        return engineAbility(c) != null;
++    }
++
++    /** N when the card discovers N as it enters, else 0. */
++    private static int discoversOnEntry(final Card c) {
++        for (final Trigger t : c.getTriggers()) {
++            if (t.getMode() == TriggerType.ChangesZone && "Card.Self".equals(t.getParam("ValidCard"))
++                    && "Battlefield".equals(t.getParam("Destination"))) {
++                final SpellAbility sa = t.ensureAbility();
++                if (sa != null && sa.getApi() == ApiType.Discover) {
++                    return number(sa);
++                }
++            }
++        }
++        return 0;
++    }
++
++    /** Whether discover N can still find a spell. */
++    private static boolean canHit(final Player ai, final int n) {
++        for (final Card c : ai.getCardsIn(ZoneType.Library)) {
++            if (!c.isLand() && c.getCMC() <= n) {
++                return true;
++            }
++        }
++        return false;
++    }
++
++    private static boolean canHit(final Player ai, final Card engine) {
++        return canHit(ai, number(engineAbility(engine)));
++    }
++
++    /** Spark Double, Clever Impersonator: enters as a copy of a planeswalker. */
++    private static boolean copiesPlaneswalkers(final Card c) {
++        final String copy = c.getSVar("DBCopy");
++        return copy.startsWith("DB$ Clone") && (copy.contains("Choices$ Permanent.nonLand") || copy.contains("Planeswalker."));
++    }
++
++    /** Release to the Wind: exiles a permanent, whose owner may then cast it for free. */
++    private static boolean isRelease(final SpellAbility sa) {
++        return sa.isSpell() && sa.getApi() == ApiType.ChangeZone && sa.usesTargeting()
++                && "Exile".equals(sa.getParam("Destination"))
++                && sa.getHostCard().getSVar("STPlay").contains("MayPlayWithoutManaCost$ True");
++    }
++
++    private static boolean isUsed(final Card engine) {
++        final SpellAbility sa = engineAbility(engine);
++        return sa.getActivationsThisTurn() > 0 || engine.getPlaneswalkerAbilityActivated() > 0
++                || engine.getCounters(CounterEnumType.LOYALTY) < 3;
++    }
++
++    private static boolean aimAtUsedEngine(final Player ai, final SpellAbility release) {
++        Card best = null;
++        for (final Card c : ai.getCardsIn(ZoneType.Battlefield)) {
++            if (isEngine(c) && isUsed(c) && release.canTarget(c) && !c.isToken()
++                    && (best == null || c.getCounters(CounterEnumType.LOYALTY) < best.getCounters(CounterEnumType.LOYALTY))) {
++                best = c;
++            }
++        }
++        if (best == null) {
++            return false;
++        }
++        release.resetTargets();
++        release.getTargets().add(best);
++        return true;
++    }
++
++    private static boolean ownsEngine(final Player ai) {
++        return ai.getAllCards().anyMatch(DiscoverChain::isEngine);
++    }
++
++    /** The next step of the chain, or null when the ordinary choice is to be made. */
++    public static SpellAbility next(final Player ai, final Predicate<SpellAbility> payable) {
++        if (!ai.getGame().getStack().isEmpty() || !ai.getGame().getPhaseHandler().isPlayerTurn(ai)
++                || !(ai.getGame().getPhaseHandler().is(PhaseType.MAIN1) || ai.getGame().getPhaseHandler().is(PhaseType.MAIN2))) {
++            return null;
++        }
++        Card engine = null; // one in play that can still find something
++        boolean legend = false;
++        for (final Card c : ai.getCardsIn(ZoneType.Battlefield)) {
++            if (isEngine(c)) {
++                legend |= c.getType().isLegendary();
++                if (canHit(ai, c)) {
++                    engine = c;
++                    for (final SpellAbility sa : c.getSpellAbilities()) {
++                        if (sa.isPwAbility() && sa.getApi() == ApiType.Discover && payable.test(sa)) {
++                            return sa;
++                        }
++                    }
++                }
++            }
++        }
++
++        SpellAbility best = null;
++        int bestValue = 0;
++        for (final ZoneType zone : List.of(ZoneType.Exile, ZoneType.Hand)) {
++            for (final Card c : ai.getCardsIn(zone)) {
++                if (c.isLand()) {
++                    continue;
++                }
++                final int value;
++                if (isEngine(c)) {
++                    // released: every cast from exile is damage, even with nothing left to find
++                    value = legend || zone == ZoneType.Hand && !canHit(ai, c) ? 0 : 5;
++                } else if (engine != null && copiesPlaneswalkers(c)) {
++                    value = 4;
++                } else if (engine != null && c.hasSVar("STPlay")) {
++                    value = 3;
++                } else {
++                    final int n = discoversOnEntry(c);
++                    value = n > 0 && canHit(ai, n) ? c.isCreature() ? 2 : 1 : 0;
++                }
++                if (value <= bestValue) {
++                    continue;
++                }
++                for (final SpellAbility sa : ComputerUtilAbility.getOriginalAndAltCostAbilities(
++                        ComputerUtilAbility.getSpellAbilities(new forge.game.card.CardCollection(c), ai), ai)) {
++                    if (!sa.isSpell() || value == 3 && !(isRelease(sa) && aimAtUsedEngine(ai, sa)) || !payable.test(sa)) {
++                        continue;
++                    }
++                    best = sa;
++                    bestValue = value;
++                    break;
++                }
++            }
++        }
++        return best;
++    }
++
++    /** What a permanent that may enter as a copy should copy to keep the chain going, or null. */
++    public static Card copyChoice(final Player ai, final Card copier, final Iterable<Card> options) {
++        if (!copiesPlaneswalkers(copier)) {
++            return null;
++        }
++        Card enters = null;
++        for (final Card c : options) {
++            if (isEngine(c) && canHit(ai, c)) {
++                return c;
++            }
++            final int n = discoversOnEntry(c);
++            if (n > 0 && canHit(ai, n)) {
++                enters = c;
++            }
++        }
++        return enters;
++    }
++
++    /**
++     * A spell of the chain that may be cast for free: true = cast it, false = keep the card, null = the ordinary choice.
++     * Release to the Wind is aimed at a used engine. The ordinary choice turns permanents down before combat.
++     */
++    public static Boolean freeCast(final Player ai, final SpellAbility sa) {
++        if (isRelease(sa)) {
++            return ownsEngine(ai) ? aimAtUsedEngine(ai, sa) : null;
++        }
++        final Card c = sa.getHostCard();
++        if (sa.getApi() != ApiType.PermanentCreature && sa.getApi() != ApiType.PermanentNoncreature) {
++            return null;
++        }
++        if (isEngine(c)) {
++            return ai.getCardsIn(ZoneType.Battlefield).anyMatch(o -> isEngine(o) && o.getType().isLegendary() && !isUsed(o)) ? null : Boolean.TRUE;
++        }
++        if (discoversOnEntry(c) > 0 || copiesPlaneswalkers(c) && ai.getCardsIn(ZoneType.Battlefield).anyMatch(DiscoverChain::isEngine)) {
++            return Boolean.TRUE;
++        }
++        return null;
++    }
++
++    /** Release to the Wind on anything else than the engine: the opponent casts it again for free. */
++    public static boolean wastesRelease(final Player ai, final SpellAbility sa) {
++        return isRelease(sa) && ownsEngine(ai);
++    }
++
++    /**
++     * Paying {3} for the companion: not before combat, and not while that mana casts a card in hand. The AI used to pay
++     * it first thing in the turn and then could not cast its hand.
++     */
++    public static boolean companionMustWait(final Player ai, final SpellAbility sa, final Predicate<SpellAbility> payable) {
++        if (sa.getApi() != ApiType.ChangeZone || !"Command".equals(sa.getParam("ActivationZone"))
++                || !"Hand".equals(sa.getParam("Destination")) || !"Self".equals(sa.getParam("Defined"))) {
++            return false;
++        }
++        if (!ai.getGame().getPhaseHandler().is(PhaseType.MAIN2)) {
++            return true;
++        }
++        final int mana = ComputerUtilMana.getAvailableManaEstimate(ai);
++        for (final Card c : ai.getCardsIn(ZoneType.Hand)) {
++            if (!c.isLand() && c.isPermanent() && c.getCMC() <= mana && c.getFirstSpellAbility() != null
++                    && payable.test(c.getFirstSpellAbility())) {
++                return true;
++            }
++        }
++        return false;
++    }
++}
+diff --git a/forge-ai/src/main/java/forge/ai/simulation/EquipPlan.java b/forge-ai/src/main/java/forge/ai/simulation/EquipPlan.java
+new file mode 100644
+index 0000000000..7fad72a109
+--- /dev/null
++++ b/forge-ai/src/main/java/forge/ai/simulation/EquipPlan.java
+@@ -0,0 +1,345 @@
++package forge.ai.simulation;
++
++import forge.ai.ComputerUtilAbility;
++import forge.ai.ComputerUtilCard;
++import forge.ai.ComputerUtilMana;
++import forge.game.ability.ApiType;
++import forge.game.card.Card;
++import forge.game.card.CardCollection;
++import forge.game.combat.CombatUtil;
++import forge.game.keyword.Keyword;
++import forge.game.phase.PhaseType;
++import forge.game.player.Player;
++import forge.game.spellability.SpellAbility;
++import forge.game.staticability.StaticAbility;
++import forge.game.trigger.Trigger;
++import forge.game.trigger.TriggerType;
++import forge.game.zone.ZoneType;
++
++import java.util.ArrayList;
++import java.util.List;
++import java.util.function.Predicate;
++
++/**
++ * Heavy equipment (Colossus Hammer: +10/+10, equip {8}) and the cards that attach it for less (Sigarda's Aid, Fervent
++ * Champion, Kíli the Resourceful).
++ * <p>
++ * The plain AI casts the Hammer before Sigarda's Aid or with no creature in play, which wastes the free attach, and
++ * spends the mana of the equip on something small first. Here, in the first main phase and before anything but the land:
++ * <ul>
++ * <li>Sigarda's Aid is cast before the equipment in hand, and the equipment waits for a creature that can attack;</li>
++ * <li>then the equipment goes onto the best attacker, by casting it or by the cheapest equip, whose cost is read for
++ * each target (Fervent Champion takes {3} off);</li>
++ * <li>a creature with haste or one that finds equipment is cast first when the rest of the mana still does this.</li>
++ * </ul>
++ * Only decks with equipment that gives five or more power are affected.
++ */
++public final class EquipPlan {
++    private EquipPlan() {
++    }
++
++    private static final int HEAVY = 5;
++    private static final int NEVER = 1000;
++
++    private static int power(final Card equipment) {
++        for (final StaticAbility st : equipment.getStaticAbilities()) {
++            if ("Equipped".equals(st.getParam("AffectedDefined")) && st.hasParam("AddPower")) {
++                try {
++                    return Integer.parseInt(st.getParam("AddPower"));
++                } catch (final NumberFormatException e) {
++                    return 0;
++                }
++            }
++        }
++        return 0;
++    }
++
++    private static boolean isHeavy(final Card c) {
++        return c.isEquipment() && power(c) >= HEAVY;
++    }
++
++    private static boolean plays(final Player ai) {
++        return ai.getAllCards().anyMatch(EquipPlan::isHeavy);
++    }
++
++    /** Sigarda's Aid: an Equipment that enters may be attached for free. */
++    private static boolean attachesForFree(final Card c) {
++        for (final Trigger t : c.getTriggers()) {
++            if (t.getMode() == TriggerType.ChangesZone && "Battlefield".equals(t.getParam("Destination"))
++                    && t.getParamOrDefault("ValidCard", "").startsWith("Card.Equipment+YouCtrl")) {
++                final SpellAbility sa = t.ensureAbility();
++                if (sa != null && sa.getApi() == ApiType.Attach) {
++                    return true;
++                }
++            }
++        }
++        return false;
++    }
++
++    private static boolean findsEquipment(final Card c) {
++        for (final Trigger t : c.getTriggers()) {
++            if (t.getMode() == TriggerType.ChangesZone && "Card.Self".equals(t.getParam("ValidCard"))
++                    && "Battlefield".equals(t.getParam("Destination"))) {
++                final SpellAbility sa = t.ensureAbility();
++                if (sa != null && sa.getApi() == ApiType.ChangeZone && "Library".equals(sa.getParam("Origin"))
++                        && "Hand".equals(sa.getParam("Destination")) && sa.getParamOrDefault("ChangeType", "").contains("Equipment")) {
++                    return true;
++                }
++            }
++        }
++        return false;
++    }
++
++    private static List<Card> attackers(final Player ai) {
++        final List<Card> result = new ArrayList<>();
++        for (final Card c : ai.getCreaturesInPlay()) {
++            if (c.isUntapped() && CombatUtil.canAttack(c)) {
++                result.add(c);
++            }
++        }
++        return result;
++    }
++
++    /** What an attack of this creature is worth once the equipment is on it. */
++    private static int worth(final Player ai, final Card c, final Card equipment) {
++        int damage = c.getNetPower() + (equipment.isEquipping() && equipment.getEquipping() == c ? 0 : power(equipment));
++        if (c.hasKeyword(Keyword.DOUBLE_STRIKE)) {
++            damage *= 2;
++        }
++        boolean blocked = false;
++        for (final Player opp : ai.getOpponents()) {
++            for (final Card b : opp.getCreaturesInPlay()) {
++                if (b.isUntapped() && CombatUtil.canBlock(c, b)) {
++                    blocked = true;
++                    damage -= c.hasKeyword(Keyword.TRAMPLE) ? b.getNetToughness() : 0;
++                }
++            }
++        }
++        if (blocked && !c.hasKeyword(Keyword.TRAMPLE)) {
++            damage /= 4;
++        }
++        if (c.hasKeyword(Keyword.LIFELINK)) {
++            damage += damage / 4;
++        }
++        // between equals, the better body
++        return damage * 1000 + Math.min(999, ComputerUtilCard.evaluateCreature(c));
++    }
++
++    /** The creature that should carry the equipment into this turn's attack, or null. */
++    public static Card carrier(final Player ai, final SpellAbility attach) {
++        final Card equipment = attach.getHostCard();
++        if (!isHeavy(equipment) || !ai.getGame().getPhaseHandler().is(PhaseType.MAIN1, ai)) {
++            return null;
++        }
++        Card best = null;
++        for (final Card c : attackers(ai)) {
++            if (attach.canTarget(c) && (best == null || worth(ai, c, equipment) > worth(ai, best, equipment))) {
++                best = c;
++            }
++        }
++        return best;
++    }
++
++    private static List<SpellAbility> spells(final Player ai, final Card c) {
++        final List<SpellAbility> all = ComputerUtilAbility.getOriginalAndAltCostAbilities(
++                ComputerUtilAbility.getSpellAbilities(new CardCollection(c), ai), ai);
++        all.removeIf(sa -> !sa.isSpell() || c.isPermanent() && sa.getApi() != ApiType.PermanentCreature && sa.getApi() != ApiType.PermanentNoncreature);
++        return all;
++    }
++
++    private static SpellAbility cast(final Player ai, final Card c, final Predicate<SpellAbility> payable) {
++        for (final SpellAbility sa : spells(ai, c)) {
++            if (payable.test(sa)) {
++                return sa;
++            }
++        }
++        return null;
++    }
++
++    /** The equip that puts the equipment on the creature worth most among those the mana can pay for, or null. */
++    private static SpellAbility equip(final Player ai, final Card equipment, final Predicate<SpellAbility> payable) {
++        SpellAbility best = null;
++        Card on = null;
++        int bestWorth = 0;
++        final List<Card> attackers = attackers(ai);
++        for (final SpellAbility sa : ComputerUtilAbility.getOriginalAndAltCostAbilities(
++                ComputerUtilAbility.getSpellAbilities(new CardCollection(equipment), ai), ai)) {
++            if (!sa.isEquip()) {
++                continue;
++            }
++            for (final Card c : attackers) {
++                sa.resetTargets();
++                if (!sa.canTarget(c)) {
++                    continue;
++                }
++                sa.getTargets().add(c);
++                final int worth = worth(ai, c, equipment);
++                // the first ability in the list is the cheapest, so an equal one later does not replace it
++                if (worth > bestWorth && payable.test(sa)) {
++                    best = sa;
++                    on = c;
++                    bestWorth = worth;
++                }
++            }
++            sa.resetTargets();
++        }
++        if (best != null) {
++            best.getTargets().add(on);
++        }
++        return best;
++    }
++
++    /** What equipping this creature would cost, {@link #NEVER} if it can't be. */
++    private static int equipCost(final Player ai, final Card equipment, final Card creature) {
++        int cost = NEVER;
++        for (final SpellAbility sa : equipment.getSpellAbilities()) {
++            if (!sa.isEquip()) {
++                continue;
++            }
++            sa.setActivatingPlayer(ai);
++            sa.resetTargets();
++            sa.getTargets().add(creature);
++            cost = Math.min(cost, ComputerUtilMana.calculateManaCost(sa.getPayCosts(), sa, ai, true, 0, false).getConvertedManaCost());
++            sa.resetTargets();
++        }
++        return cost;
++    }
++
++    /** Kíli the Resourceful: with one more artifact the first equip of the turn costs nothing. */
++    private static boolean storyMakesEquipFree(final Player ai) {
++        boolean kili = false;
++        int story = 0;
++        for (final Card c : ai.getCardsIn(ZoneType.Battlefield)) {
++            for (final StaticAbility st : c.getStaticAbilities()) {
++                kili |= "Activated.Equip".equals(st.getParam("ValidSA")) && "EnduringStory".equals(st.getParam("Condition"));
++            }
++            if (c.isArtifact() || c.getType().isLegendary() || c.getType().hasSubtype("Saga")) {
++                story++;
++            }
++        }
++        return kili && (story >= 2 || ai.hasEnduringStory());
++    }
++
++    private static boolean isArmed(final Card equipment, final List<Card> attackers) {
++        return equipment.isEquipping() && attackers.contains(equipment.getEquipping());
++    }
++
++    /** The next step of getting heavy equipment into this turn's attack, or null for the ordinary choice. */
++    public static SpellAbility next(final Player ai, final Predicate<SpellAbility> payable) {
++        if (!ai.getGame().getStack().isEmpty() || !ai.getGame().getPhaseHandler().is(PhaseType.MAIN1, ai) || !plays(ai)) {
++            return null;
++        }
++        final CardCollection hand = new CardCollection(ai.getCardsIn(ZoneType.Hand));
++        boolean aid = ai.getCardsIn(ZoneType.Battlefield).anyMatch(EquipPlan::attachesForFree);
++        if (!aid && hand.anyMatch(Card::isEquipment)) {
++            for (final Card c : hand) {
++                if (attachesForFree(c)) {
++                    final SpellAbility sa = cast(ai, c, payable);
++                    if (sa != null) {
++                        return sa;
++                    }
++                }
++            }
++        }
++
++        final List<Card> attackers = attackers(ai);
++        Card heavyInHand = null;
++        for (final Card c : hand) {
++            if (isHeavy(c)) {
++                heavyInHand = c;
++            }
++        }
++        final List<Card> loose = new ArrayList<>();
++        for (final Card c : ai.getCardsIn(ZoneType.Battlefield)) {
++            if (isHeavy(c)) {
++                if (isArmed(c, attackers)) {
++                    return null; // done for this turn: the rest of the mana is for the ordinary choice
++                }
++                loose.add(c);
++            }
++        }
++        final int mana = ComputerUtilMana.getAvailableManaEstimate(ai);
++
++        if (!attackers.isEmpty()) {
++            if (aid && heavyInHand != null) {
++                final SpellAbility sa = cast(ai, heavyInHand, payable);
++                if (sa != null) {
++                    return sa;
++                }
++            }
++            for (final Card c : loose) {
++                final SpellAbility sa = equip(ai, c, payable);
++                if (sa != null) {
++                    return sa;
++                }
++            }
++            if (heavyInHand != null && storyMakesEquipFree(ai)) {
++                final SpellAbility sa = cast(ai, heavyInHand, payable);
++                if (sa != null) {
++                    return sa;
++                }
++            }
++            if (loose.isEmpty() && heavyInHand != null) { // cast it and equip on the same turn
++                for (final Card c : attackers) {
++                    if (equipCost(ai, heavyInHand, c) <= mana - heavyInHand.getCMC()) {
++                        return cast(ai, heavyInHand, payable);
++                    }
++                }
++            }
++            if (aid && heavyInHand == null && loose.isEmpty()) {
++                for (final Card c : hand) {
++                    if (c.isCreature() && findsEquipment(c) && c.getCMC() < mana) {
++                        final SpellAbility sa = cast(ai, c, payable);
++                        if (sa != null) {
++                            return sa;
++                        }
++                    }
++                }
++            }
++            return null;
++        }
++        for (final Card c : hand) {
++            if (!c.isCreature() || !c.hasKeyword(Keyword.HASTE)) {
++                continue;
++            }
++            final int left = mana - c.getCMC();
++            boolean enough = heavyInHand != null && left >= heavyInHand.getCMC() + (aid ? 0 : equipCost(ai, heavyInHand, c));
++            for (final Card e : loose) {
++                enough |= left >= equipCost(ai, e, c);
++            }
++            if (enough) {
++                final SpellAbility sa = cast(ai, c, payable);
++                if (sa != null) {
++                    return sa;
++                }
++            }
++        }
++        return null;
++    }
++
++    /** With Sigarda's Aid in play or in hand, heavy equipment waits until it can be attached to an attacker. */
++    public static boolean mustWait(final Player ai, final SpellAbility sa) {
++        final Card c = sa.getHostCard();
++        if (!sa.isSpell() || c == null || !isHeavy(c)) {
++            return false;
++        }
++        if (!ai.getCardsIn(List.of(ZoneType.Battlefield, ZoneType.Hand)).anyMatch(EquipPlan::attachesForFree)) {
++            return false;
++        }
++        return !ai.getGame().getPhaseHandler().is(PhaseType.MAIN1, ai) || attackers(ai).isEmpty()
++                || !ai.getCardsIn(ZoneType.Battlefield).anyMatch(EquipPlan::attachesForFree);
++    }
++
++    /** A search for equipment takes the heavy one unless one is already at hand; null for the ordinary choice. */
++    public static Card find(final Player ai, final Iterable<Card> options) {
++        if (ai.getCardsIn(List.of(ZoneType.Battlefield, ZoneType.Hand)).anyMatch(EquipPlan::isHeavy)) {
++            return null;
++        }
++        for (final Card c : options) {
++            if (isHeavy(c)) {
++                return c;
++            }
++        }
++        return null;
++    }
++}
+diff --git a/forge-gui/res/cardsfolder/a/adanto_vanguard.txt b/forge-gui/res/cardsfolder/a/adanto_vanguard.txt
+index 0baccc046a..4e0727ba81 100644
+--- a/forge-gui/res/cardsfolder/a/adanto_vanguard.txt
++++ b/forge-gui/res/cardsfolder/a/adanto_vanguard.txt
+@@ -4,5 +4,4 @@ Types:Creature Vampire Soldier
+ PT:1/1
+ S:Mode$ Continuous | AffectedDefined$ Self | Affected$ Creature.attacking | AddPower$ 2 | Description$ As long as CARDNAME is attacking, it gets +2/+0.
+ A:AB$ Pump | Cost$ PayLife<4> | Defined$ Self | KW$ Indestructible | SpellDescription$ CARDNAME gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
+-AI:RemoveDeck:All
+ Oracle:As long as Adanto Vanguard is attacking, it gets +2/+0.\nPay 4 life: Adanto Vanguard gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.)
