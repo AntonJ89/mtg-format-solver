@@ -1,0 +1,86 @@
+## g1t02
+   10 land Plains + cast Sigarda's Aid + opp at 18
+## g1t04
+   10 land Battlefield Forge + cast Fervent Champion + cast Shadowspear + activated Shadowspear on [Fervent Champion] + ME assigned Fervent Champion and Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. OPP didn't block Fervent Champion. + opp at 4
+## g1t06
+   10 land Plains + cast Birthright Boon + ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + cast Sigarda's Aid + opp at 5
+## g1t08
+   10 cast Fervent Champion + cast Birthright Boon + activated Shadowspear on [Kíli the Resourceful] + ME assigned Kíli the Resourceful to attack OPP. + OPP didn't block Kíli the Resourceful. + opp at 5
+## g1t10
+   10 cast Birthright Boon + opp at 11
+## g1t12
+   10 cast Birthright Boon + cast Dragonfire Blade + opp at 9
+## g1t14
+   10 cast Birthright Boon + cast Dragonfire Blade + opp at 9
+## g2t02
+   10 land Sacred Foundry + cast Fervent Champion + ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + opp at 17
+## g2t04
+   10 land Battlefield Forge + cast Birthright Boon + opp at 18
+## g2t06
+   10 land Sunbillow Verge + cast Birthright Boon + ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + opp at 13
+## g3t01
+   10 land Inspiring Vantage + cast Fervent Champion + ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + opp at 19
+## g3t03
+   10 land Sacred Foundry + cast Sheltered by Ghosts on [Fervent Champion] + ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + opp at 17
+## g3t05
+   10 land Battlefield Forge + cast Sheltered by Ghosts on [Adanto Vanguard] + ME assigned Fervent Champion and Adanto Vanguard to attack OPP. + OPP didn't block Fervent Champion. OPP assigned Monastery Swiftspear to block Adanto Vanguard. + cast Sigarda's Aid + opp at 17
+## g3t07
+   10 land The Lonely Mountain + cast Kíli the Resourceful + opp at 13
+## g3t09
+   10 cast Sheltered by Ghosts on [Kíli the Resourceful] + ME assigned Kíli the Resourceful and Adanto Vanguard to attack OPP. + OPP didn't block Kíli the Resourceful. OPP assigned Monastery Swiftspear to block Adanto Vanguard. + opp at 8
+## g3t11
+   5 cast Leyline Axe + ME assigned Kíli the Resourceful and Adanto Vanguard to attack OPP. + OPP didn't block Kíli the Resourceful. OPP assigned Monastery Swiftspear to block Adanto Vanguard. + opp at 2
+   2 cast Leyline Axe + land Sunbillow Verge + ME assigned Kíli the Resourceful and Adanto Vanguard to attack OPP. + OPP didn't block Kíli the Resourceful. OPP assigned Monastery Swiftspear to block Adanto Vanguard. + opp at 2
+   2 cast Leyline Axe + land Battlefield Forge + ME assigned Kíli the Resourceful and Adanto Vanguard to attack OPP. + OPP didn't block Kíli the Resourceful. OPP assigned Monastery Swiftspear to block Adanto Vanguard. + opp at 2
+   1 cast Leyline Axe + land Sacred Foundry + ME assigned Kíli the Resourceful and Adanto Vanguard to attack OPP. + OPP didn't block Kíli the Resourceful. OPP assigned Monastery Swiftspear to block Adanto Vanguard. + opp at 2
+## g4t01
+   10 land Inspiring Vantage + cast Skrelv, Defector Mite + opp at 20
+## g4t03
+   10 land Inspiring Vantage + cast Fervent Champion + activated Skrelv, Defector Mite + ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + opp at 19
+## g4t05
+   10 land Eiganjo, Seat of the Empire + cast Fervent Champion + activated Skrelv, Defector Mite + cast Colossus Hammer + ME assigned Fervent Champion and Adanto Vanguard to attack OPP. + OPP didn't block Fervent Champion. OPP didn't block Adanto Vanguard. + opp at 16
+## g4t07
+   10 cast Colossus Hammer + land Battlefield Forge + ME assigned Fervent Champion and Adanto Vanguard to attack OPP. + OPP didn't block Fervent Champion. OPP didn't block Adanto Vanguard. + cast Skrelv, Defector Mite + opp at 11
+## g4t09
+   10 land Eiganjo, Seat of the Empire + activated Skrelv, Defector Mite + ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + cast Sigarda's Aid + opp at 10
+## g3t08-block
+   10 ME didn't block Runaway Steam-Kin. + land Mountain + opp at 10
+## g3t10-block
+   10 ME didn't block Runaway Steam-Kin. ME didn't block Goblin Roughrider. ME assigned Kíli the Resourceful to block Mons's Goblin Raiders. + land Mountain + opp at 6
+## g4t04-block
+   10 activated Skrelv, Defector Mite + ME didn't block Soul-Scar Mage. + land Mountain + opp at 20
+## g1t02-oppblock
+   10 ME didn't block Fervent Champion. + land Mountain + opp at 18
+## g3t05-oppblock
+   10 ME didn't block Fervent Champion. ME didn't block Adanto Vanguard. + land Mountain + opp at 19
+## g3t07-oppblock
+   7 ME assigned Runaway Steam-Kin to block Adanto Vanguard. + opp at 17
+   3 ME didn't block Adanto Vanguard. + opp at 17
+## g3t09-oppblock
+   10 ME assigned Monastery Swiftspear to block Adanto Vanguard. + opp at 19
+## g1t03-opp
+   10 ME assigned Gran-Gran to attack OPP. + OPP didn't block Gran-Gran. + opp at 17
+## g1t05-opp
+   10 ME assigned Gran-Gran to attack OPP. + OPP didn't block Gran-Gran. + opp at 19
+## g1t07-opp
+   10 opp at 19
+## g1t11-opp
+   10 ME assigned Gran-Gran to attack OPP. + OPP didn't block Gran-Gran. + opp at 17
+## g1t13-opp
+   10 ME assigned Gran-Gran to attack OPP. + OPP didn't block Gran-Gran. + opp at 16
+## g3t02-opp
+   10 ME assigned Monastery Swiftspear to attack OPP. + OPP didn't block Monastery Swiftspear. + opp at 19
+## g3t04-opp
+   10 ME assigned Monastery Swiftspear to attack OPP. + OPP didn't block Monastery Swiftspear. + opp at 16
+## g3t08-opp
+   10 ME assigned Screaming Nemesis, Runaway Steam-Kin and Monastery Swiftspear to attack OPP. + OPP didn't block Screaming Nemesis. OPP didn't block Runaway Steam-Kin. OPP assigned Kíli the Resourceful to block Monastery Swiftspear. + opp at 12
+## g4t04-opp
+   10 opp activated Skrelv, Defector Mite + ME assigned Soul-Scar Mage to attack OPP. + OPP didn't block Soul-Scar Mage. + opp at 17
+## g4t06-opp
+   10 ME assigned Soul-Scar Mage to attack OPP. + OPP didn't block Soul-Scar Mage. + opp at 18
+## g3t06-opp
+   2 ME assigned Monastery Swiftspear to attack OPP. + OPP didn't block Monastery Swiftspear. + opp at 18
+## g3t10-opp
+   2 activated Den of the Bugbear + ME assigned Den of the Bugbear and Runaway Steam-Kin to attack OPP. + OPP didn't block Den of the Bugbear. OPP didn't block Runaway Steam-Kin. OPP assigned Kíli the Resourceful to block Goblin Token. + opp at 14
+## g4t08-opp
+   2 ME assigned Soul-Scar Mage and Ghitu Lavarunner to attack OPP. + OPP didn't block Soul-Scar Mage. OPP didn't block Ghitu Lavarunner. + opp at 11

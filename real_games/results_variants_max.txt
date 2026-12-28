@@ -1,0 +1,17 @@
+## v1_noSkrelv
+   2 land Eiganjo, Seat of the Empire + cast Sigarda's Aid + ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + opp at 10
+## v2_noSkrelv-emptyhand
+   2 ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + opp at 10
+## v3_withSkrelv-emptyhand
+   2 activated Skrelv, Defector Mite + ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + opp at 10
+## v4_Hammer-in-hand,Aid-out
+   2 cast Colossus Hammer + ME assigned Fervent Champion to attack OPP. + OPP assigned Graveyard Trespasser to block Fervent Champion. + opp at 16
+## v5_Hammer-in-hand,Aid-out,Vanguard
+   2 cast Colossus Hammer + ME assigned Adanto Vanguard to attack OPP. + OPP assigned Graveyard Trespasser to block Adanto Vanguard. + activated Adanto Vanguard + opp at 16
+## v6_eightlands-Vanguard
+   2 activated Colossus Hammer on [Adanto Vanguard] + ME assigned Adanto Vanguard to attack OPP. + OPP didn't block Adanto Vanguard. + opp at -2
+## v7_Cloud-only
+   1 cast Cloud, Midgar Mercenary + cast Colossus Hammer + ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + opp at 13
+   1 cast Cloud, Midgar Mercenary + ME assigned Fervent Champion to attack OPP. + OPP didn't block Fervent Champion. + opp at 13
+## v8_AxeOut-Champ-in-hand
+   2 land Sacred Foundry + cast Fervent Champion + opp at 18
