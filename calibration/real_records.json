@@ -1,9 +1,9 @@
 {
  "window": [
-  "2026-11-19",
-  "2026-12-26"
+  "2026-11-22",
+  "2026-12-27"
  ],
- "lists": 1847,
+ "lists": 1664,
  "lists_without_record": 0,
  "model": {
   "skill_sd": 0.25,
@@ -41,13 +41,6 @@
    "expected_published_win_rate": 0.557
   },
   {
-   "event": "Prada's Cup Live: Reality Frature 2026-11-21",
-   "players": 47,
-   "published": 47,
-   "published_win_rate": 0.509,
-   "expected_published_win_rate": 0.581
-  },
-  {
    "event": "RCQ #3 Ronda 2 2026-2027 | Armenia | 29 Noviembre 2026-11-29",
    "players": 10,
    "published": 10,
@@ -59,13 +52,6 @@
    "players": 12,
    "published": 12,
    "published_win_rate": 0.519,
-   "expected_published_win_rate": 0.5
-  },
-  {
-   "event": "Standard ReCQ with up to 2 Invites and NRG Points 2026-11-21",
-   "players": 8,
-   "published": 8,
-   "published_win_rate": 0.632,
    "expected_published_win_rate": 0.5
   },
   {
@@ -81,20 +67,6 @@
    "published": 15,
    "published_win_rate": 0.522,
    "expected_published_win_rate": 0.5
-  },
-  {
-   "event": "standard-challenge-16-2026-11-1912858915",
-   "players": 36,
-   "published": 32,
-   "published_win_rate": 0.521,
-   "expected_published_win_rate": 0.529
-  },
-  {
-   "event": "standard-challenge-16-2026-11-1912858917",
-   "players": 33,
-   "published": 32,
-   "published_win_rate": 0.511,
-   "expected_published_win_rate": 0.508
   },
   {
    "event": "standard-challenge-16-2026-11-2212858953",
@@ -265,18 +237,11 @@
    "expected_published_win_rate": 0.523
   },
   {
-   "event": "standard-challenge-32-2026-11-2012858925",
-   "players": 52,
+   "event": "standard-challenge-16-2026-12-2712863288",
+   "players": 54,
    "published": 32,
    "published_win_rate": 0.597,
-   "expected_published_win_rate": 0.597
-  },
-  {
-   "event": "standard-challenge-32-2026-11-2012858930",
-   "players": 63,
-   "published": 32,
-   "published_win_rate": 0.631,
-   "expected_published_win_rate": 0.63
+   "expected_published_win_rate": 0.604
   },
   {
    "event": "standard-challenge-32-2026-11-2312858960",
@@ -440,13 +405,6 @@
    "expected_published_win_rate": 0.613
   },
   {
-   "event": "standard-showcase-challenge-2026-11-2112858912",
-   "players": 183,
-   "published": 32,
-   "published_win_rate": 0.737,
-   "expected_published_win_rate": 0.736
-  },
-  {
    "event": "standard-showcase-qualifier-2026-12-1212861722",
    "players": 31,
    "published": 31,
@@ -456,243 +414,235 @@
  ],
  "archetypes": {
   "4c Control": {
-   "lists": 190,
-   "wins": 645,
-   "losses": 454,
-   "raw": 0.5869,
-   "real": 0.5257,
-   "se": 0.023
+   "lists": 180,
+   "wins": 594,
+   "losses": 431,
+   "raw": 0.5795,
+   "real": 0.5221,
+   "se": 0.0234
   },
   "Azorius Momo": {
-   "lists": 183,
-   "wins": 619,
-   "losses": 429,
-   "raw": 0.5906,
-   "real": 0.5243,
-   "se": 0.0223
+   "lists": 178,
+   "wins": 592,
+   "losses": 419,
+   "raw": 0.5856,
+   "real": 0.5146,
+   "se": 0.0221
   },
   "Jund Sacrifice": {
-   "lists": 182,
-   "wins": 595,
-   "losses": 439,
-   "raw": 0.5754,
-   "real": 0.5068,
-   "se": 0.0233
+   "lists": 173,
+   "wins": 554,
+   "losses": 420,
+   "raw": 0.5688,
+   "real": 0.5072,
+   "se": 0.0236
   },
   "Dimir Uldaros Theorix (new)": {
-   "lists": 129,
-   "wins": 413,
-   "losses": 328,
-   "raw": 0.5574,
-   "real": 0.4634,
-   "se": 0.0283
+   "lists": 121,
+   "wins": 375,
+   "losses": 309,
+   "raw": 0.5482,
+   "real": 0.4629,
+   "se": 0.0287
   },
   "Mono-Green Landfall": {
    "lists": 118,
-   "wins": 385,
-   "losses": 278,
-   "raw": 0.5807,
-   "real": 0.5436,
-   "se": 0.0272
-  },
-  "Selesnya Ouroboroid (new)": {
-   "lists": 89,
-   "wins": 271,
-   "losses": 236,
-   "raw": 0.5345,
-   "real": 0.4607,
-   "se": 0.0336
+   "wins": 381,
+   "losses": 281,
+   "raw": 0.5755,
+   "real": 0.5392,
+   "se": 0.0271
   },
   "Izzet Spellementals": {
-   "lists": 89,
-   "wins": 314,
-   "losses": 210,
-   "raw": 0.5992,
-   "real": 0.5299,
-   "se": 0.0318
+   "lists": 85,
+   "wins": 292,
+   "losses": 199,
+   "raw": 0.5947,
+   "real": 0.5469,
+   "se": 0.0316
   },
   "Dimir Midrange": {
-   "lists": 79,
-   "wins": 256,
-   "losses": 205,
-   "raw": 0.5553,
-   "real": 0.4613,
-   "se": 0.0358
+   "lists": 71,
+   "wins": 222,
+   "losses": 189,
+   "raw": 0.5401,
+   "real": 0.4494,
+   "se": 0.0364
   },
-  "Azorius Countersculpt (new)": {
-   "lists": 77,
-   "wins": 254,
-   "losses": 169,
-   "raw": 0.6005,
-   "real": 0.5042,
-   "se": 0.0359
+  "Selesnya Ouroboroid (new)": {
+   "lists": 69,
+   "wins": 215,
+   "losses": 181,
+   "raw": 0.5429,
+   "real": 0.4802,
+   "se": 0.0356
   },
   "Lifegain": {
-   "lists": 72,
-   "wins": 230,
-   "losses": 177,
-   "raw": 0.5651,
-   "real": 0.5079,
-   "se": 0.0348
+   "lists": 69,
+   "wins": 214,
+   "losses": 169,
+   "raw": 0.5587,
+   "real": 0.5104,
+   "se": 0.0352
+  },
+  "Azorius Countersculpt (new)": {
+   "lists": 64,
+   "wins": 204,
+   "losses": 142,
+   "raw": 0.5896,
+   "real": 0.4993,
+   "se": 0.0373
   },
   "Mono-Red Aggro": {
-   "lists": 62,
-   "wins": 176,
-   "losses": 158,
-   "raw": 0.5269,
-   "real": 0.4346,
-   "se": 0.0354
-  },
-  "Izzet Control": {
-   "lists": 41,
-   "wins": 107,
-   "losses": 115,
-   "raw": 0.482,
-   "real": 0.4346,
-   "se": 0.0455
+   "lists": 60,
+   "wins": 174,
+   "losses": 153,
+   "raw": 0.5321,
+   "real": 0.4384,
+   "se": 0.0361
   },
   "Jund Aggro": {
-   "lists": 35,
-   "wins": 112,
-   "losses": 82,
-   "raw": 0.5773,
-   "real": 0.5159,
-   "se": 0.0527
-  },
-  "Dimir Control": {
-   "lists": 32,
-   "wins": 103,
-   "losses": 80,
-   "raw": 0.5628,
-   "real": 0.468,
-   "se": 0.0518
-  },
-  "Izzet Unknown": {
-   "lists": 28,
-   "wins": 87,
-   "losses": 62,
-   "raw": 0.5839,
-   "real": 0.5118,
-   "se": 0.0531
+   "lists": 38,
+   "wins": 122,
+   "losses": 91,
+   "raw": 0.5728,
+   "real": 0.506,
+   "se": 0.0517
   },
   "Reanimator": {
    "lists": 28,
-   "wins": 94,
-   "losses": 73,
-   "raw": 0.5629,
-   "real": 0.4998,
-   "se": 0.0509
+   "wins": 93,
+   "losses": 72,
+   "raw": 0.5636,
+   "real": 0.5122,
+   "se": 0.0505
   },
-  "Grixis Unknown": {
+  "Izzet Control": {
    "lists": 26,
-   "wins": 69,
-   "losses": 68,
-   "raw": 0.5036,
-   "real": 0.4783,
-   "se": 0.0578
-  },
-  "Boros Momo": {
-   "lists": 24,
-   "wins": 62,
-   "losses": 57,
-   "raw": 0.521,
-   "real": 0.4126,
-   "se": 0.0581
-  },
-  "4c Unknown": {
-   "lists": 23,
    "wins": 66,
+   "losses": 73,
+   "raw": 0.4748,
+   "real": 0.4121,
+   "se": 0.0528
+  },
+  "Dimir Control": {
+   "lists": 22,
+   "wins": 55,
    "losses": 58,
-   "raw": 0.5323,
-   "real": 0.5068,
-   "se": 0.0611
+   "raw": 0.4867,
+   "real": 0.4201,
+   "se": 0.0573
+  },
+  "Izzet Unknown": {
+   "lists": 21,
+   "wins": 55,
+   "losses": 46,
+   "raw": 0.5446,
+   "real": 0.4793,
+   "se": 0.0586
   },
   "Izzet Aggro": {
-   "lists": 21,
-   "wins": 89,
-   "losses": 50,
-   "raw": 0.6403,
-   "real": 0.5965,
-   "se": 0.0638
-  },
-  "Boros Dwarves": {
-   "lists": 19,
-   "wins": 66,
-   "losses": 45,
-   "raw": 0.5946,
-   "real": 0.5141,
-   "se": 0.0596
+   "lists": 20,
+   "wins": 85,
+   "losses": 48,
+   "raw": 0.6391,
+   "real": 0.5929,
+   "se": 0.0646
   },
   "Selesnya Landfall": {
    "lists": 19,
-   "wins": 64,
+   "wins": 61,
    "losses": 50,
-   "raw": 0.5614,
-   "real": 0.4699,
-   "se": 0.0604
+   "raw": 0.5495,
+   "real": 0.4719,
+   "se": 0.0598
   },
-  "Grixis Aggro": {
+  "Boros Dwarves": {
+   "lists": 17,
+   "wins": 61,
+   "losses": 39,
+   "raw": 0.61,
+   "real": 0.5535,
+   "se": 0.0623
+  },
+  "Boros Momo": {
    "lists": 16,
-   "wins": 52,
-   "losses": 42,
-   "raw": 0.5532,
-   "real": 0.4545,
-   "se": 0.0723
+   "wins": 45,
+   "losses": 36,
+   "raw": 0.5556,
+   "real": 0.4657,
+   "se": 0.0672
   },
   "Jeskai Momo": {
    "lists": 16,
    "wins": 43,
    "losses": 46,
    "raw": 0.4831,
-   "real": 0.3922,
-   "se": 0.064
+   "real": 0.3989,
+   "se": 0.0642
   },
   "Rakdos Aggro": {
-   "lists": 15,
-   "wins": 46,
-   "losses": 36,
-   "raw": 0.561,
-   "real": 0.5216,
-   "se": 0.066
-  },
-  "Selesnya Unknown": {
-   "lists": 15,
-   "wins": 41,
-   "losses": 36,
-   "raw": 0.5325,
-   "real": 0.5083,
-   "se": 0.0775
-  },
-  "Izzet Looting": {
    "lists": 14,
-   "wins": 35,
-   "losses": 39,
-   "raw": 0.473,
-   "real": 0.3807,
-   "se": 0.0698
+   "wins": 44,
+   "losses": 33,
+   "raw": 0.5714,
+   "real": 0.5348,
+   "se": 0.0685
   },
   "Jeskai Lessons": {
    "lists": 14,
    "wins": 42,
    "losses": 36,
    "raw": 0.5385,
-   "real": 0.4579,
+   "real": 0.4624,
    "se": 0.0676
+  },
+  "4c Unknown": {
+   "lists": 14,
+   "wins": 40,
+   "losses": 36,
+   "raw": 0.5263,
+   "real": 0.4716,
+   "se": 0.0743
+  },
+  "Grixis Unknown": {
+   "lists": 14,
+   "wins": 40,
+   "losses": 36,
+   "raw": 0.5263,
+   "real": 0.4887,
+   "se": 0.0741
   },
   "Temur Omniscience": {
    "lists": 13,
    "wins": 51,
-   "losses": 26,
-   "raw": 0.6623,
-   "real": 0.6414,
-   "se": 0.0759
+   "losses": 28,
+   "raw": 0.6456,
+   "real": 0.613,
+   "se": 0.0761
+  },
+  "Grixis Aggro": {
+   "lists": 13,
+   "wins": 45,
+   "losses": 34,
+   "raw": 0.5696,
+   "real": 0.4963,
+   "se": 0.0766
+  },
+  "Izzet Looting": {
+   "lists": 12,
+   "wins": 34,
+   "losses": 34,
+   "raw": 0.5,
+   "real": 0.4018,
+   "se": 0.0752
   },
   "Orzhov Aristocrats": {
    "lists": 12,
    "wins": 46,
    "losses": 27,
    "raw": 0.6301,
-   "real": 0.5727,
+   "real": 0.5713,
    "se": 0.0725
   },
   "Boros Aggro": {
@@ -700,96 +650,80 @@
    "wins": 37,
    "losses": 30,
    "raw": 0.5522,
-   "real": 0.4995,
+   "real": 0.4986,
    "se": 0.0751
-  },
-  "Rakdos Discard": {
-   "lists": 10,
-   "wins": 32,
-   "losses": 25,
-   "raw": 0.5614,
-   "real": 0.4863,
-   "se": 0.0961
-  },
-  "Mardu Discard": {
-   "lists": 10,
-   "wins": 20,
-   "losses": 20,
-   "raw": 0.5,
-   "real": 0.4188,
-   "se": 0.085
   },
   "Grixis Control": {
    "lists": 10,
    "wins": 27,
    "losses": 24,
    "raw": 0.5294,
-   "real": 0.4268,
-   "se": 0.086
+   "real": 0.4275,
+   "se": 0.0862
+  },
+  "Mardu Discard": {
+   "lists": 9,
+   "wins": 20,
+   "losses": 19,
+   "raw": 0.5128,
+   "real": 0.4316,
+   "se": 0.0895
+  },
+  "Rakdos Discard": {
+   "lists": 8,
+   "wins": 24,
+   "losses": 21,
+   "raw": 0.5333,
+   "real": 0.4702,
+   "se": 0.1036
   },
   "Temur Battlecrier": {
-   "lists": 8,
-   "wins": 26,
-   "losses": 19,
-   "raw": 0.5778,
-   "real": 0.5396,
-   "se": 0.095
-  },
-  "Jeskai Artifacts": {
-   "lists": 8,
-   "wins": 28,
-   "losses": 18,
-   "raw": 0.6087,
-   "real": 0.5431,
-   "se": 0.0938
-  },
-  "Azorius Artifacts": {
    "lists": 7,
-   "wins": 17,
-   "losses": 13,
-   "raw": 0.5667,
-   "real": 0.5452,
-   "se": 0.097
+   "wins": 22,
+   "losses": 17,
+   "raw": 0.5641,
+   "real": 0.5301,
+   "se": 0.1
   },
   "Golgari Midrange": {
    "lists": 7,
    "wins": 17,
    "losses": 14,
    "raw": 0.5484,
-   "real": 0.4731,
+   "real": 0.4727,
    "se": 0.1017
   },
-  "Boros Dragons": {
-   "lists": 6,
-   "wins": 15,
-   "losses": 16,
-   "raw": 0.4839,
-   "real": 0.3714,
-   "se": 0.1028
-  },
   "Boros Unknown": {
+   "lists": 7,
+   "wins": 17,
+   "losses": 20,
+   "raw": 0.4595,
+   "real": 0.4207,
+   "se": 0.0982
+  },
+  "Jeskai Artifacts": {
+   "lists": 7,
+   "wins": 24,
+   "losses": 16,
+   "raw": 0.6,
+   "real": 0.5376,
+   "se": 0.0972
+  },
+  "Azorius Artifacts": {
    "lists": 6,
-   "wins": 14,
-   "losses": 17,
-   "raw": 0.4516,
-   "real": 0.4152,
+   "wins": 13,
+   "losses": 13,
+   "raw": 0.5,
+   "real": 0.4941,
    "se": 0.1037
   },
-  "Sultai Unknown": {
-   "lists": 4,
-   "wins": 6,
-   "losses": 10,
-   "raw": 0.375,
-   "real": 0.3752,
-   "se": 0.1246
-  },
-  "Temur Unknown": {
-   "lists": 4,
-   "wins": 7,
-   "losses": 10,
-   "raw": 0.4118,
-   "real": 0.3772,
-   "se": 0.1297
+  "Boros Dragons": {
+   "lists": 5,
+   "wins": 16,
+   "losses": 14,
+   "raw": 0.5333,
+   "real": 0.3806,
+   "se": 0.1144
   },
   "Temur Landfall": {
    "lists": 4,
@@ -804,103 +738,63 @@
    "wins": 10,
    "losses": 10,
    "raw": 0.5,
-   "real": 0.5346,
-   "se": 0.1302
+   "real": 0.524,
+   "se": 0.1306
   },
   "Jeskai Unknown": {
    "lists": 4,
    "wins": 9,
    "losses": 10,
    "raw": 0.4737,
-   "real": 0.2865,
-   "se": 0.1417
-  },
-  "Jeskai Manufacturing": {
-   "lists": 3,
-   "wins": 4,
-   "losses": 6,
-   "raw": 0.4,
-   "real": 0.4422,
-   "se": 0.1449
-  },
-  "Golgari Unknown": {
-   "lists": 3,
-   "wins": 9,
-   "losses": 9,
-   "raw": 0.5,
-   "real": 0.3458,
-   "se": 0.1571
-  },
-  "Gruul Unknown": {
-   "lists": 3,
-   "wins": 6,
-   "losses": 8,
-   "raw": 0.4286,
-   "real": 0.4026,
-   "se": 0.16
-  },
-  "Esper Unknown": {
-   "lists": 3,
-   "wins": 5,
-   "losses": 9,
-   "raw": 0.3571,
-   "real": 0.3226,
-   "se": 0.1531
+   "real": 0.2939,
+   "se": 0.1419
   },
   "Bant AirbendingCombo": {
    "lists": 3,
    "wins": 9,
    "losses": 7,
    "raw": 0.5625,
-   "real": 0.5491,
-   "se": 0.1433
+   "real": 0.551,
+   "se": 0.1445
+  },
+  "Temur Unknown": {
+   "lists": 3,
+   "wins": 5,
+   "losses": 9,
+   "raw": 0.3571,
+   "real": 0.3092,
+   "se": 0.1448
   },
   "Jeskai Control": {
    "lists": 3,
    "wins": 1,
    "losses": 7,
    "raw": 0.125,
-   "real": 0.2544,
-   "se": 0.1384
+   "real": 0.2456,
+   "se": 0.1385
   },
-  "Abzan Unknown": {
-   "lists": 2,
-   "wins": 8,
-   "losses": 4,
-   "raw": 0.6667,
-   "real": 0.6701,
-   "se": 0.1911
+  "Sultai Unknown": {
+   "lists": 3,
+   "wins": 5,
+   "losses": 8,
+   "raw": 0.3846,
+   "real": 0.355,
+   "se": 0.1456
   },
-  "Orzhov Unknown": {
-   "lists": 2,
-   "wins": 9,
-   "losses": 5,
-   "raw": 0.6429,
-   "real": 0.7302,
-   "se": 0.187
-  },
-  "Jund Unknown": {
-   "lists": 2,
-   "wins": 4,
-   "losses": 3,
-   "raw": 0.5714,
-   "real": 0.5558,
-   "se": 0.1972
-  },
-  "Rakdos Unknown": {
-   "lists": 2,
-   "wins": 3,
+  "Jeskai Artifact Aggro": {
+   "lists": 3,
+   "wins": 7,
    "losses": 7,
-   "raw": 0.3,
-   "real": 0.2225,
-   "se": 0.1972
+   "raw": 0.5,
+   "real": 0.4471,
+   "se": 0.1522
   },
   "Dimir Oculus": {
    "lists": 2,
    "wins": 4,
    "losses": 8,
    "raw": 0.3333,
-   "real": 0.2438,
+   "real": 0.2441,
    "se": 0.1801
   },
   "Mono-Black Aggro": {
@@ -911,12 +805,36 @@
    "real": 0.424,
    "se": 0.185
   },
+  "Jeskai Manufacturing": {
+   "lists": 2,
+   "wins": 0,
+   "losses": 4,
+   "raw": 0.0,
+   "real": 0.3335,
+   "se": 0.1711
+  },
+  "Esper Unknown": {
+   "lists": 2,
+   "wins": 4,
+   "losses": 5,
+   "raw": 0.4444,
+   "real": 0.421,
+   "se": 0.1809
+  },
+  "Golgari Unknown": {
+   "lists": 2,
+   "wins": 6,
+   "losses": 6,
+   "raw": 0.5,
+   "real": 0.4181,
+   "se": 0.1882
+  },
   "Sultai Control": {
    "lists": 2,
    "wins": 4,
    "losses": 4,
    "raw": 0.5,
-   "real": 0.2092,
+   "real": 0.2079,
    "se": 0.1819
   },
   "Dimir Excruciator": {
@@ -924,7 +842,7 @@
    "wins": 5,
    "losses": 6,
    "raw": 0.4545,
-   "real": 0.3511,
+   "real": 0.3513,
    "se": 0.1814
   },
   "Temur Harmonizer": {
@@ -940,7 +858,7 @@
    "wins": 6,
    "losses": 5,
    "raw": 0.5455,
-   "real": 0.4665,
+   "real": 0.4642,
    "se": 0.1827
   },
   "Dimir Unknown": {
@@ -956,32 +874,8 @@
    "wins": 8,
    "losses": 5,
    "raw": 0.6154,
-   "real": 0.6503,
+   "real": 0.652,
    "se": 0.1778
-  },
-  "Jeskai Artifact Aggro": {
-   "lists": 2,
-   "wins": 3,
-   "losses": 5,
-   "raw": 0.375,
-   "real": 0.3896,
-   "se": 0.1761
-  },
-  "Mono-White Caretaker": {
-   "lists": 1,
-   "wins": 4,
-   "losses": 2,
-   "raw": 0.6667,
-   "real": 0.5383,
-   "se": 0.2895
-  },
-  "Simic Unknown": {
-   "lists": 1,
-   "wins": 0,
-   "losses": 1,
-   "raw": 0.0,
-   "real": 0.3457,
-   "se": 0.2766
   },
   "Simic Landfall": {
    "lists": 1,
@@ -989,6 +883,14 @@
    "losses": 3,
    "raw": 0.4,
    "real": 0.3662,
+   "se": 0.265
+  },
+  "Gruul Unknown": {
+   "lists": 1,
+   "wins": 1,
+   "losses": 3,
+   "raw": 0.25,
+   "real": 0.2375,
    "se": 0.265
   },
   "Simic Control": {
@@ -1004,7 +906,7 @@
    "wins": 3,
    "losses": 3,
    "raw": 0.5,
-   "real": 0.3169,
+   "real": 0.3095,
    "se": 0.2606
   },
   "Abzan Yuna": {
@@ -1068,8 +970,8 @@
    "wins": 1,
    "losses": 2,
    "raw": 0.3333,
-   "real": 0.3829,
-   "se": 0.2383
+   "real": 0.4098,
+   "se": 0.2387
   },
   "Mono-Red Unknown": {
    "lists": 1,
@@ -1084,8 +986,16 @@
    "wins": 1,
    "losses": 3,
    "raw": 0.25,
-   "real": 0.2715,
+   "real": 0.2716,
    "se": 0.2384
+  },
+  "Abzan Unknown": {
+   "lists": 1,
+   "wins": 3,
+   "losses": 3,
+   "raw": 0.5,
+   "real": 0.3362,
+   "se": 0.2642
   },
   "5c Legends": {
    "lists": 1,
@@ -1103,13 +1013,29 @@
    "real": 0.1394,
    "se": 0.2343
   },
+  "Selesnya Unknown": {
+   "lists": 1,
+   "wins": 4,
+   "losses": 3,
+   "raw": 0.5714,
+   "real": 0.2907,
+   "se": 0.2565
+  },
   "Dimir Looting": {
    "lists": 1,
    "wins": 1,
    "losses": 4,
    "raw": 0.2,
-   "real": 0.1714,
-   "se": 0.2405
+   "real": 0.1715,
+   "se": 0.2401
+  },
+  "Orzhov Unknown": {
+   "lists": 1,
+   "wins": 5,
+   "losses": 3,
+   "raw": 0.625,
+   "real": 0.6999,
+   "se": 0.2537
   },
   "Azorius Tempo": {
    "lists": 1,
