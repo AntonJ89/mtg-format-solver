@@ -20,6 +20,7 @@ import argparse, collections, datetime as dt, glob, json, math, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import carddb  # noqa: E402
+import fetch_decklists  # noqa: E402
 
 BASICS = {"Plains", "Island", "Swamp", "Mountain", "Forest", "Wastes"}
 
@@ -67,7 +68,7 @@ def sync_rules(fmt):
     if not os.path.isdir(os.path.join(d, ".git")):
         subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", RULES_REPO, d], check=True)
     else:
-        subprocess.run(["git", "-C", d, "pull", "-q", "--depth", "1"], check=True)
+        fetch_decklists.update_shallow(d)
     subprocess.run(["git", "-C", d, "sparse-checkout", "set", f"Formats/{fmt}"], check=True)
     sha = subprocess.run(["git", "-C", d, "log", "-1", "--format=%h %cs"], capture_output=True, text=True).stdout.strip()
     print(f"archetype rules: {RULES_REPO} @ {sha}", file=sys.stderr)

@@ -1,282 +1,3 @@
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "manohito", "rank": 1, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Venom01", "rank": 1, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Bradykiesling13", "rank": 2, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "TrueHero", "rank": 2, "archetype": "Izzet Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Dai66s", "rank": 3, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Danker", "rank": 3, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Denisevich", "rank": 4, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Denisevich", "rank": 4, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "jakobpablo", "rank": 5, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "GWT", "rank": 5, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "TuckerMTG", "rank": 6, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Kampo", "rank": 6, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "RNicoF", "rank": 7, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "manohito", "rank": 7, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "reidq7", "rank": 8, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "McWinSauce", "rank": 8, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "CuteChandra19", "rank": 9, "archetype": "Jeskai Manufacturing", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "shinubi", "rank": 9, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "jessy_samek", "rank": 10, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "oskiyaa", "rank": 10, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "YungDingo", "rank": 11, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "DrPP", "rank": 11, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "sandydogmtg", "rank": 12, "archetype": "Boros Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "mw_94gA", "rank": 12, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "yolad", "rank": 13, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "pepeteam", "rank": 13, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "JonDaBill", "rank": 14, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "mikeleee", "rank": 14, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "tabunghasisi", "rank": 15, "archetype": "Boros Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "unagieel", "rank": 15, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "R3tr0sp3ct", "rank": 16, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Zlatan1044", "rank": 16, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "MercurialChemister", "rank": 17, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Cereza", "rank": 17, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "ejk", "rank": 18, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Scappie", "rank": 18, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "MacIsaac", "rank": 19, "archetype": "Grixis Aggro", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "sedotwc", "rank": 19, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "ClumsyTumsy", "rank": 20, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "morris", "rank": 20, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "TarmoGal", "rank": 21, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Boucha", "rank": 21, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "ausbench", "rank": 22, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "_ruda_", "rank": 22, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "xfile", "rank": 23, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "ajifly", "rank": 23, "archetype": "Rakdos Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "ShadowTitan1", "rank": 24, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "albertosd87", "rank": 24, "archetype": "4c Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "albertosd87", "rank": 25, "archetype": "Sultai Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "_Falcon_", "rank": 25, "archetype": "Izzet Looting", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "trampled", "rank": 26, "archetype": "Mono-Red Aggro", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "yeojlil", "rank": 26, "archetype": "Boros Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "solaec0501", "rank": 27, "archetype": "Boros Dwarves", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Fishyntv", "rank": 27, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "kasa", "rank": 28, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Malpyrocky", "rank": 28, "archetype": "Boros Dragons", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Dioferreira", "rank": 29, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "MtGdAd2014", "rank": 29, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Jacktastic_oo1", "rank": 30, "archetype": "Boros Dragons", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "FishyPhysics", "rank": 30, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Venom01", "rank": 31, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "Kroge", "rank": 31, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "evilartificer", "rank": 32, "archetype": "Boros Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-11-19", "player": "bubblywubblytubbler", "rank": 32, "archetype": "Izzet Looting", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "parasisnotcool", "rank": 1, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "parasisnotcool", "rank": 1, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "ShadowTitan1", "rank": 1, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "duanceyao", "rank": 2, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "duanceyao", "rank": 2, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "kasa", "rank": 2, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Arianne", "rank": 3, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Arianne", "rank": 3, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "HyPPeR", "rank": 3, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "J4K3ST3R02", "rank": 4, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "J4K3ST3R02", "rank": 4, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "pepeteam", "rank": 4, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "frekinsmart", "rank": 5, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "frekinsmart", "rank": 5, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "jtl005", "rank": 5, "archetype": "Izzet Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "VampireDiaries", "rank": 6, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "VampireDiaries", "rank": 6, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "pcpalhares", "rank": 6, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "tim96", "rank": 7, "archetype": "Izzet Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "tim96", "rank": 7, "archetype": "Izzet Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Endrju", "rank": 7, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "fate_kuro", "rank": 8, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "fate_kuro", "rank": 8, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Arianne", "rank": 8, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "LegacyGrinder", "rank": 9, "archetype": "Temur Battlecrier", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "LegacyGrinder", "rank": 9, "archetype": "Temur Battlecrier", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Milkshake_", "rank": 9, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "solaec0501", "rank": 10, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "solaec0501", "rank": 10, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Malpyrocky", "rank": 10, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "deleon91", "rank": 11, "archetype": "Izzet Aggro", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "deleon91", "rank": 11, "archetype": "Izzet Aggro", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Zonda", "rank": 11, "archetype": "Jeskai Artifacts", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "soggymeatball", "rank": 12, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "soggymeatball", "rank": 12, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "ninepoundhammer", "rank": 12, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Lumbalgic", "rank": 13, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Lumbalgic", "rank": 13, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "oosunq", "rank": 13, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "gazmon48", "rank": 14, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "gazmon48", "rank": 14, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "VitorCarvalho01", "rank": 14, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "pedromelo", "rank": 15, "archetype": "Rakdos Discard", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "pedromelo", "rank": 15, "archetype": "Rakdos Discard", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "NickBolas90", "rank": 15, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Dalinar765", "rank": 16, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Dalinar765", "rank": 16, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Jumba", "rank": 16, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "HouseOfManaMTG", "rank": 17, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "HouseOfManaMTG", "rank": 17, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "pedromelo", "rank": 17, "archetype": "Rakdos Discard", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "lukasaarong", "rank": 18, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "lukasaarong", "rank": 18, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "DskBayWolf", "rank": 18, "archetype": "Mono-White Caretaker", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "claudio0907", "rank": 19, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "claudio0907", "rank": 19, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "LucasG1ggs", "rank": 19, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "IWDominate", "rank": 20, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "IWDominate", "rank": 20, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "ChessNight5030", "rank": 20, "archetype": "Izzet Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Redman1034", "rank": 21, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Redman1034", "rank": 21, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "_Falcon_", "rank": 21, "archetype": "Boros Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "katuo079595", "rank": 22, "archetype": "Izzet Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "katuo079595", "rank": 22, "archetype": "Izzet Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "fanahova", "rank": 22, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Bradykiesling13", "rank": 23, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Bradykiesling13", "rank": 23, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Strongmind", "rank": 23, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Capitano_CL", "rank": 24, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Capitano_CL", "rank": 24, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Drakemoore", "rank": 24, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "LucasG1ggs", "rank": 25, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "LucasG1ggs", "rank": 25, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "itstime", "rank": 25, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Gallardista912", "rank": 26, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Gallardista912", "rank": 26, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Scappie", "rank": 26, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "FLAMEICE", "rank": 27, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "FLAMEICE", "rank": 27, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Rooney56", "rank": 27, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "yeojlil", "rank": 28, "archetype": "Boros Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "yeojlil", "rank": 28, "archetype": "Boros Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Xsper", "rank": 28, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "jtl005", "rank": 29, "archetype": "Izzet Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "jtl005", "rank": 29, "archetype": "Izzet Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Pe_Efi", "rank": 29, "archetype": "Golgari Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "MacIsaac", "rank": 30, "archetype": "Grixis Aggro", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "MacIsaac", "rank": 30, "archetype": "Grixis Aggro", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "MacIsaac", "rank": 30, "archetype": "Grixis Aggro", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Venom01", "rank": 31, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Venom01", "rank": 31, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "Timonda", "rank": 31, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "lvdaslvdas", "rank": 32, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "lvdaslvdas", "rank": 32, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-11-20", "player": "tabunghasisi", "rank": 32, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "alematri", "rank": 1, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Andrea Beatrice", "rank": 2, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Siamon", "rank": 3, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Dariomincii", "rank": 4, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "leaodaje", "rank": 5, "archetype": "Abzan Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "ermowiz", "rank": 6, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "cagnaccio84", "rank": 7, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "NiccoloPorta", "rank": 8, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "LordLamb94", "rank": 9, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Malakas78", "rank": 10, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "JimBrawl", "rank": 11, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Giosuè DG", "rank": 12, "archetype": "Orzhov Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Tio93", "rank": 13, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "EliaOcropoid91", "rank": 14, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Alessio Cardone", "rank": 15, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Mapolove", "rank": 16, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Falco19", "rank": 17, "archetype": "Gruul Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Beebop", "rank": 18, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Nick Russo", "rank": 19, "archetype": "Temur Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Daniele De Simone", "rank": 20, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Salcido", "rank": 21, "archetype": "Jund Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "damusaran", "rank": 22, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "ICEBLOOD252", "rank": 23, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Gpopp", "rank": 24, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Gianluca87", "rank": 25, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Daniele Pandolfi", "rank": 26, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Asky16", "rank": 27, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Alessio Trovato", "rank": 28, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "alemacc", "rank": 29, "archetype": "Gruul Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Pippofable", "rank": 30, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "ilabelle92", "rank": 31, "archetype": "Rakdos Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "lSoLlAKirA", "rank": 32, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "SimoneDellaMonica", "rank": 33, "archetype": "Jund Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "noistral", "rank": 34, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Stefania91", "rank": 35, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "DamianoS96", "rank": 36, "archetype": "Esper Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "CiccioPollolo", "rank": 37, "archetype": "Rakdos Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "GabrieleF03", "rank": 38, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "jacop195", "rank": 39, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Celsius", "rank": 40, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "DeryChevin", "rank": 41, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "UnMesio", "rank": 42, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Vittocame", "rank": 43, "archetype": "Simic Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "MagoMellino", "rank": 44, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "Voltrek", "rank": 45, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "jug91", "rank": 46, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Prada's Cup Live: Reality Frature", "date": "2026-11-21", "player": "fleppoplayer", "rank": 47, "archetype": "Selesnya Unknown", "labelled_by": "none"}
-{"event": "Standard ReCQ with up to 2 Invites and NRG Points", "date": "2026-11-21", "player": "Tori Bauer", "rank": 1, "archetype": "Azorius Artifacts", "labelled_by": "fallback"}
-{"event": "Standard ReCQ with up to 2 Invites and NRG Points", "date": "2026-11-21", "player": "ZackWind", "rank": 2, "archetype": "Temur Omniscience", "labelled_by": "rule"}
-{"event": "Standard ReCQ with up to 2 Invites and NRG Points", "date": "2026-11-21", "player": "Louis Kaplan", "rank": 3, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard ReCQ with up to 2 Invites and NRG Points", "date": "2026-11-21", "player": "Jacob Bagha", "rank": 4, "archetype": "Dimir Midrange", "labelled_by": "fallback"}
-{"event": "Standard ReCQ with up to 2 Invites and NRG Points", "date": "2026-11-21", "player": "Tyler Van Vleet", "rank": 5, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard ReCQ with up to 2 Invites and NRG Points", "date": "2026-11-21", "player": "Matthew Severa", "rank": 6, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard ReCQ with up to 2 Invites and NRG Points", "date": "2026-11-21", "player": "Nick Zangas", "rank": 7, "archetype": "Boros Momo", "labelled_by": "rule"}
-{"event": "Standard ReCQ with up to 2 Invites and NRG Points", "date": "2026-11-21", "player": "Algae", "rank": 10, "archetype": "Mardu Discard", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "HouseOfManaMTG", "rank": 1, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "HouseOfManaMTG", "rank": 1, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "rushi_00", "rank": 2, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "rushi_00", "rank": 2, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "kobayui", "rank": 3, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "kobayui", "rank": 3, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "badgods", "rank": 4, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "badgods", "rank": 4, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Arianne", "rank": 5, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Arianne", "rank": 5, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Ouranos139", "rank": 6, "archetype": "Selesnya Landfall", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Ouranos139", "rank": 6, "archetype": "Selesnya Landfall", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "ultrasuperbob", "rank": 7, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "ultrasuperbob", "rank": 7, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "eneges", "rank": 8, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "eneges", "rank": 8, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Uagli1", "rank": 9, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Uagli1", "rank": 9, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "elvin7", "rank": 10, "archetype": "Boros Momo", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "elvin7", "rank": 10, "archetype": "Boros Momo", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "yolad", "rank": 11, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "yolad", "rank": 11, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "bBelcampo", "rank": 12, "archetype": "Lifegain", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "bBelcampo", "rank": 12, "archetype": "Lifegain", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "SpukyBuky", "rank": 13, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "SpukyBuky", "rank": 13, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Mathilde8", "rank": 14, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Mathilde8", "rank": 14, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Kritik", "rank": 15, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Kritik", "rank": 15, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "mami", "rank": 16, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "mami", "rank": 16, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "lyz050915", "rank": 17, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "lyz050915", "rank": 17, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "SpockVidaLoka", "rank": 18, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "SpockVidaLoka", "rank": 18, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Denisevich", "rank": 19, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Denisevich", "rank": 19, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "jtl005", "rank": 20, "archetype": "Izzet Unknown", "labelled_by": "none"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "jtl005", "rank": 20, "archetype": "Izzet Unknown", "labelled_by": "none"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "duanceyao", "rank": 21, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "duanceyao", "rank": 21, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "digdude13", "rank": 22, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "digdude13", "rank": 22, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Strongmind", "rank": 23, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Strongmind", "rank": 23, "archetype": "Dimir Midrange", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "duke12", "rank": 24, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "duke12", "rank": 24, "archetype": "Dimir Control", "labelled_by": "fallback"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "yuxiaoyu", "rank": 25, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "yuxiaoyu", "rank": 25, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "kasa", "rank": 26, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "kasa", "rank": 26, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "arturcosta", "rank": 27, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "arturcosta", "rank": 27, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "olbeda", "rank": 28, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "olbeda", "rank": 28, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "pizzabagle92", "rank": 29, "archetype": "Lifegain", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "pizzabagle92", "rank": 29, "archetype": "Lifegain", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "MeninoNey", "rank": 30, "archetype": "Reanimator", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "MeninoNey", "rank": 30, "archetype": "Reanimator", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "bobthedog", "rank": 31, "archetype": "Lifegain", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "bobthedog", "rank": 31, "archetype": "Lifegain", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Sorathrix", "rank": 32, "archetype": "Boros Dwarves", "labelled_by": "rule"}
-{"event": "Standard Showcase Challenge", "date": "2026-11-21", "player": "Sorathrix", "rank": 32, "archetype": "Boros Dwarves", "labelled_by": "rule"}
 {"event": "NRG Series: Magic $2.5k Standard Trial", "date": "2026-11-22", "player": "James Moskal", "rank": 1, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
 {"event": "NRG Series: Magic $2.5k Standard Trial", "date": "2026-11-22", "player": "Lucas Birch", "rank": 2, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
 {"event": "NRG Series: Magic $2.5k Standard Trial", "date": "2026-11-22", "player": "Jason Reid", "rank": 3, "archetype": "4c Control", "labelled_by": "rule"}
@@ -1780,133 +1501,133 @@
 {"event": "Standard Challenge 16", "date": "2026-12-23", "player": "TomatoCheese", "rank": 25, "archetype": "4c Control", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-23", "player": "MVWrestler91", "rank": 26, "archetype": "Boros Momo", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-23", "player": "jk1592", "rank": 27, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "HarbingerTheEndless", "rank": 1, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "aaacosmiy", "rank": 1, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Deathmaxx", "rank": 2, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "HarbingerTheEndless", "rank": 1, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "jayrod115", "rank": 2, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "2360299909", "rank": 3, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Deathmaxx", "rank": 2, "archetype": "Azorius Momo", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Cake363", "rank": 3, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "MisterTwin", "rank": 4, "archetype": "4c Control", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "2360299909", "rank": 3, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Mindartis", "rank": 4, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Denisevich", "rank": 5, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "MisterTwin", "rank": 4, "archetype": "4c Control", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Venom01", "rank": 5, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "lilianna1989", "rank": 6, "archetype": "Izzet Unknown", "labelled_by": "none"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Denisevich", "rank": 5, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "IronBeagle", "rank": 6, "archetype": "Boros Dragons", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "__OVC__", "rank": 7, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "lilianna1989", "rank": 6, "archetype": "Izzet Unknown", "labelled_by": "none"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "HaramuraNodoka", "rank": 7, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "ZYX_Jerry", "rank": 8, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "__OVC__", "rank": 7, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Denisevich", "rank": 8, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "solaec0501", "rank": 9, "archetype": "Izzet Control", "labelled_by": "fallback"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "ZYX_Jerry", "rank": 8, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "MrTreeCat", "rank": 9, "archetype": "Jund Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "MAFS", "rank": 10, "archetype": "Reanimator", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "solaec0501", "rank": 9, "archetype": "Izzet Control", "labelled_by": "fallback"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "JonDaBill", "rank": 10, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "manohito", "rank": 11, "archetype": "Jeskai Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "MAFS", "rank": 10, "archetype": "Reanimator", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "GigaChadSigmaMale", "rank": 11, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "unagieel", "rank": 12, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "manohito", "rank": 11, "archetype": "Jeskai Momo", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Gochilles", "rank": 12, "archetype": "Jund Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Clesss", "rank": 13, "archetype": "Dimir Midrange", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "unagieel", "rank": 12, "archetype": "Azorius Momo", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "MAFS", "rank": 13, "archetype": "Reanimator", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Kritik", "rank": 14, "archetype": "Dimir Control", "labelled_by": "fallback"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Clesss", "rank": 13, "archetype": "Dimir Midrange", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "HirataZ", "rank": 14, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "QueenofCandyCrash", "rank": 15, "archetype": "Dimir Midrange", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Kritik", "rank": 14, "archetype": "Dimir Control", "labelled_by": "fallback"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "fried-liver-attack", "rank": 15, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Keeney", "rank": 16, "archetype": "Mono-Red Aggro", "labelled_by": "fallback"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "QueenofCandyCrash", "rank": 15, "archetype": "Dimir Midrange", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "ObeeWanCannoli", "rank": 16, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "morris", "rank": 17, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Keeney", "rank": 16, "archetype": "Mono-Red Aggro", "labelled_by": "fallback"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "OPMan", "rank": 17, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "duanceyao", "rank": 18, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "morris", "rank": 17, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "NAP_DARKMAGE_MJM", "rank": 18, "archetype": "Lifegain", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "bubblywubblytubbler", "rank": 19, "archetype": "Lifegain", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "duanceyao", "rank": 18, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Craigpuncher", "rank": 19, "archetype": "Boros Dwarves", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Grogore", "rank": 20, "archetype": "Grixis Unknown", "labelled_by": "none"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "bubblywubblytubbler", "rank": 19, "archetype": "Lifegain", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Elfoman_br", "rank": 20, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Tinker147", "rank": 21, "archetype": "Izzet Unknown", "labelled_by": "none"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Grogore", "rank": 20, "archetype": "Grixis Unknown", "labelled_by": "none"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "vaz0000", "rank": 21, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "JonDaBill", "rank": 22, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Tinker147", "rank": 21, "archetype": "Izzet Unknown", "labelled_by": "none"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "PaulPatrick", "rank": 22, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "CuteChandra19", "rank": 23, "archetype": "Jeskai Artifact Aggro", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "JonDaBill", "rank": 22, "archetype": "Azorius Momo", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Xsper", "rank": 23, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Dirty0wl", "rank": 24, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "CuteChandra19", "rank": 23, "archetype": "Jeskai Artifact Aggro", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "MacIsaac", "rank": 24, "archetype": "Rakdos Aggro", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "DrPP", "rank": 25, "archetype": "4c Control", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Dirty0wl", "rank": 24, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Cachorrowo", "rank": 25, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "jk1592", "rank": 26, "archetype": "4c Control", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "DrPP", "rank": 25, "archetype": "4c Control", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Keggers", "rank": 26, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "_EzMud1", "rank": 27, "archetype": "4c Control", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "jk1592", "rank": 26, "archetype": "4c Control", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "thisistodd", "rank": 27, "archetype": "Grixis Aggro", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "yolad", "rank": 28, "archetype": "Boros Dwarves", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "_EzMud1", "rank": 27, "archetype": "4c Control", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Inferno2050", "rank": 28, "archetype": "Mono-Red Aggro", "labelled_by": "fallback"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Rosiedog88", "rank": 29, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "yolad", "rank": 28, "archetype": "Boros Dwarves", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "manohito", "rank": 29, "archetype": "Boros Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "ProggyBoog", "rank": 30, "archetype": "4c Control", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Rosiedog88", "rank": 29, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Keeney", "rank": 30, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "lvdaslvdas", "rank": 31, "archetype": "4c Control", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "ProggyBoog", "rank": 30, "archetype": "4c Control", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Grogore", "rank": 31, "archetype": "Grixis Unknown", "labelled_by": "none"}
+{"event": "Standard Challenge 16", "date": "2026-12-24", "player": "lvdaslvdas", "rank": 31, "archetype": "4c Control", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-24", "player": "Fishmat", "rank": 32, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "NJ5030", "rank": 1, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "HouseOfManaMTG", "rank": 1, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Kritik", "rank": 2, "archetype": "Temur Omniscience", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "NJ5030", "rank": 1, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "NAP_DARKMAGE_MJM", "rank": 2, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "_and_one_", "rank": 3, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Kritik", "rank": 2, "archetype": "Temur Omniscience", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "HoldTheElle", "rank": 3, "archetype": "Lifegain", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "SoulStrong", "rank": 4, "archetype": "Orzhov Aristocrats", "labelled_by": "rule-conflict"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "_and_one_", "rank": 3, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "nekosuke", "rank": 4, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Silentstorm1003", "rank": 5, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "SoulStrong", "rank": 4, "archetype": "Orzhov Aristocrats", "labelled_by": "rule-conflict"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "bugzbugs", "rank": 5, "archetype": "Jund Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Neymar_Jr", "rank": 6, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Silentstorm1003", "rank": 5, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Kritik", "rank": 6, "archetype": "Temur Omniscience", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Gochilles", "rank": 7, "archetype": "Jund Aggro", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Neymar_Jr", "rank": 6, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "RNicoF", "rank": 7, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "KeeganReynolds", "rank": 8, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Gochilles", "rank": 7, "archetype": "Jund Aggro", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "NathanOfTheGiltLeaf", "rank": 8, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "moreno13", "rank": 9, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "KeeganReynolds", "rank": 8, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "MAFS", "rank": 9, "archetype": "Reanimator", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "_Falcon_", "rank": 10, "archetype": "Orzhov Aristocrats", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "moreno13", "rank": 9, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "slaxx", "rank": 10, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "SuperCow12653", "rank": 11, "archetype": "Jund Aggro", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "_Falcon_", "rank": 10, "archetype": "Orzhov Aristocrats", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "peter780108", "rank": 11, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Nameless_Thing", "rank": 12, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "SuperCow12653", "rank": 11, "archetype": "Jund Aggro", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "kattsu", "rank": 12, "archetype": "Temur Battlecrier", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Kako_Ferrer", "rank": 13, "archetype": "Dimir Midrange", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Nameless_Thing", "rank": 12, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "kthanakit26", "rank": 13, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Tarapiatapioco", "rank": 14, "archetype": "Selesnya Aggro", "labelled_by": "fallback"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Kako_Ferrer", "rank": 13, "archetype": "Dimir Midrange", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "mlex", "rank": 14, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "_ruda_", "rank": 15, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Tarapiatapioco", "rank": 14, "archetype": "Selesnya Aggro", "labelled_by": "fallback"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "kasa", "rank": 15, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "elvin7", "rank": 16, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "_ruda_", "rank": 15, "archetype": "Azorius Momo", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Gochilles", "rank": 16, "archetype": "Jund Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "MisterTwin", "rank": 17, "archetype": "4c Control", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "elvin7", "rank": 16, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "BrentCohen", "rank": 17, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Sutter", "rank": 18, "archetype": "Azorius Tempo", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "MisterTwin", "rank": 17, "archetype": "4c Control", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "_ruda_", "rank": 18, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "LeifMtg", "rank": 19, "archetype": "Selesnya Landfall", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Sutter", "rank": 18, "archetype": "Azorius Tempo", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "solaec0501", "rank": 19, "archetype": "Izzet Control", "labelled_by": "fallback"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "MrCool_", "rank": 20, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "LeifMtg", "rank": 19, "archetype": "Selesnya Landfall", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "_and_one_", "rank": 20, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "zveibil", "rank": 21, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "MrCool_", "rank": 20, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "lvdaslvdas", "rank": 21, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "_must_be_nice", "rank": 22, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "zveibil", "rank": 21, "archetype": "Azorius Momo", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Xsper", "rank": 22, "archetype": "4c Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "deleon91", "rank": 23, "archetype": "Izzet Aggro", "labelled_by": "fallback"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "_must_be_nice", "rank": 22, "archetype": "Azorius Momo", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "SandroMTG94", "rank": 23, "archetype": "Azorius Momo", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Toomaatje", "rank": 24, "archetype": "Izzet Aggro", "labelled_by": "fallback"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "deleon91", "rank": 23, "archetype": "Izzet Aggro", "labelled_by": "fallback"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "SuperCow12653", "rank": 24, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "mUzILuk", "rank": 25, "archetype": "4c Control", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Toomaatje", "rank": 24, "archetype": "Izzet Aggro", "labelled_by": "fallback"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Keeney", "rank": 25, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "CameronTalbot", "rank": 26, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "mUzILuk", "rank": 25, "archetype": "4c Control", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "CuteChandra19", "rank": 26, "archetype": "Jeskai Artifact Aggro", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "StASch18576", "rank": 27, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "CameronTalbot", "rank": 26, "archetype": "Azorius Momo", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "GoldenHorncall", "rank": 27, "archetype": "Grixis Unknown", "labelled_by": "none"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Algol", "rank": 28, "archetype": "4c Control", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "StASch18576", "rank": 27, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Rosiedog88", "rank": 28, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "cahlorena", "rank": 29, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Algol", "rank": 28, "archetype": "4c Control", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Ivan_Draw_Go", "rank": 29, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "FrankHolmquist", "rank": 30, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "cahlorena", "rank": 29, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "tianyiwen06", "rank": 30, "archetype": "Jund Sacrifice", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Ant_Are_MTG", "rank": 31, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "FrankHolmquist", "rank": 30, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "FakeShaver", "rank": 31, "archetype": "4c Control", "labelled_by": "rule"}
-{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "albertosd87", "rank": 32, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Ant_Are_MTG", "rank": 31, "archetype": "Azorius Momo", "labelled_by": "rule"}
 {"event": "Standard Challenge 32", "date": "2026-12-25", "player": "Elfoman_br", "rank": 32, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 32", "date": "2026-12-25", "player": "albertosd87", "rank": 32, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
 {"event": "Standard Challenge 16", "date": "2026-12-26", "player": "Urthstrype", "rank": 1, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-26", "player": "kobayui", "rank": 2, "archetype": "4c Control", "labelled_by": "rule"}
 {"event": "Standard Challenge 16", "date": "2026-12-26", "player": "_must_be_nice", "rank": 3, "archetype": "Azorius Momo", "labelled_by": "rule"}
@@ -1939,3 +1660,35 @@
 {"event": "Standard Challenge 16", "date": "2026-12-26", "player": "thatguy_champ", "rank": 30, "archetype": "Azorius Countersculpt (new)", "labelled_by": "cluster"}
 {"event": "Standard Challenge 16", "date": "2026-12-26", "player": "jmorano07", "rank": 31, "archetype": "Sultai Control", "labelled_by": "fallback"}
 {"event": "Standard Challenge 16", "date": "2026-12-26", "player": "wildhund13", "rank": 32, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "Marxelo", "rank": 1, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "Capitano_CL", "rank": 2, "archetype": "Dimir Uldaros Theorix (new)", "labelled_by": "cluster"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "zveibil", "rank": 3, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "Gochilles", "rank": 4, "archetype": "Jund Aggro", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "__OVC__", "rank": 5, "archetype": "Mono-Red Aggro", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "claudio0907", "rank": 6, "archetype": "Selesnya Landfall", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "_and_one_", "rank": 7, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "tailorman", "rank": 8, "archetype": "Boros Unknown", "labelled_by": "none"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "_must_be_nice", "rank": 9, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "maximusdee", "rank": 10, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "Ryan_39", "rank": 11, "archetype": "4c Control", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "MAFS", "rank": 12, "archetype": "Reanimator", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "ausbench", "rank": 13, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "CuteChandra19", "rank": 14, "archetype": "Jeskai Artifact Aggro", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "HouseOfManaMTG", "rank": 15, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "Ivan_Draw_Go", "rank": 16, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "Cachorrowo", "rank": 17, "archetype": "Temur Omniscience", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "jakobpablo", "rank": 18, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "Popeville", "rank": 19, "archetype": "Dimir Midrange", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "Xsper", "rank": 20, "archetype": "4c Unknown", "labelled_by": "none"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "2360299909", "rank": 21, "archetype": "Selesnya Ouroboroid (new)", "labelled_by": "cluster"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "BrentCohen", "rank": 22, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "groot02", "rank": 23, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "MuNCHy556", "rank": 24, "archetype": "Mono-Green Landfall", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "psdelver", "rank": 25, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "MrTreeCat", "rank": 26, "archetype": "Jund Aggro", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "CameronTalbot", "rank": 27, "archetype": "Azorius Momo", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "Toomaatje", "rank": 28, "archetype": "Boros Dragons", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "Denisevich", "rank": 29, "archetype": "Izzet Spellementals", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "Kako_Ferrer", "rank": 30, "archetype": "Dimir Midrange", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "bugzbugs", "rank": 31, "archetype": "Jund Aggro", "labelled_by": "rule"}
+{"event": "Standard Challenge 16", "date": "2026-12-27", "player": "ChoppsThePenguin", "rank": 32, "archetype": "Azorius Momo", "labelled_by": "rule"}

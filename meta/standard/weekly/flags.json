@@ -1,26 +1,26 @@
 {
- "Jeskai Revelation": {
+ "Flashfreeze": {
   "kind": "rarely cast",
   "decks": [
-   "4c Control"
+   "Dimir Uldaros Theorix (new)"
   ],
-  "detail": "drawn 181 times, cast 41",
-  "since": "2026-12-26"
+  "detail": "drawn 28 times, cast 5",
+  "since": "2026-12-29"
  },
- "Nurturing Pixie": {
-  "kind": "never cast",
-  "decks": [
-   "Azorius Momo"
-  ],
-  "detail": "drawn 21 times, cast 0",
-  "since": "2026-12-26"
- },
- "Together as One": {
+ "Sphinx of False Conclusions": {
   "kind": "rarely cast",
   "decks": [
-   "4c Control"
+   "Dimir Uldaros Theorix (new)"
   ],
-  "detail": "drawn 63 times, cast 9",
-  "since": "2026-12-26"
+  "detail": "drawn 32 times, cast 5",
+  "since": "2026-12-29"
+ },
+ "Wolverine, Fierce Fighter": {
+  "kind": "rarely cast",
+  "decks": [
+   "Jund Sacrifice"
+  ],
+  "detail": "drawn 33 times, cast 5",
+  "since": "2026-12-29"
  }
 }

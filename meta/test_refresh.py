@@ -1,5 +1,5 @@
 """Tests for the weekly refresh: python3 -m unittest meta/test_refresh.py"""
-import os, sys, tempfile, unittest
+import os, subprocess, sys, tempfile, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import archetypes as ar  # noqa: E402
@@ -42,6 +42,26 @@ class Vanished(unittest.TestCase):
         old = [dict(date="2026-12-01", main={"Banned": 4, "Bolt": 4, **({"Rare": 1} if i == 0 else {})}, side={}) for i in range(50)]
         new = [dict(date="2026-12-20", main={"Bolt": 4}, side={}) for _ in range(20)]
         self.assertEqual(ar.vanished_cards(old + new), ["Banned"])
+
+
+class Mirror(unittest.TestCase):
+    def test_shallow_clone_moves_to_a_new_commit(self):
+        with tempfile.TemporaryDirectory() as t:
+            src, clone = os.path.join(t, "src"), os.path.join(t, "clone")
+            git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], check=True)
+            def commit(text):
+                with open(os.path.join(src, "f"), "w") as f:
+                    f.write(text)
+                git("-C", src, "add", "f")
+                git("-C", src, "commit", "-q", "-m", text)
+            git("init", "-q", src)
+            commit("one")
+            git("clone", "-q", "--depth", "1", "file://" + src, clone)
+            commit("two")
+            commit("three")
+            fd.update_shallow(clone)
+            with open(os.path.join(clone, "f")) as f:
+                self.assertEqual(f.read(), "three")
 
 
 class Names(unittest.TestCase):

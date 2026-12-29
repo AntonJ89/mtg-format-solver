@@ -145,13 +145,19 @@ def fetch_mtgo(fmt, since, until, leagues, page_dir, skip=()):
 
 
 # ---------------------------------------------------------------- MTGODecklistCache mirror
+def update_shallow(d):
+    """Move a depth-1 clone to the newest commit. `git pull` can't: without history the two commits look unrelated."""
+    subprocess.run(["git", "-C", d, "fetch", "-q", "--depth", "1", "origin", "HEAD"], check=True)
+    subprocess.run(["git", "-C", d, "reset", "-q", "--hard", "FETCH_HEAD"], check=True)
+
+
 def sync_cache(cache_dir):
     """Shallow, sparse clone of the mirror: only tournament JSON paths are checked out on demand."""
     if not os.path.isdir(os.path.join(cache_dir, ".git")):
         subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", CACHE_REPO, cache_dir],
                        check=True)
     else:
-        subprocess.run(["git", "-C", cache_dir, "pull", "-q", "--depth", "1"], check=True)
+        update_shallow(cache_dir)
 
 
 def fetch_cache(fmt, since, until, leagues, cache_dir):
